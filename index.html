@@ -225,6 +225,9 @@ button,select,input,label,[data-act]{touch-action:manipulation}
   .sb{padding:3px 10px;margin-bottom:5px;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px}.sb>:nth-child(n){grid-area:auto}.sb>.crest,.sb>.crest-img{width:24px!important;height:26px!important}.sb>div:nth-child(3){display:flex;gap:8px;align-items:center}.sb .s{font-size:20px;min-width:0}.sb .sc{grid-column:1/-1;font-size:11px}
   .live-bg:has(#lv-mom .mom:not(.mom-m)) .sb{width:calc(63% - 6px)}
   .mom{left:auto;top:0;width:calc(36% + env(safe-area-inset-right,0px));border-width:0 0 0 2px;border-radius:0;max-height:none;padding:10px calc(10px + env(safe-area-inset-right,0px)) 10px 10px}.mom p{font-size:14px!important}.mom-o{grid-template-columns:1fr}.mom-m{top:auto}}
+.flag{flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22);vertical-align:middle;display:inline-block}.sb>.flag{max-width:34px;height:auto}
+.tt{display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-width:0}.tt>span{overflow:hidden;text-overflow:ellipsis}
+.ko.turko{grid-template-columns:repeat(4,1fr);gap:8px}@media (max-width:820px){.ko.turko{grid-template-columns:1fr 1fr}}@media (max-width:420px){.ko.turko .tie{padding:7px 8px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -484,6 +487,137 @@ window.LEAGUES={"superlig":{"ad":"Trendyol Süper Lig 2026-27","isimler":"tr","t
 {"name":"Heart of Midlothian","short":"HOM","city":"Edinburgh","c1":"#7B1A29","c2":"#FFFFFF","stadium":"Tynecastle Park","capacity":19852,"coach":"Derek McInnes","players":[{"n":"Craig Gordon","p":"KL","a":43,"v":0.2},{"n":"Zander Clark","p":"KL","a":33,"v":0.4},{"n":"Stephen Kingsley","p":"DEF","a":32,"v":0.9},{"n":"Frankie Kent","p":"DEF","a":30,"v":1.2},{"n":"Michael Steinwender","p":"DEF","a":25,"v":1.5},{"n":"James Penrice","p":"DEF","a":27,"v":1},{"n":"Lewis Neilson","p":"DEF","a":23,"v":1.5},{"n":"Kye Rowles","p":"DEF","a":27,"v":1.2},{"n":"Michael Smith","p":"DEF","a":28,"v":0.8},{"n":"Cammy Devlin","p":"OS","a":27,"v":1.5},{"n":"Beni Baningime","p":"OS","a":27,"v":1.2},{"n":"Blair Spittal","p":"OS","a":30,"v":1},{"n":"Yan Dhanda","p":"OS","a":27,"v":1.2},{"n":"Tomas Magnusson","p":"OS","a":23,"v":0.8},{"n":"Calem Nieuwenhof","p":"OS","a":22,"v":0.6},{"n":"Alan Forrest","p":"OS","a":29,"v":1},{"n":"Lawrence Shankland","p":"FV","a":31,"v":2},{"n":"Claudio Braga","p":"FV","a":28,"v":1.5},{"n":"Musa Drammeh","p":"FV","a":22,"v":0.8},{"n":"Elton Kabangu","p":"FV","a":23,"v":1}],"kupa":"uecl"},
 {"name":"Pafos","short":"PAF","city":"Baf","c1":"#1E5BA8","c2":"#000000","stadium":"Stelios Kyriakides Stadium","capacity":9394,"coach":"Juan Carlos Carcedo","players":[{"n":"Neofytos Michael","p":"KL","a":31,"v":0.5},{"n":"Jakub Hrabina","p":"KL","a":26,"v":0.5},{"n":"David Luiz","p":"DEF","a":39,"v":0.8},{"n":"Derrick Luckassen","p":"DEF","a":31,"v":2.5},{"n":"Bruno","p":"DEF","a":30,"v":1.2},{"n":"Jorge Pereira","p":"DEF","a":25,"v":1},{"n":"Kevin Pina","p":"DEF","a":28,"v":1},{"n":"Joao Correia","p":"DEF","a":28,"v":1.2},{"n":"Pepe","p":"DEF","a":26,"v":0.8},{"n":"Vlad Dragomir","p":"OS","a":27,"v":2},{"n":"Jajá","p":"OS","a":31,"v":1.5},{"n":"Anderson Silva","p":"OS","a":28,"v":1.5},{"n":"Dimitris Theodorou","p":"OS","a":23,"v":0.7},{"n":"Alex Mendez","p":"OS","a":22,"v":0.6},{"n":"Ivan Sunjic","p":"OS","a":29,"v":1},{"n":"Mislav Orsic","p":"FV","a":33,"v":1.5},{"n":"Bruno Felipe","p":"FV","a":30,"v":1},{"n":"Dani Gómez","p":"FV","a":27,"v":1.5},{"n":"Jairo","p":"FV","a":26,"v":1.5},{"n":"Zvonimir Sarlija","p":"FV","a":28,"v":0.6}],"kupa":"uecl"},
 {"name":"KuPS","short":"KUP","city":"Kuopio","c1":"#F7D117","c2":"#1D2B63","stadium":"Väinölänniemi","capacity":4000,"coach":"Jussi Vasara","players":[{"n":"Jesse Öst","p":"KL","a":31,"v":0.4},{"n":"Otto Ahde","p":"KL","a":22,"v":0.2},{"n":"Mikko Hirvonen","p":"KL","a":25,"v":0.2},{"n":"Mathias Nyman","p":"DEF","a":23,"v":0.4},{"n":"Jukka Raitala","p":"DEF","a":37,"v":0.2},{"n":"Arttu Hoskonen","p":"DEF","a":29,"v":0.3},{"n":"Juuso Pikkarainen","p":"DEF","a":25,"v":0.3},{"n":"Johannes Yli-Kokko","p":"DEF","a":26,"v":0.3},{"n":"Jere Pyhälä","p":"DEF","a":23,"v":0.3},{"n":"Elias Ala-Vähälä","p":"DEF","a":21,"v":0.2},{"n":"Ilmari Niskanen","p":"OS","a":28,"v":0.5},{"n":"Sakari Mattila","p":"OS","a":29,"v":0.4},{"n":"Edvard Tagseth","p":"OS","a":27,"v":0.4},{"n":"Njazi Kuqi","p":"OS","a":26,"v":0.3},{"n":"Eetu Kuusela","p":"OS","a":23,"v":0.3},{"n":"Ville Koskinen","p":"OS","a":22,"v":0.3},{"n":"Zeke Sikio","p":"OS","a":24,"v":0.3},{"n":"Joonas Kopra","p":"FV","a":23,"v":0.3},{"n":"Bruno Bunjaku","p":"FV","a":24,"v":0.4},{"n":"Sheriff Sinyan","p":"FV","a":26,"v":0.5},{"n":"Rasmus Karjalainen","p":"FV","a":30,"v":0.4}],"kupa":"uecl"}]}};
+/*MILLI-BAS*/
+/* Milli takımlar. Her satır: kod|ad|konfederasyon|renk1|renk2|bayrak|yedek gücü|isim havuzu|oyuncular|ligleri oyunda olmayanlar (ad:mevki:yaş:güç, 2026)
+   Oyuncular isimle eşleşir; aynı isimden iki kişi varsa ad@yaş yazılır. Emin olunmayan oyuncu listeye konmadı. */
+window.MILLI={t:`
+TUR|Türkiye|U|#e30a17|#ffffff|h#e30a17;k#ffffff|75|tr|Uğurcan Çakır,Mert Günok,Muhammed Şengezer,Günay Güvenç,Okan Kocuk,Abdülkerim Bardakcı,Eren Elmalı,Kaan Ayhan,Mert Müldür,Levent Mercan,Yiğit Efe Demir,Emirhan Topçu,Rıdvan Yılmaz,Yasin Özcan,Taylan Bulut,Mustafa Eskihellaç,Samet Akaydin,Cenk Özkacar,Çağlar Söyüncü,Ferdi Kadıoğlu,Zeki Çelik,Arda Güler,Hakan Çalhanoğlu,Orkun Kökçü,Salih Özcan,İsmail Yüksek,Okay Yokuşlu,Ozan Tufan,Atakan Karazor,İrfan Can Kahveci,Oğuz Aydın,Yunus Akgün,Barış Alper Yılmaz,Kerem Aktürkoğlu,Kenan Yıldız,Can Uzun,Aral Şimşir,Semih Kılıçsoy,Deniz Gül,Enes Ünal,Bertuğ Yıldırım,Kenan Karaman,Mustafa Hekimoğlu,Cengiz Ünder|Merih Demiral:DEF:28:79,Yusuf Akçiçek:DEF:20:77
+ENG|İngiltere|U|#ffffff|#cf142b|h#ffffff;+#cf142b|80|en|Jordan Pickford,Dean Henderson,James Trafford,Nick Pope,Carl Rushworth,Marc Guéhi,Nico O'Reilly,Rico Lewis,Joe Gomez,Ezri Konsa,Ben White,Myles Lewis-Skelly,Reece James,Levi Colwill,Josh Acheampong,Harry Maguire,Luke Shaw,Ayden Heaven,Taylor Harwood-Bellis,James Hill,Rico Henry,Lewis Dunk,Tyrick Mitchell,Jarrad Branthwaite,James Tarkowski,Tino Livramento,Lewis Hall,Dan Burn,Djed Spence,Trent Alexander-Arnold,John Stones,Fikayo Tomori,Jarell Quansah,Trevoh Chalobah,Archie Brown,James Justin,Elliot Anderson,Phil Foden,Declan Rice,Eberechi Eze,Cole Palmer,Morgan Rogers,Jordan Henderson,Kobbie Mainoo,Mason Mount,Alex Scott,Marcus Tavernier,Lewis Cook,Jack Hinshelwood,Adam Wharton,James Garner,Kiernan Dewsbury-Hall,Hayden Hackney,Emile Smith Rowe,Lewis Miley,Joe Willock,Morgan Gibbs-White,James McAtee,James Maddison,Conor Gallagher,Archie Gray,Jude Bellingham,Curtis Jones,Ruben Loftus-Cheek,Jobe Bellingham,Ethan Nwaneri,Carney Chukwuemeka,Angel Gomes,Tyler Morton,Harvey Elliott,Jacob Ramsey,Chris Rigg,Bukayo Saka,Noni Madueke,Max Dowman,Rio Ngumoha,Jamie Gittens,Danny Welbeck,Marcus Rashford,Tammy Abraham,Keane Lewis-Potter,Callum Wilson,Jaidon Anthony,Eddie Nketiah,Jack Grealish,Dominic Calvert-Lewin,Harvey Barnes,Jacob Murphy,Liam Delap,Callum Hudson-Odoi,Dominic Solanke,Anthony Gordon,Harry Kane,Jonathan Rowe,Tyler Dibling,Tyrique George|
+FRA|Fransa|U|#1f3b8f|#ffffff|v#0055a4,#ffffff,#ef4135|80|fr|Mike Maignan,Lucas Chevalier,Brice Samba,Robin Risser,Jean Butez,Guillaume Restes,William Saliba,Jérémy Jacquet,Maxence Lacroix,Malo Gusto,Wesley Fofana,Leny Yoro,Adrien Truffert,Bafodé Diakité,Axel Disasi,Jaydee Canvot,Nordi Mukiele,Ibrahima Konaté,Ferland Mendy,Jules Koundé,Benjamin Pavard,Pierre Kalulu,Dayot Upamecano,Loïc Badé,Castello Lukeba,Lucas Hernandez,Lucas Digne,Jonathan Clauss,Mattéo Guendouzi,N'Golo Kanté,Lesley Ugochukwu,Rayan Cherki,Boubacar Kamara,Enzo Le Fée,Aurélien Tchouaméni,Eduardo Camavinga,Andy Diouf,Adrien Rabiot,Khéphren Thuram,Manu Koné,Maghnes Akliouche,Warren Zaïre-Emery,Senny Mayulu,Youssouf Fofana,Paul Pogba,Maxence Caqueret,Georginio Rutter,Ludovic Blas,Bradley Barcola,Hugo Ekitike,Eli Junior Kroupi,Jean-Philippe Mateta,Thierno Barry,Mathys Tel,Wilson Odobert,Kylian Mbappé,Marcus Thuram,Ange-Yoan Bonny,Randal Kolo Muani,Michael Olise,Moussa Diaby,Martin Terrier,Christopher Nkunku,Ousmane Dembélé,Désiré Doué|Theo Hernández:DEF:28:84,Kingsley Coman:FV:30:81
+ESP|İspanya|U|#c60b1e|#ffc400|h#aa151b,#f1bf00,#f1bf00,#aa151b|80|es|Unai Simón,David Raya,Joan García,Kepa Arrizabalaga,Álex Remiro,David de Gea,Cristhian Mosquera,Pau Torres,Pedro Porro,Marc Cucurella,Álvaro Carreras,Dean Huijsen,Raúl Asencio,Pau Cubarsí,Alejandro Balde,Eric García,Gerard Martín,Marc Pubill,Alejandro Grimaldo,Robin Le Normand,Daniel Vivian,Aymeric Laporte,Aitor Paredes,Dani Carvajal,Igor Zubeldia,José Gayà,Mario Gila,Miguel Gutiérrez,Martín Zubimendi,Mikel Merino,Pedri,Rodri,Fermín López,Dani Olmo,Gavi,Marc Bernal,Pablo Barrios,Álex Baena,Marcos Llorente,Koke,Mikel Jauregizar,Oihan Sancet,Isco,Pablo Fornals,Alberto Moleiro,Gabri Veiga,Fabián Ruiz,Javi Guerra,Marc Casadó,Luis Milla,Chema Andrés,Nico González@25,Marco Asensio,Yéremy Pino,Lamine Yamal,Nico Williams,Mikel Oyarzabal,Gerard Moreno,Ayoze Pérez,Samu Aghehowa,Ferran Torres,Borja Iglesias,Jesús Rodríguez,Ansu Fati,Gonzalo García,Víctor Muñoz,Jorge de Frutos|Álvaro Morata:FV:33:77
+GER|Almanya|U|#ffffff|#111111|h#111111,#dd0000,#ffce00|79|de|Alexander Nübel,Manuel Neuer,Jonas Urbig,Noah Atubolu,Oliver Baumann,Marc-André ter Stegen,Bernd Leno,Finn Dahmen,Malick Thiaw,Antonio Rüdiger,Yann Bisseck,Jonathan Tah,Nathaniel Brown,Nico Schlotterbeck,Waldemar Anton,Robin Koch,David Raum,Benjamin Henrichs,Ridle Baku,Maximilian Mittelstädt,Thilo Kehrer,Robin Gosens,Matthias Ginter,İlkay Gündoğan,Florian Wirtz,Leon Goretzka,Vitaly Janelt,Merlin Röhl,Anton Stach,Jamal Musiala,Joshua Kimmich,Aleksandar Pavlović,Tom Bischof,Lennart Karl,Felix Nmecha,Emre Can,Robert Andrich,Maximilian Eggestein,Rocco Reitz,Assan Ouédraogo,Nadiem Amiri,Angelo Stiller,Julian Brandt,Pascal Groß,Kai Havertz,Kevin Schade,Lukas Nmecha,Karim Adeyemi,Nick Woltemade,Serge Gnabry,Maximilian Beier,Jonathan Burkardt,Ansgar Knauff,Said El Mala,Jan Thielmann,Brajan Gruda,Tim Kleindienst,Deniz Undav,Chris Führich,Jamie Leweling,Niclas Füllkrug,Leroy Sané|
+ITA|İtalya|U|#1b4fa3|#ffffff|v#009246,#ffffff,#ce2b37|79|it|Gianluigi Donnarumma,Guglielmo Vicario,Marco Carnesecchi,Alex Meret,Michele Di Gregorio,Elia Caprile,Ivan Provedel,Riccardo Calafiori,Marco Palestra,Matteo Ruggeri,Michael Kayode,Giovanni Leoni,Nicolò Savona,Destiny Udogie,Federico Dimarco,Alessandro Bastoni,Davide Bartesaghi,Matteo Gabbia,Andrea Cambiaso,Federico Gatti,Giovanni Di Lorenzo,Alessandro Buongiorno,Leonardo Spinazzola,Raoul Bellanova,Giorgio Scalvini,Davide Zappacosta,Gianluca Mancini,Luca Pellegrini,Pietro Comuzzo,Sandro Tonali,Nicolò Barella,Manuel Locatelli,Bryan Cristante,Lorenzo Pellegrini,Niccolò Pisilli,Samuele Ricci,Nicolò Fagioli,Cher Ndour,Davide Frattesi,Nicolò Rovella,Danilo Cataldi,Cesare Casadei,Nicolò Zaniolo,Federico Chiesa,Pio Esposito,Lorenzo Lucca,Matteo Politano,Gianluca Scamacca,Giacomo Raspadori,Riccardo Orsolini,Federico Bernardeschi,Nicolò Cambiaghi,Roberto Piccoli,Moise Kean,Mattia Zaccagni,Domenico Berardi,Andrea Pinamonti,Wilfried Gnonto,Daniel Maldini|Mateo Retegui:FV:27:81
+POR|Portekiz|U|#c8102e|#006600|p#006600,#ff0000;o#ffcc00|79|pt|Diogo Costa,Rui Silva,José Sá,Nélson Semedo,Rúben Dias,Matheus Nunes,Diogo Dalot,António Silva,João Cancelo,Renato Veiga,Nuno Mendes,Tomás Araújo,Francisco Moura,Gonçalo Inácio,Nuno Tavares,Tiago Santos,Tiago Djaló,Eduardo Quaresma,Bruno Fernandes,Mateus Fernandes,Bernardo Silva,João Neves,Vitinha,João Palhinha,Rafa Silva,Pedro Gonçalves,Fábio Vieira,Samu Costa,João Simões,Rafael Leão,Pedro Neto,Geovany Quenda,Gonçalo Ramos,Francisco Conceição,Ricardo Horta,Bruma,Gonçalo Guedes,Fábio Silva,Daniel Podence,Carlos Forbs|Cristiano Ronaldo:FV:41:80,João Félix:FV:26:80,Rúben Neves:OS:29:81,Francisco Trincão:FV:26:81,José Sá:KL:33:79,Samu Costa:OS:25:78
+NED|Hollanda|U|#f36c21|#ffffff|h#ae1c28,#ffffff,#21468b|79|nl|Bart Verbruggen,Mark Flekken,Robin Roefs,Justin Bijlow,Nick Olij,Jayden Oosterwolde,Nathan Aké,Virgil van Dijk,Jeremie Frimpong,Jurriën Timber,Jorrel Hato,Matthijs de Ligt,Ian Maatsen,Sepp van den Berg,Kenny Tete,Sven Botman,Micky van de Ven,Jan Paul van Hecke,Denzel Dumfries,Devyne Rensch,Jordan Teze,Lutsharel Geertruida,Youri Baas,Quilindschy Hartman,Ryan Gravenberch,Mats Wieffer,Quinten Timber,Xavi Simons,Frenkie de Jong,Teun Koopmeiners,Marten de Roon,Kenneth Taylor,Joey Veerman,Jerdy Schouten,Guus Til,Sem Steijn,Davy Klaassen,Tijjani Reijnders,Cody Gakpo,Joshua Zirkzee,Justin Kluivert,Brian Brobbey,Noa Lang,Donyell Malen,Arnaut Danjuma,Steven Berghuis,Crysencio Summerville|Tijjani Reijnders:OS:28:84,Memphis Depay:FV:32:78,Wout Weghorst:FV:33:76,Crysencio Summerville:FV:24:79
+BEL|Belçika|U|#c8102e|#111111|v#111111,#fdda24,#ef3340|77|nl|Thibaut Courtois,Senne Lammens,Mike Penders,Matz Sels,Maarten Vandevoordt,Maxim De Cuyper,Timothy Castagne,Thomas Meunier,Koni De Winter,Arthur Theate,Zeno Debast,Brandon Mechele,Sebastiaan Bornauw,Ameen Al-Dakhil,Joaquin Seys,Roméo Lavia,Youri Tielemans,Amadou Onana,Kevin De Bruyne,Hans Vanaken,Axel Witsel,Nicolas Raskin,Leander Dendoncker,Orel Mangala,Arne Engels,Romelu Lukaku,Leandro Trossard,Jérémy Doku,Malick Fofana,Alexis Saelemaekers,Charles De Ketelaere,Samuel Mbangula,Dodi Lukébakio,Johan Bakayoko,Diego Moreira,Lucas Stassin,Romeo Vermant,Thorgan Hazard,Mika Godts,Matias Fernandez-Pardo|Nicolas Raskin:OS:25:77
+CRO|Hırvatistan|U|#e21a2c|#ffffff|h#ff0000,#ffffff,#171796;c#ff0000|76|sl|Dominik Livaković,Dominik Kotarski,Joško Gvardiol,Luka Vušković,Marin Pongračić,Josip Šutalo,Duje Ćaleta-Car,Josip Stanišić,Josip Juranović,Dominik Prpić,Mateo Kovačić,Petar Sučić,Luka Modrić,Mario Pašalić,Nikola Moro,Martin Baturina,Nikola Vlašić,Luka Sučić,Josip Mišić,Kristijan Jakić,Toni Fruk,Andrej Kramarić,Igor Matanović,Ante Budimir,Ivan Perišić,Bruno Petković,Mislav Orsic|Marcelo Brozović:OS:33:78,Kristijan Jakić:OS:29:75,Toni Fruk:OS:25:75
+SUI|İsviçre|U|#d52b1e|#ffffff|h#d52b1e;x#ffffff|76|de|Gregor Kobel,Yvon Mvogo,Philipp Köhn,Manuel Akanji,Nico Elvedi,Fabian Schär,Ricardo Rodriguez,Silvan Widmer,Aurèle Amenda,Luca Jaquez,Ulisses Garcia,Leonidas Stergiou,Miro Muheim,Granit Xhaka,Ardon Jashari,Johan Manzambi,Denis Zakaria,Djibril Sow,Michel Aebischer,Vincent Sierro,Remo Freuler,Dan Ndoye,Noah Okafor,Breel Embolo,Rubén Vargas,Zeki Amdouni|Remo Freuler:OS:34:77,Zeki Amdouni:FV:25:76
+AUT|Avusturya|U|#ed2939|#ffffff|h#ed2939,#ffffff,#ed2939|75|de|Alexander Schlager,Patrick Pentz,Kevin Danso,David Affengruber,Philipp Lienhart,David Alaba,Stefan Posch,Phillipp Mwene,Leopold Querfeld,Gernot Trauner,Samson Baidoo,Stefan Lainer,Gregory Wüthrich,Alexander Prass,Konrad Laimer,Marcel Sabitzer,Xaver Schlager,Nicolas Seiwald,Christoph Baumgartner,Kevin Stöger,Florian Grillitsch,Romano Schmid,Paul Wanner,Patrick Wimmer,Michael Gregoritsch,Karim Onisiwo,Marko Arnautović|Patrick Pentz:KL:29:75,Marko Arnautović:FV:37:75
+DEN|Danimarka|U|#c8102e|#ffffff|n#c8102e,#ffffff|76|no|Filip Jörgensen,Frederik Rønnow,Mads Hermansen,Kasper Schmeichel,Patrick Dorgu,Joachim Andersen,Andreas Christensen,Alexander Bah,Thomas Kristensen,Rasmus Nicolaisen,Victor Nelsson,Anton Gaaei,Mathias Jensen,Matt O'Riley,Christian Nørgaard,Morten Hjulmand,Morten Frendrup,Victor Froholdt,Pierre-Emile Højbjerg,Jens Stage,Thomas Delaney,Mikkel Damsgaard,William Osula,Rasmus Højlund,Gustav Isaksen,Andreas Skov Olsen,Jens Odgaard,Robert Skov,Kasper Dolberg,Anders Dreyer,Jesper Lindstrøm,Mika Biereth,Jonas Wind,Yussuf Poulsen|Victor Nelsson:DEF:27:76,Jesper Lindstrøm:FV:26:77,Jonas Wind:FV:27:77
+SWE|İsveç|U|#fecc02|#006aa7|n#006aa7,#fecc02|75|no|Viktor Johansson,Robin Olsen,Gabriel Gudmundsson,Victor Lindelöf,Emil Holm,Isak Hien,Daniel Svensson,Gustaf Lagerbielke,Carl Starfelt,Yasin Ayari,Hugo Larsson,Lucas Bergvall,Jesper Karlström,Mattias Svanberg,Alexander Isak,Viktor Gyökeres,Anthony Elanga,Dejan Kulusevski,Williot Swedberg,Roony Bardghji,Sebastian Nanasi,Benjamin Nygren,Ken Sema|Viktor Johansson:KL:27:76,Mattias Svanberg:OS:27:76,Gustaf Lagerbielke:DEF:26:75
+NOR|Norveç|U|#ba0c2f|#00205b|n#ba0c2f,#ffffff,#00205b|75|no|Ørjan Nyland,Egil Selvik,Kristoffer Ajer,Julian Ryerson,Torbjørn Heggem,Leo Østigård,David Møller Wolfe,Eivind Helland,Marcus Holmgren Pedersen,Birger Meling,Martin Ødegaard,Sander Berge,Fredrik Aursnes,Patrick Berg,Morten Thorsby,Kristian Thorstvedt,Erling Haaland,Alexander Sørloth,Jørgen Strand Larsen,Oscar Bobb,Antonio Nusa,Andreas Schjelderup,Mohamed Elyounoussi|Marcus Holmgren Pedersen:DEF:26:75,Morten Thorsby:OS:30:74
+POL|Polonya|U|#ffffff|#dc143c|h#ffffff,#dc143c|74|sl|Łukasz Skorupski,Kamil Grabara,Matty Cash,Jakub Kiwior,Jan Bednarek,Michał Karbownik,Igor Drapiński,Sebastian Walukiewicz,Przemysław Frankowski,Piotr Zieliński,Nicola Zalewski,Jakub Kałuziński,Kacper Kozłowski,Jakub Moder,Sebastian Szymański,Jakub Piotrowski,Maxi Oyedele,Bartosz Slisz,Taras Romanczuk,Jakub Kamiński,Oskar Pietuszewski,Adrian Benedyczak,Karol Świderski,Krzysztof Piątek,Adam Buksa|Robert Lewandowski:FV:38:81,Krzysztof Piątek:FV:31:75,Bartosz Slisz:OS:27:74
+CZE|Çekya|U|#d7141a|#11457e|h#ffffff,#d7141a;t#11457e|74|sl|Antonín Kinský,Lukáš Horníček,Jindřich Staněk,Matěj Kovář,Vladimír Coufal,Tomáš Holeš,David Zima,Martin Vitík,Ladislav Krejčí,David Jurásek,Jaroslav Zelený,Robin Hranáč,David Douděra,Pavel Šulc,Tomáš Souček,Lukáš Provod,Adam Karabec,Michal Sadílek,Václav Černý,Patrik Schick,Adam Hložek,Tomáš Chorý,Mojmír Chytil|Tomáš Souček:OS:31:79,Ladislav Krejčí:DEF:27:78,Jaroslav Zelený:DEF:34:74
+SRB|Sırbistan|U|#c6363c|#0c4076|h#c6363c,#0c4076,#ffffff|75|sl|Đorđe Petrović,Vanja Milinković-Savić,Predrag Rajković,Nikola Milenković,Strahinja Pavlović,Veljko Milosavljević,Ognjen Mimović,Strahinja Eraković,Filip Mladenović,Uroš Spajić,Miloš Veljković,Kosta Nedeljković,Saša Lukić,Lazar Samardžić,Aleksandar Stanković,Nemanja Gudelj,Marko Grujić,Mijat Gaćinović,Filip Đuričić,Mirko Ivanić,Ivan Ilić,Nemanja Maksimović,Dušan Vlahović,Filip Kostić,Petar Ratkov,Luka Jović|Aleksandar Mitrović:FV:31:79,Sergej Milinković-Savić:OS:31:81,Predrag Rajković:KL:30:77,Miloš Veljković:DEF:31:76,Luka Jović:FV:28:77,Nemanja Maksimović:OS:31:75
+UKR|Ukrayna|U|#ffd700|#0057b7|h#0057b7,#ffd700|74|sl|Andriy Lunin,Anatoliy Trubin,Dmytro Riznyk,Vitaliy Mykolenko,Illia Zabarnyi,Arseniy Batagov,Mykola Matviyenko,Valeriy Bondar,Yukhym Konoplya,Bohdan Mykhaylichenko,Oleksandr Zinchenko,Yehor Yarmolyuk,Heorhiy Sudakov,Ruslan Malinovskyi,Artem Bondarenko,Oleg Ocheretko,Volodymyr Brazhko,Mykola Shaparenko,Ivan Kalyuzhnyi,Mykhailo Mudryk,Artem Dovbyk,Viktor Tsyhankov,Oleksandr Zubkov,Roman Yaremchuk,Vladyslav Vanat|Oleksandr Zinchenko:DEF:29:78,Mykola Shaparenko:OS:27:77,Volodymyr Brazhko:OS:24:77,Vladyslav Vanat:FV:24:77
+SCO|İskoçya|U|#0b2a5b|#ffffff|h#005eb8;/#ffffff|72|en|Angus Gunn,Craig Gordon,Andy Robertson,Aaron Hickey,Nathan Patterson,Kieran Tierney,Grant Hanley,Scott McKenna,John Souttar,Jack Hendry,Anthony Ralston,Scott McTominay,John McGinn,Billy Gilmour,Lewis Ferguson,Ryan Christie,Callum McGregor,Kenny McLean,Ben Gannon-Doak,Ché Adams,James Forrest,Lyndon Dykes,Lawrence Shankland|Angus Gunn:KL:30:75,Grant Hanley:DEF:34:73,Jack Hendry:DEF:31:73,John Souttar:DEF:29:74,Kenny McLean:OS:34:73,Lyndon Dykes:FV:30:73
+WAL|Galler|U|#c8102e|#00ab39|h#ffffff,#00ab39;o#c8102e|71|en|Karl Darlow,Ethan Ampadu,Neco Williams,Joe Rodon,Ben Davies,Jay Dasilva,Connor Roberts,Chris Mepham,Jordan James,Harry Wilson,Brennan Johnson,Daniel James,David Brooks,Lewis Koumas,Sorba Thomas,Kieffer Moore|Connor Roberts:DEF:31:74,Chris Mepham:DEF:28:74,Jordan James:OS:22:76,Kieffer Moore:FV:34:73
+IRL|İrlanda|U|#169b62|#ffffff|v#169b62,#ffffff,#ff883e|72|en|Caoimhín Kelleher,Gavin Bazunu,Nathan Collins,Dara O'Shea,Jake O'Brien,Matt Doherty,Seamus Coleman,Alan Browne,Josh Cullen,Finn Azaz,Jayson Molumby,Evan Ferguson,Troy Parrott,Sinclair Armstrong,Chiedozie Ogbene,Adam Idah|Gavin Bazunu:KL:24:74,Josh Cullen:OS:30:76,Finn Azaz:OS:26:76,Chiedozie Ogbene:FV:29:75,Jayson Molumby:OS:27:74,Matt Doherty:DEF:34:73
+GRE|Yunanistan|U|#0d5eaf|#ffffff|h#0d5eaf,#ffffff,#0d5eaf,#ffffff,#0d5eaf|74|gr|Odysseas Vlachodimos,Christos Mandas,Konstantinos Tzolakis,Vasilis Barkas,Konstantinos Koulierakis,Georgios Vagiannidis,Lazaros Rota,Kostas Tsimikas,Panagiotis Retsos,Konstantinos Mavropanos,Giannis Konstantelias,Anastasios Bakasetas,Dimitrios Kourbelis,Christos Zafeiris,Petros Mantalos,Konstantinos Karetsas,Christos Tzolis,Charalampos Kostoulas,Vangelis Pavlidis,Fotis Ioannidis,Anastasios Douvikas,Dimitris Pelkas,Giorgos Masouras|Konstantinos Mavropanos:DEF:28:77,Dimitrios Kourbelis:OS:32:74
+HUN|Macaristan|U|#ce2939|#477050|h#ce2939,#ffffff,#477050|72|hu|Péter Gulácsi,Dénes Dibusz,Rajmund Tóth,Milos Kerkez,Willi Orbán,Attila Szalai,Loïc Négo,Dominik Szoboszlai,András Schäfer,Alex Tóth,Callum Styles,Roland Sallai,Barnabás Varga|Attila Szalai:DEF:28:75,Loïc Négo:DEF:35:72,Callum Styles:OS:26:74
+ROU|Romanya|U|#fcd116|#002b7f|v#002b7f,#fcd116,#ce1126|72|ro|Ionuț Radu,Horațiu Moldovan,Radu Drăgușin,Andrei Rațiu,Matei Ilie,Andrei Borza,Andrei Burcă,Razvan Marin,Nicolae Stanciu,Ianis Hagi,Dennis Man,Valentin Mihăilă,Denis Drăguș|Nicolae Stanciu:OS:33:75,Denis Drăguș:FV:27:74,Andrei Burcă:DEF:33:73
+SVK|Slovakya|U|#0b4ea2|#ffffff|h#ffffff,#0b4ea2,#ee1c25;s#ee1c25,#ffffff|71|sl|Martin Dúbravka,Marek Rodák,Milan Škriniar,Dávid Hancko,Denis Vavro,Norbert Gyömbér,Stanislav Lobotka,Ondrej Duda,Juraj Kucka,László Bénes,Tomáš Suslov,Leo Sauer,Lukáš Haraslín,David Strelec,Robert Boženík|Ondrej Duda:OS:31:75,Denis Vavro:DEF:30:75,Tomáš Suslov:OS:24:75,David Strelec:FV:25:75,László Bénes:OS:28:74,Norbert Gyömbér:DEF:34:73
+SVN|Slovenya|U|#ffffff|#005da4|h#ffffff,#005da4,#ed1c24;d#005da4|71|sl|Jan Oblak,Jaka Bijol,Vanja Drkušić,Erik Janža,Žan Karničnik,Petar Stojanović,Adam Gnezda Čerin,Timi Max Elšnik,Benjamin Šeško,Andraž Šporar,Jan Mlakar|Adam Gnezda Čerin:OS:27:76,Žan Karničnik:DEF:31:74,Erik Janža:DEF:33:73,Petar Stojanović:DEF:30:73
+GEO|Gürcistan|U|#ffffff|#ff0000|h#ffffff;+#ff0000;g#ff0000|71|ge|Giorgi Mamardashvili,Irakli Azarovi,Otar Kakabadze,Guram Kashia,Luka Lochoshvili,Giorgi Kochorashvili,Giorgi Chakvetadze,Khvicha Kvaratskhelia,Georges Mikautadze,Zuriko Davitashvili,Saba Lobzhanidze|Otar Kakabadze:DEF:31:74
+ALB|Arnavutluk|U|#e41e20|#111111|h#e41e20;o#111111|71|al|Thomas Strakosha,Berat Djimsiti,Elseid Hysaj,Mario Mitaj,Arlind Ajeti,Kristjan Asllani,Qazim Laçi,Ylber Ramadani,Nedim Bajrami,Ernest Muçi,Armando Broja,Rey Manaj,Jasir Asani,Myrto Uzuni|Berat Djimsiti:DEF:33:78,Kristjan Asllani:OS:24:77,Armando Broja:FV:24:75,Elseid Hysaj:DEF:32:74,Nedim Bajrami:OS:27:74,Jasir Asani:FV:31:74,Myrto Uzuni:FV:31:75
+KVX|Kosova|U|#244aa5|#d0a650|h#244aa5;o#d0a650|70|al|Arijanet Muric,Amir Rrahmani,Mërgim Vojvoda,Fidan Aliti,Florent Hadergjonaj,Leon Avdullahu,Edon Zhegrova,Milot Rashica,Vedat Muriqi|
+BIH|Bosna-Hersek|U|#002395|#fecb00|h#002395;t#fecb00|71|sl|Nikola Vasilj,Tarik Muharemović,Sead Kolašinac,Amar Dedić,Anel Ahmedhodžić,Nikola Katić,Dennis Hadžikadunić,Kerim Alajbegović,Benjamin Tahirović,Edin Višća,Ermedin Demirović,Esmir Bajraktarević,Samed Baždar,Haris Tabaković|Edin Džeko:FV:40:74,Nikola Vasilj:KL:30:77,Haris Tabaković:FV:32:75,Dennis Hadžikadunić:DEF:28:74,Samed Baždar:FV:22:74
+ISL|İzlanda|U|#02529c|#dc1e35|n#02529c,#ffffff,#dc1e35|69|no|Hákon Valdimarsson,Logi Tómasson,Hakon Arnar Haraldsson,Andri Baldursson,Ísak Bergmann Jóhannesson,Mikael Ellertsson,Albert Guðmundsson,Orri Óskarsson,Andri Guðjohnsen|Ísak Bergmann Jóhannesson:OS:23:76,Mikael Ellertsson:OS:24:74,Andri Guðjohnsen:FV:24:74
+FIN|Finlandiya|U|#ffffff|#003580|n#ffffff,#003580|69|no|Lukáš Hrádecký,Glen Kamara,Joel Pohjanpalo,Oliver Antman,Benjamin Källman,Ilmari Niskanen|Joel Pohjanpalo:FV:32:76,Benjamin Källman:FV:28:74
+MKD|Kuzey Makedonya|U|#d20000|#ffe600|h#d20000;o#ffe600|69|sl|Stole Dimitrievski,Visar Musliu,Ezgjan Alioski,Eljif Elmas,Enis Bardhi,Bojan Miovski|Bojan Miovski:FV:27:75,Ezgjan Alioski:DEF:34:73
+NIR|Kuzey İrlanda|U|#00844a|#ffffff|h#ffffff;+#c8102e;o#ffffff;e#c8102e|69|en|Conor Bradley,Dan Ballard,Trai Hume,Paddy McNair,Shea Charles,Isaac Price|Isaac Price:OS:23:74
+ARG|Arjantin|S|#75aadb|#ffffff|h#75aadb,#ffffff,#75aadb;o#f6b40e|79|es|Emiliano Martínez,Gerónimo Rulli,Walter Benítez,Juan Musso,Aarón Anselmino,Lisandro Martínez,Marcos Senesi,Cristian Romero,Juan Foyth,Nahuel Molina,Leonardo Balerdi,Nicolás Tagliafico,Facundo Medina,Nehuén Pérez,Germán Pezzella,Enzo Fernández,Alexis Mac Allister,Valentín Barco,Exequiel Palacios,Nicolás Domínguez,Giovani Lo Celso,Guido Rodríguez,Nico Paz,Máximo Perrone,Equi Fernández,Enzo Barrenechea,Alan Varela,Claudio Echeverri,Thiago Almada,Emiliano Buendía,Alejandro Garnacho,Julián Álvarez,Giuliano Simeone,Facundo Buonanotte,Lautaro Martínez,Nico González@28,Paulo Dybala,Matías Soulé,Santiago Castro,Franco Mastantuono,Joaquín Panichelli,Gianluca Prestianni,Lucas Boyé|Lionel Messi:FV:39:86,Rodrigo De Paul:OS:32:82,Leandro Paredes:OS:32:80,Nicolás Otamendi:DEF:38:78,Gonzalo Montiel:DEF:29:78,Marcos Acuña:DEF:34:77,Thiago Almada:OS:25:81
+BRA|Brezilya|S|#ffdf00|#009c3b|h#009c3b;r#ffdf00;o#002776|80|pt|Alisson Becker,Ederson,Lucas Perri,Gabriel Magalhães,Murillo,Jair Cunha,Éder Militão,Bremer,Wesley,Yan Couto,Dodô,Marquinhos,Lucas Beraldo,Vanderson,Caio Henrique,Alexsandro Ribeiro,Bernardo@31,Abner Vinícius,Diego Carlos,Natan,Carlos Augusto,Gabriel Sara,Fabinho,Bruno Guimarães,Andrey Santos,João Gomes,Joelinton,Douglas Luiz,Éderson,João Pedro,Estêvão,Matheus Cunha,Evanilson,Rayan,Igor Thiago,Rodrigo Muniz,Igor Jesus,Richarlison,Sávio,Vinícius Júnior,Rodrygo,Endrick,Raphinha,Gabriel Jesus,Antony,Luis Henrique,Alisson Santos,David Neres,Igor Paixão,Pepê,William Gomes,Marcos Leonardo|Casemiro:OS:34:81,Neymar:FV:34:80,Lucas Paquetá:OS:29:82,Danilo:DEF:35:77,Bento:KL:27:79,Luiz Henrique:FV:25:80,Vitor Roque:FV:21:80,Fabrício Bruno:DEF:30:78
+COL|Kolombiya|S|#fcd116|#003893|h#fcd116,#fcd116,#003893,#ce1126|75|es|Davinson Sánchez,Daniel Muñoz,Jhon Lucumí,Yerry Mina,Johan Mojica,Cristian Borja,Nelson Deossa,Richard Ríos,Jefferson Lerma,Luis Díaz,Duván Zapata,Jhon Durán,Luis Suárez,Cucho Hernández,Rafael Santos Borré|James Rodríguez:OS:35:78,Jhon Arias:FV:28:79,Camilo Vargas:KL:37:77,David Ospina:KL:38:73,Santiago Arias:DEF:34:74,Juan Fernando Quintero:OS:33:76,Richard Ríos:OS:26:80,Jefferson Lerma:OS:31:78,Johan Mojica:DEF:34:76,Rafael Santos Borré:FV:31:76
+URU|Uruguay|S|#5cbfeb|#111111|h#ffffff,#0038a8,#ffffff,#0038a8,#ffffff|76|es|Franco Israel,Ronald Araújo,José Giménez,Mathías Olivera,Santiago Mouriño,Sebastián Cáceres,Federico Valverde,Rodrigo Bentancur,Manuel Ugarte,Lucas Torreira,Rodrigo Zalazar,Maximiliano Araújo,Martín Satriano,Álvaro Rodríguez,Facundo Pellistri,Luciano Rodríguez|Darwin Núñez:FV:27:81,Giorgian de Arrascaeta:OS:32:82,Sergio Rochet:KL:33:78,Matías Viña:DEF:28:77,Guillermo Varela:DEF:33:75,Nicolás de la Cruz:OS:29:79,Federico Viñas:FV:28:76,Facundo Pellistri:FV:24:76
+ECU|Ekvador|S|#ffdd00|#034ea2|h#ffdd00,#ffdd00,#034ea2,#ed1c24;o#6b4a2b;e#7ec8e3|73|es|Piero Hincapié,Willian Pacho,Pervis Estupiñán,Joel Ordóñez,Moisés Caicedo,Kendry Páez,Alan Franco,Nilson Angulo,Gonzalo Plata,Jeremy Sarmiento,John Yeboah|Hernán Galíndez:KL:39:74,Enner Valencia:FV:36:76,Ángelo Preciado:DEF:28:76,Pedro Vite:OS:24:75,Gonzalo Plata:FV:25:77,Alan Franco:OS:28:76,Kendry Páez:OS:19:75,John Yeboah:FV:26:76
+PAR|Paraguay|S|#d52b1e|#0038a8|h#d52b1e,#ffffff,#0038a8;e#c9a227|73|es|Omar Alderete,Juan Cáceres,Diego Gómez,Julio Enciso,Antonio Sanabria|Gustavo Gómez:DEF:33:80,Junior Alonso:DEF:33:77,Andrés Cubas:OS:30:76,Miguel Almirón:OS:32:77,Ramón Sosa:FV:27:77,Orlando Gill:KL:26:74,Antonio Sanabria:FV:30:76,Juan Cáceres:DEF:26:75
+VEN|Venezuela|S|#7b1e3b|#ffcc00|h#ffcc00,#00247d,#cf142b|71|es|Jon Aramburu,Yangel Herrera,Cristian Cásseres,Jesús Ramírez|Salomón Rondón:FV:36:74,Yeferson Soteldo:FV:29:75,Nahuel Ferraresi:DEF:27:75,Rafael Romo:KL:36:72
+CHI|Şili|S|#d52b1e|#0039a6|h#ffffff,#d52b1e;q#0039a6|71|es|Gabriel Suazo,Guillermo Maripán,Marcelino Núñez,Darío Osorio,Ben Brereton Díaz|Alexis Sánchez:FV:37:73,Erick Pulgar:OS:32:76,Paulo Díaz:DEF:32:75,Guillermo Maripán:DEF:32:76,Ben Brereton Díaz:FV:27:74
+PER|Peru|S|#ffffff|#d91023|v#d91023,#ffffff,#d91023|70|es|Renato Tapia,Marcos López,Alexander Callens,Gianluca Lapadula|Pedro Gallese:KL:36:75,Luis Advíncula:DEF:36:73,Renato Tapia:OS:31:74,Marcos López:DEF:26:74,Alexander Callens:DEF:34:72,Gianluca Lapadula:FV:36:71
+BOL|Bolivya|S|#007934|#f9e300|h#d52b1e,#f9e300,#007934|68|es|Miguel Terceros|Miguel Terceros:OS:22:74,Carlos Lampe:KL:39:69
+USA|ABD|N|#ffffff|#b22234|h#b22234,#ffffff,#b22234,#ffffff,#b22234,#ffffff,#b22234;q#3c3b6e|74|en|Chris Richards,Antonee Robinson,Joe Scally,Sergiño Dest,Alex Freeman,Cameron Carter-Vickers,Auston Trusty,Mark McKenzie,Tyler Adams,Johnny Cardoso,Yunus Musah,Weston McKennie,Malik Tillman,Gio Reyna,Tanner Tessmann,Haji Wright,Brenden Aaronson,Christian Pulisic,Timothy Weah,Folarin Balogun,Ricardo Pepi,Josh Sargent|Matt Freese:KL:28:76,Matt Turner:KL:32:75,Diego Luna:OS:23:76,Miles Robinson:DEF:29:75,Josh Sargent:FV:26:77
+MEX|Meksika|N|#006847|#ce1126|v#006847,#ffffff,#ce1126;o#8a5a2b|74|es|Johan Vásquez,César Montes,Obed Vargas,Orbelín Pineda,Álvaro Fidalgo,Edson Álvarez,Luis Chávez,Santiago Giménez,Raúl Jiménez,Julián Quiñones|Raúl Rangel:KL:26:76,Luis Malagón:KL:29:77,Jesús Gallardo:DEF:32:75,Jorge Sánchez:DEF:28:74,Israel Reyes:DEF:26:75,César Montes:DEF:29:77,Edson Álvarez:OS:28:79,Erik Lira:OS:26:76,Gilberto Mora:OS:17:75,Marcel Ruiz:OS:25:77,Raúl Jiménez:FV:35:79,Alexis Vega:FV:28:77,Roberto Alvarado:FV:27:77,Germán Berterame:FV:27:77,Hirving Lozano:FV:31:77,Luis Chávez:OS:30:77,Julián Quiñones:FV:29:79
+CAN|Kanada|N|#d80621|#ffffff|v#d80621,#ffffff,#ffffff,#d80621;o#d80621|73|en|Alphonso Davies,Derek Cornelius,Moïse Bombito,Alistair Johnston,Luc de Fougerolles,Alfie Jones,Ismaël Koné,Stephen Eustáquio,Niko Sigur,Ali Ahmed,Promise David,Jonathan David,Tajon Buchanan,Tani Oluwaseyi,Cyle Larin|Dayne St. Clair:KL:29:76,Maxime Crépeau:KL:32:73,Richie Laryea:DEF:31:74,Jacob Shaffelburg:FV:26:74,Stephen Eustáquio:OS:29:78,Cyle Larin:FV:31:76,Ali Ahmed:FV:25:75,Luc de Fougerolles:DEF:20:73,Alfie Jones:DEF:28:73
+PAN|Panama|N|#d21034|#005293|h#ffffff,#d21034;q#005293|69|es|Amir Murillo,José Córdoba,Andrés Andrade|Adalberto Carrasquilla:OS:27:76,Orlando Mosquera:KL:31:72,César Blackman:DEF:28:72,Ismael Díaz:FV:29:74,José Fajardo:FV:32:71,Cecilio Waterman:FV:35:71,José Córdoba:DEF:25:74
+CRC|Kosta Rika|N|#ce1126|#002b7f|h#002b7f,#ffffff,#ce1126,#ffffff,#002b7f|69|es|Jeyland Mitchell,Brandon Aguilera|Keylor Navas:KL:39:77,Manfred Ugalde:FV:24:77,Francisco Calvo:DEF:34:71
+JAM|Jamaika|N|#fed100|#009b3a|h#009b3a;/#fed100|70|en|Ethan Pinnock,Joel Latibeaudiere,Dexter Lembikisa,Isaac Hayden,Demarai Gray,Leon Bailey,Bobby De Cordova-Reid,Shamar Nicholson,Renaldo Cephas|Andre Blake:KL:35:75,Leon Bailey:FV:29:77,Demarai Gray:FV:30:76,Bobby De Cordova-Reid:OS:33:74,Isaac Hayden:OS:31:72,Shamar Nicholson:FV:29:72,Dexter Lembikisa:DEF:22:71
+CUW|Curaçao|N|#002b7f|#f9e814|h#002b7f,#002b7f,#f9e814,#002b7f|68|nl|Armando Obispo,Livano Comenencia,Riechedly Bazoer,Sherel Floranus,Joshua Brenet,Leandro Bacuna,Juninho Bacuna,Sontje Hansen,Tahith Chong,Gervane Kastaneer,Jearl Margaritha,Kenji Gorré|Eloy Room:KL:37:71,Tahith Chong:FV:26:74,Livano Comenencia:DEF:22:73,Riechedly Bazoer:OS:30:73,Kenji Gorré:FV:32:71
+HAI|Haiti|N|#00209f|#d21034|h#00209f,#d21034|67|fr|Carlens Arcus,Jean-Ricner Bellegarde,Danley Jean Jacques,Josué Casimir,Frantzdy Pierrot,Wilson Isidor|Johny Placide:KL:38:70,Duckens Nazon:FV:32:71,Jean-Ricner Bellegarde:OS:28:77,Frantzdy Pierrot:FV:31:74,Danley Jean Jacques:OS:26:73,Josué Casimir:FV:25:72
+JPN|Japonya|A|#1b2a6b|#ffffff|h#ffffff;o#bc002d|75|jp|Zion Suzuki,Hiroki Itō,Kō Itakura,Yukinari Sugawara,Tsuyoshi Watanabe,Ayumu Seko,Takehiro Tomiyasu,Kota Takai,Daiki Hashioka,Junnosuke Suzuki,Wataru Endo,Daichi Kamada,Ao Tanaka,Hidemasa Morita,Ritsu Dōan,Kaishū Sano,Kodai Sano,Reo Hatate,Joel Chima Fujita,Yuito Suzuki,Kaoru Mitoma,Daizen Maeda,Takefusa Kubo,Takumi Minamino,Junya Itō,Ayase Ueda,Kyogo Furuhashi,Keito Nakamura,Koki Ogawa,Shuto Machino,Keisuke Goto|Keisuke Osako:KL:27:75,Joel Chima Fujita:OS:24:77,Shuto Machino:FV:27:77,Keisuke Goto:FV:21:75,Kota Takai:DEF:22:76
+KOR|Güney Kore|A|#c8102e|#0b2a5b|h#ffffff;y#cd2e3a,#0047a0|73|kr|Kim Min-jae,Seol Young-woo,Lee Han-beom,Lee Tae-seok,Lee Kang-in,Lee Jae-sung,Hwang In-beom,Paik Seung-ho,Jens Castrop,Bae Jun-ho,Hwang Hee-chan,Oh Hyeon-gyu,Eom Ji-sung,Yang Min-hyeok,Cho Gue-sung|Son Heung-min:FV:34:81,Jo Hyeon-woo:KL:34:76,Kim Seung-gyu:KL:35:75,Kim Moon-hwan:DEF:31:73,Park Jin-seob:DEF:30:74,Kim Jin-gyu:OS:29:74,Paik Seung-ho:OS:29:75,Lee Han-beom:DEF:24:75,Lee Tae-seok:DEF:24:74,Bae Jun-ho:OS:23:75,Eom Ji-sung:FV:24:75,Cho Gue-sung:FV:28:76
+IRN|İran|A|#ffffff|#da0000|h#239f40,#ffffff,#da0000|72|ar|Mehdi Taremi,Alireza Jahanbakhsh|Alireza Beiranvand:KL:33:76,Sardar Azmoun:FV:31:77,Saman Ghoddos:OS:33:74,Saeid Ezatolahi:OS:29:74,Ramin Rezaeian:DEF:36:73,Milad Mohammadi:DEF:32:73,Mehdi Ghayedi:FV:27:75,Mohammad Mohebi:FV:27:75
+AUS|Avustralya|A|#ffcd00|#00843d|h#00008b;q#c8102e;o#ffffff|71|en|Alessandro Circati,Harry Souttar,Jordan Bos,Cameron Burgess,Lewis Miller,Jackson Irvine,Riley McGree,Connor Metcalfe,Ajdin Hrustic,Nestory Irankunda,Kusini Yengi,Mohamed Touré|Mathew Ryan:KL:34:74,Jackson Irvine:OS:33:76,Harry Souttar:DEF:27:75,Jordan Bos:DEF:23:75,Cameron Burgess:DEF:30:74,Riley McGree:OS:27:75,Connor Metcalfe:OS:26:74,Mohamed Touré:FV:22:74,Kusini Yengi:FV:27:72,Ajdin Hrustic:OS:30:73,Lewis Miller:DEF:26:72
+KSA|Suudi Arabistan|A|#006c35|#ffffff|h#006c35;-#ffffff|71|ar||Salem Al-Dawsari:FV:35:78,Firas Al-Buraikan:FV:26:76,Saleh Al-Shehri:FV:32:74,Mohammed Al-Owais:KL:34:74,Nawaf Al-Aqidi:KL:26:74,Saud Abdulhamid:DEF:27:75,Hassan Tambakti:DEF:27:76,Mohamed Kanno:OS:31:75,Musab Al-Juwayr:OS:23:76
+QAT|Katar|A|#8a1538|#ffffff|v#ffffff,#8a1538,#8a1538|69|ar||Akram Afif:FV:29:77,Almoez Ali:FV:30:75,Meshaal Barsham:KL:28:73,Hassan Al-Haydos:OS:35:72,Boualem Khoukhi:DEF:36:71,Pedro Miguel:DEF:36:71,Edmilson Junior:FV:32:73
+UZB|Özbekistan|A|#ffffff|#0099b5|h#0099b5,#ffffff,#1eb53a|70|uz|Abdukodir Khusanov,Abbosbek Fayzullaev,Eldor Shomurodov|Rustam Ashurmatov:DEF:30:73,Utkir Yusupov:KL:35:72,Otabek Shukurov:OS:30:73,Oston Urunov:FV:25:73,Khojiakbar Alijonov:DEF:29:72,Jaloliddin Masharipov:OS:33:72
+JOR|Ürdün|A|#ce1126|#ffffff|h#111111,#ffffff,#007a3d;t#ce1126|68|ar|Mousa Al-Tamari|Yazan Al-Naimat:FV:27:74,Ali Olwan:FV:26:73,Yazeed Abulaila:KL:33:71,Nizar Al-Rashdan:OS:27:71,Yazan Al-Arab:DEF:30:72
+IRQ|Irak|A|#007a3d|#ffffff|h#ce1126,#ffffff,#111111;o#007a3d|68|ar|Ali Al-Hamadi,Zidane Iqbal,Merchas Doski,Amir Al-Ammari,Hussein Ali,Aimar Sher|Aymen Hussein:FV:30:74,Mohanad Ali:FV:26:72,Jalal Hassan:KL:35:71,Ibrahim Bayesh:OS:26:72,Zidane Iqbal:OS:23:73,Ali Al-Hamadi:FV:24:73,Amir Al-Ammari:OS:29:72,Hussein Ali:DEF:24:71,Aimar Sher:OS:23:71
+IDN|Endonezya|A|#ff0000|#ffffff|h#ff0000,#ffffff|68|id|Maarten Paes,Jay Idzes,Kevin Diks,Calvin Verdonk,Mees Hilgers,Justin Hubner,Dean James,Eliano Reijnders,Thom Haye,Ole Romeny,Miliano Jonathans|Ole Romeny:FV:26:74,Eliano Reijnders:DEF:25:73,Thom Haye:OS:31:73
+MAR|Fas|C|#c1272d|#006233|h#c1272d;o#006233|77|ar|Achraf Hakimi,Noussair Mazraoui,Chadi Riad,Omar El Hilali,Nayef Aguerd,Anass Salah-Eddine,Adam Masina,Jawad El Yamiq,Adam Aznou,Abdelhamid Aït Boudlal,Ayyoub Bouaddi,Neil El Aynaoui,Bilal El Khannouss,Sofyan Amrabat,Azzedine Ounahi,Oussama Targhalline,Reda Belahyane,Amine Harit,Ismael Saibari,Benjamin Bouchouari,Amine Adli,Chemsdine Talbi,Brahim Díaz,Couhaib Driouech,Abde Ezzalzouli,Eliesse Ben Seghir,Hamza Igamane,Osame Sahraoui,Ayoub El Kaabi,Tarik Tissoudali,Ilias Akhomach,Youssef En-Nesyri|Yassine Bounou:KL:35:83,Munir El Kajoui:KL:37:75,Soufiane Rahimi:FV:30:78,Azzedine Ounahi:OS:26:80,Youssef En-Nesyri:FV:29:81,Oussama Targhalline:OS:24:75,Adam Masina:DEF:32:75,Abdelhamid Aït Boudlal:DEF:20:75
+SEN|Senegal|C|#ffffff|#00853f|v#00853f,#fdef42,#e31b23;o#00853f|76|af|Yehvann Diouf,Mory Diaw,El Hadji Malick Diouf,Moussa Niakhaté,Krépin Diatta,Ismail Jakobs,Abdoulaye Seck,Mamadou Sarr,Antoine Mendy,Pape Matar Sarr,Pape Gueye,Lamine Camara,Habib Diarra,Idrissa Gueye,Pathé Ciss,Ismaïla Sarr,Iliman Ndiaye,Nicolas Jackson,Ibrahim Mbaye,Assane Diao,Boulaye Dia,Cheikh Sabaly,Habib Diallo|Édouard Mendy:KL:34:80,Kalidou Koulibaly:DEF:35:80,Sadio Mané:FV:34:81,Boulaye Dia:FV:29:77,Habib Diallo:FV:31:76,Mory Diaw:KL:33:74,Abdoulaye Seck:DEF:34:75
+EGY|Mısır|C|#ce1126|#ffffff|h#ce1126,#ffffff,#111111;o#c09300|73|ar|Mohamed Abdelmonem,Mohamed Salah,Omar Marmoush,Mostafa Mohamed,Haissem Hassan|Mohamed El Shenawy:KL:37:75,Mostafa Shobeir:KL:26:75,Mohamed Hany:DEF:30:74,Ramy Rabia:DEF:33:74,Ahmed Fatouh:DEF:28:74,Emam Ashour:OS:28:76,Marwan Attia:OS:28:75,Hamdy Fathy:OS:31:75,Ahmed Sayed Zizo:FV:30:76,Trézéguet:FV:31:75,Haissem Hassan:FV:24:75
+ALG|Cezayir|C|#ffffff|#006233|v#006233,#ffffff;k#d21034|75|ar|Luca Zidane,Anthony Mandrea,Rayan Aït-Nouri,Ramy Bensebaini,Aïssa Mandi,Jaouen Hadjam,Rafik Belghali,Samir Chergui,Farès Chaïbi,Ibrahim Maza,Hicham Boudaoui,Himad Abdelli,Ilan Kebbal,Ramiz Zerrouki,Nabil Bentaleb,Ismaël Bennacer,Mohamed Amoura,Amine Gouiri,Anis Hadj Moussa,Said Benrahma|Riyad Mahrez:FV:35:80,Houssem Aouar:OS:28:79,Alexis Guendouz:KL:30:74,Baghdad Bounedjah:FV:34:75,Ismaël Bennacer:OS:28:78,Nabil Bentaleb:OS:31:77,Ramiz Zerrouki:OS:28:76,Luca Zidane:KL:28:75,Anthony Mandrea:KL:29:74
+NGA|Nijerya|C|#008751|#ffffff|v#008751,#ffffff,#008751|75|af|Maduka Okoye,Calvin Bassey,Ola Aina,Semi Ajayi,Zaidu Sanusi,Bruno Onyemaechi,Chidozie Awaziem,Benjamin Frederick,Igoh Ogbu,Wilfred Ndidi,Alex Iwobi,Raphael Onyedika,Fisayo Dele-Bashiru,Frank Onyeka,Christantus Uche,Victor Osimhen,Ademola Lookman,Samuel Chukwueze,Moses Simon,Terem Moffi,Nathan Tella,Paul Onuachu,Tolu Arokodare,Cyriel Dessers,Gift Orban,George Ilenikhena,Akor Adams,Chidera Ejuke|Stanley Nwabali:KL:30:76,Benjamin Frederick:DEF:21:75
+CIV|Fildişi Sahili|C|#ff8200|#009a44|v#ff8200,#ffffff,#009a44|76|af|Yahia Fofana,Alban Lafont,Wilfried Singo,Emmanuel Agbadou,Ousmane Diomande,Evan Ndicka,Odilon Kossounou,Guéla Doué,Armel Zohouri,Willy Boly,Ibrahim Sangaré,Franck Kessié,Seko Fofana,Hamed Traorè,Christ Inao Oulaï,Mohamed Diomande,Malick Yalcouyé,Amad Diallo,Yan Diomande,Evann Guessand,Nicolas Pépé,Simon Adingra,Bazoumana Touré,Jérémie Boga,Jean-Philippe Krasso,Sébastien Haller,Oumar Diakité|Oumar Diakité:FV:22:75,Sébastien Haller:FV:32:77,Willy Boly:DEF:35:75
+CMR|Kamerun|C|#007a5e|#ce1126|v#007a5e,#ce1126,#fcd116;o#fcd116|74|af|André Onana,Devis Epassy,Enzo Boyomo,Nouhou Tolo,Jackson Tchatchoua,Christopher Wooh,Jean-Charles Castelletto,Malcom Bokele,Carlos Baleba,Frank Anguissa,Olivier Kemen,Pierre Kunde,Arthur Avom,Martin Hongla,Yvan Neyou,Bryan Mbeumo,Vincent Aboubakar,Etta Eyong,Christian Kofane,Georges-Kévin Nkoudou,Danny Namaso,Bil Nsongo,Frank Magri|Jackson Tchatchoua:DEF:24:77,Nouhou Tolo:DEF:29:75,Christopher Wooh:DEF:24:76,Jean-Charles Castelletto:DEF:31:75,Georges-Kévin Nkoudou:FV:31:74,Devis Epassy:KL:33:74,Martin Hongla:OS:28:75,Danny Namaso:FV:25:75
+GHA|Gana|C|#ffffff|#006b3f|h#ce1126,#fcd116,#006b3f;o#111111|73|af|Lawrence Ati-Zigi,Mohammed Salisu,Jerome Opoku,Kojo Peprah Oppong,Alidu Seidu,Gideon Mensah,Alexander Djiku,Tariq Lamptey,Jonas Adjetey,Abdul Mumin,Mohammed Kudus,Salis Abdul Samed,Elisha Owusu,Thomas Partey,Caleb Yirenkyi,Kwasi Sibo,Antoine Semenyo,Abdul Fatawu,Kamaldeen Sulemana,Ernest Nuamah,Iñaki Williams,Jordan Ayew,Brandon Thomas-Asante,Prince Adu|Thomas Partey:OS:33:79,Jordan Ayew:FV:34:75,Alexander Djiku:DEF:31:77,Tariq Lamptey:DEF:25:75,Jonas Adjetey:DEF:22:76,Abdul Mumin:DEF:28:75,Lawrence Ati-Zigi:KL:29:74,Kwasi Sibo:OS:28:74,Prince Adu:FV:22:74
+TUN|Tunus|C|#e70013|#ffffff|h#e70013;o#ffffff|71|ar|Ali Abdi,Montassar Talbi,Dylan Bronn,Yan Valery,Adem Arous,Mortadha Ben Ouanes,Ellyes Skhiri,Hannibal Mejbri,Anis Ben Slimane,Ismaël Gharbi,Elias Achouri,Hazem Mastouri,Elias Saad|Aymen Dahmen:KL:29:74,Ferjani Sassi:OS:34:73,Hannibal Mejbri:OS:23:77,Elias Achouri:FV:27:76,Dylan Bronn:DEF:31:74,Yan Valery:DEF:27:75,Anis Ben Slimane:OS:25:75,Elias Saad:FV:26:75,Hazem Mastouri:FV:29:73,Ismaël Gharbi:OS:22:74
+MLI|Mali|C|#fcd116|#14b53a|v#14b53a,#fcd116,#ce1126|73|af|Hamari Traoré,Boubakar Kouyaté,Falaye Sacko,Yves Bissouma,Amadou Haidara,Mamadou Sangaré,Lassana Coulibaly,Kamory Doumbia,Dorgeles Nene,Lassine Sinayoko,El Bilal Touré|Djigui Diarra:KL:31:75,Mohamed Camara:OS:26:79,Aliou Dieng:OS:28:76,Amadou Haidara:OS:28:78,Boubakar Kouyaté:DEF:29:75,Falaye Sacko:DEF:31:73
+COD|Kongo DC|C|#007fff|#f7d618|h#007fff;/#ce1021|72|af|Lionel Mpasi,Aaron Wan-Bissaka,Chancel Mbemba,Axel Tuanzebe,Arthur Masuaku,Joris Kayembe,Noah Sadiki,Ngal'ayel Mukau,Samuel Moutoussamy,Edo Kayembe,Charles Pickel,Yoane Wissa,Cédric Bakambu,Théo Bongonda,Meschack Elia,Nathanaël Mbuku,Simon Banza|Fiston Mayele:FV:32:76,Chancel Mbemba:DEF:32:78,Cédric Bakambu:FV:35:75,Théo Bongonda:FV:30:76,Edo Kayembe:OS:28:76,Samuel Moutoussamy:OS:30:75,Charles Pickel:OS:29:75,Meschack Elia:FV:29:76,Nathanaël Mbuku:FV:24:75,Simon Banza:FV:30:77
+RSA|Güney Afrika|C|#ffb81c|#007749|h#e03c31,#ffffff,#007749,#ffffff,#001489;t#ffb81c|70|af|Siyabonga Ngezana,Sphephelo Sithole,Lyle Foster|Ronwen Williams:KL:34:76,Teboho Mokoena:OS:29:75,Khuliso Mudau:DEF:31:74,Aubrey Modiba:DEF:31:74,Mbekezeli Mbokazi:DEF:20:74,Relebohile Mofokeng:FV:21:75,Oswin Appollis:FV:25:74,Lyle Foster:FV:26:77,Sphephelo Sithole:OS:27:74,Siyabonga Ngezana:DEF:29:75
+CPV|Yeşil Burun|C|#003893|#ffffff|h#003893,#003893,#ffffff,#cf2027,#ffffff,#003893|68|pt|Sidny Lopes Cabral,Wagner Pina,Logan Costa,Steven Moreira,Jamiro Monteiro,Deroy Duarte,Laros Duarte,Telmo Arcanjo,Ryan Mendes,Jovane Cabral,Dailon Livramento,Garry Rodrigues,Nuno da Costa,Willy Semedo,Hélio Varela|Vozinha:KL:40:70,Roberto Lopes:DEF:34:72,Steven Moreira:DEF:32:74,Jamiro Monteiro:OS:33:73,Deroy Duarte:OS:27:74,Laros Duarte:OS:29:73,Jovane Cabral:FV:28:73,Ryan Mendes:FV:36:71,Dailon Livramento:FV:25:73,Garry Rodrigues:FV:36:71,Willy Semedo:FV:32:72
+BFA|Burkina Faso|C|#009e49|#ef2b2d|h#ef2b2d,#009e49;o#fcd116|71|af|Hervé Koffi,Edmond Tapsoba,Issa Kaboré,Steeve Yago,Adamo Nagalo,Blati Touré,Gustavo Sangaré,Dango Ouattara,Bertrand Traoré,Lassina Traoré,Mohamed Konaté,Cyriaque Irié|Bertrand Traoré:FV:31:76,Issa Kaboré:DEF:25:74,Steeve Yago:DEF:34:73,Blati Touré:OS:32:74,Gustavo Sangaré:OS:30:73,Mohamed Konaté:FV:29:73
+GUI|Gine|C|#ce1126|#fcd116|v#ce1126,#fcd116,#009460|70|af|Mouctar Diakhaby,Issiaga Sylla,Saïdou Sow,Ilaix Moriba,Amadou Diawara,Abdoulaye Touré,Naby Keïta,Aguibou Camara,Morlaye Sylla,Serhou Guirassy,Mohamed Bayo|Amadou Diawara:OS:29:74,Abdoulaye Touré:OS:32:75,Aguibou Camara:OS:25:75,Morlaye Sylla:FV:28:75,Issiaga Sylla:DEF:32:75,Saïdou Sow:DEF:24:74
+GAB|Gabon|C|#fcd116|#009e60|h#009e60,#fcd116,#3a75c4|68|af|Bruno Ecuele Manga,Aaron Appindangoyé,Mario Lemina,Didier Ndong,Guélor Kanga,Pierre-Emerick Aubameyang,Shavy Babicka|Denis Bouanga:FV:31:80,Didier Ndong:OS:32:73,Shavy Babicka:FV:26:73,Bruno Ecuele Manga:DEF:38:70
+ANG|Angola|C|#cc092f|#111111|h#cc092f,#111111;o#ffcb00|69|pt|Clinton Mata,David Carmo,Jonathan Buatu,Kialonda Gaspar,M'Bala Nzola,Zito Luvumbo,Gelson Dala,Randy Nteka|David Carmo:DEF:27:77,Zito Luvumbo:FV:24:75,Gelson Dala:FV:30:75
+NZL|Yeni Zelanda|O|#ffffff|#111111|h#00247d;q#c8102e;o#c8102e|67|en|Liberato Cacace,Tyler Bindon,Joe Bell,Marko Stamenic,Matthew Garbett,Sarpreet Singh,Chris Wood,Ben Waine,Elijah Just|Max Crocombe:KL:33:70,Michael Boxall:DEF:38:70,Marko Stamenic:OS:24:75,Liberato Cacace:DEF:26:75,Tyler Bindon:DEF:21:74,Joe Bell:OS:27:73,Matthew Garbett:OS:24:73,Sarpreet Singh:OS:27:72,Elijah Just:FV:26:73,Ben Waine:FV:25:72`,
+/* Kulüpler Dünya Kupası'na Avrupa dışından gelenler: ad|kısa|kıta|renk1|renk2|güç|milliyet. Kadroları uydurmadır. */
+k:`
+Palmeiras|PAL|S|#006437|#ffffff|79|BRA
+Flamengo|FLA|S|#c3281e|#111111|79|BRA
+Fluminense|FLU|S|#8a1538|#00613c|76|BRA
+Cruzeiro|CRU|S|#003a94|#ffffff|76|BRA
+River Plate|RIV|S|#ffffff|#e2001a|77|ARG
+Boca Juniors|BOC|S|#103f79|#f3b229|76|ARG
+Monterrey|MTY|N|#0a2240|#ffffff|75|MEX
+Club América|AME|N|#f6eb16|#0a2240|75|MEX
+Inter Miami|MIA|N|#f7b5cd|#231f20|75|USA
+LAFC|LAF|N|#111111|#c39e6d|74|USA
+Seattle Sounders|SEA|N|#5d9741|#005595|73|USA
+Al-Hilal|HIL|A|#1b4fa3|#ffffff|79|KSA
+Al-Nassr|NAS|A|#f7d417|#1b4fa3|78|KSA
+Kawasaki Frontale|KAW|A|#23b7ec|#111111|73|JPN
+Ulsan HD|ULS|A|#1b4fa3|#f3b229|72|KOR
+Al Ahly|AHL|C|#c8102e|#ffffff|75|EGY
+Mamelodi Sundowns|MAM|C|#ffe600|#00843d|73|RSA
+Espérance Tunis|EST|C|#c8102e|#f3b229|72|TUN
+Wydad|WAC|C|#c8102e|#ffffff|72|MAR
+Auckland City|AUC|O|#0b2a5b|#ffffff|60|NZL`,
+kp:{'Al-Nassr':'Cristiano Ronaldo,João Félix,Kingsley Coman','Al-Hilal':'Theo Hernández,Rúben Neves,Sergej Milinković-Savić,Darwin Núñez,Yassine Bounou,Salem Al-Dawsari,Hassan Tambakti','Inter Miami':'Lionel Messi,Rodrigo De Paul','LAFC':'Son Heung-min,Denis Bouanga','Flamengo':'Giorgian de Arrascaeta,Nicolás de la Cruz,Danilo,Guillermo Varela','Palmeiras':'Vitor Roque,Gustavo Gómez,Jhon Arias,Ramón Sosa','Boca Juniors':'Leandro Paredes','River Plate':'Marcos Acuña,Gonzalo Montiel,Juan Fernando Quintero','Al Ahly':'Mohamed El Shenawy,Emam Ashour,Marwan Attia,Ahmed Sayed Zizo,Trézéguet','Mamelodi Sundowns':'Ronwen Williams,Teboho Mokoena,Khuliso Mudau,Aubrey Modiba','Club América':'Luis Malagón','Ulsan HD':'Jo Hyeon-woo'},
+/* yeni ve kadro tamamlayan oyuncuların isimleri: adlar / soyadlar */
+ad:{
+ en:'Harry,Jack,Oliver,George,Charlie,Alfie,Freddie,Tommy,Ryan,Callum,Lewis,Connor,Luke,Kyle/Walker,Taylor,Hughes,Cooper,Bennett,Fletcher,Harrison,Marsh,Porter,Reid,Dawson,Barker,Holloway,Pearce',
+ fr:'Hugo,Jules,Théo,Mathis,Enzo,Nolan,Yanis,Axel,Rayan,Kévin,Loïc,Bastien,Maxime,Quentin/Dubois,Moreau,Laurent,Bernard,Fontaine,Girard,Lefèvre,Mercier,Blanchard,Rousseau,Perrin,Chevalier,Marchand,Lambert',
+ es:'Mateo,Diego,Pablo,Álvaro,Sergio,Javier,Nicolás,Tomás,Joaquín,Facundo,Santiago,Bruno,Iván,Emilio/García,Fernández,Romero,Herrera,Navarro,Torres,Ramos,Medina,Castro,Vega,Molina,Ortega,Suárez,Cabrera',
+ pt:'João,Pedro,Rafael,Lucas,Gabriel,Bruno,Thiago,Diogo,Tiago,Caio,Vinícius,Matheus,André,Gustavo/Silva,Santos,Costa,Pereira,Lopes,Mendes,Almeida,Rocha,Ribeiro,Barbosa,Carvalho,Moreira,Teixeira,Nunes',
+ de:'Jonas,Felix,Leon,Lukas,Niklas,Tim,Moritz,Julian,Fabian,Tobias,Simon,David,Marco,Elias/Müller,Schmidt,Weber,Fischer,Wagner,Becker,Hofer,Keller,Vogel,Brunner,Schulz,Krüger,Baumann,Winkler',
+ it:'Luca,Marco,Matteo,Lorenzo,Andrea,Davide,Simone,Filippo,Tommaso,Riccardo,Alessio,Edoardo,Gabriele,Nicola/Rossi,Bianchi,Ricci,Esposito,Colombo,Moretti,Conti,Marini,Greco,Bruno,Galli,Ferrara,Rinaldi,Serra',
+ nl:'Daan,Sem,Luuk,Bram,Thijs,Jesse,Ruben,Stijn,Milan,Lars,Niels,Jasper,Koen,Wout/Jansen,de Vries,Bakker,Visser,Smit,Peeters,Maes,Willems,Mulder,Bos,Vermeulen,Hendriks,Dekker,Claes',
+ no:'Erik,Lars,Magnus,Emil,Oskar,Henrik,Anders,Mikkel,Kasper,Jonas,Sander,Filip,Viktor,Axel/Hansen,Nielsen,Lindqvist,Johansen,Larsen,Berg,Eriksson,Dahl,Nilsen,Holm,Strand,Lund,Karlsson,Solberg',
+ sl:'Luka,Marko,Ivan,Filip,Jan,Petr,Tomáš,Nikola,Stefan,Dario,Mateusz,Andrej,Milan,Denis/Horvat,Kovač,Novak,Petrović,Jovanović,Marić,Babić,Kolar,Dvořák,Kowalski,Bondar,Savić,Zeman,Popović',
+ gr:'Giorgos,Dimitris,Nikos,Kostas,Giannis,Christos,Panagiotis,Stavros,Thanos,Vasilis/Papadopoulos,Nikolaidis,Georgiou,Pappas,Antoniou,Makris,Karagiannis,Vlachos,Dimitriou,Samaras',
+ hu:'Bence,Máté,Ádám,Dávid,Gergő,Balázs,Zoltán,Krisztián,Tamás,Dániel/Nagy,Kovács,Szabó,Horváth,Varga,Kiss,Molnár,Németh,Farkas,Balogh',
+ ro:'Andrei,Alexandru,Mihai,Florin,Cristian,Vlad,Ionuț,Răzvan,Bogdan,Darius/Popescu,Ionescu,Popa,Stoica,Dumitru,Munteanu,Rusu,Marinescu,Neagu,Lazăr',
+ ge:'Giorgi,Luka,Nika,Levan,Davit,Irakli,Saba,Zurab,Otar,Beka/Beridze,Kapanadze,Gelashvili,Maisuradze,Giorgadze,Lomidze,Tsiklauri,Kobakhidze,Chikovani,Gogua',
+ al:'Arben,Ardit,Endri,Klevis,Ermal,Blerim,Liridon,Driton,Valon,Besnik/Hoxha,Shehu,Krasniqi,Gashi,Berisha,Kola,Leka,Dervishi,Morina,Basha',
+ ar:'Ahmed,Mohamed,Youssef,Omar,Karim,Ali,Hassan,Khaled,Sami,Tarek,Bilal,Anas,Hamza,Nabil/Mansour,Haddad,Saleh,Nasser,Khalil,Farouk,Rahmani,Zaki,Hamdi,Saidi,Jaber,Amiri,Najjar,Bakri',
+ af:'Moussa,Ibrahim,Kwame,Emmanuel,Samuel,Abdoulaye,Cheikh,Joseph,Daniel,Oumar,Kofi,Patrick,Souleymane,Victor/Diallo,Traoré,Koné,Mensah,Okafor,Ndiaye,Keita,Boateng,Eze,Cissé,Owusu,Mbarga,Sow,Adeyemi',
+ jp:'Haruto,Yuto,Sota,Ren,Kaito,Riku,Takumi,Daiki,Shota,Kenta,Ryo,Yuki/Sato,Suzuki,Takahashi,Tanaka,Watanabe,Yamamoto,Nakamura,Kobayashi,Kato,Yoshida,Yamada,Mori',
+ kr:'Min-jun,Ji-hoon,Seung-woo,Hyun-woo,Dong-hyun,Tae-yang,Jun-seo,Sung-min,Woo-jin,Young-jae/Kim,Lee,Park,Choi,Jung,Kang,Cho,Yoon,Jang,Lim',
+ uz:'Jasur,Sardor,Bobur,Aziz,Sherzod,Rustam,Doniyor,Otabek,Ulugbek,Farrukh/Karimov,Rakhimov,Yusupov,Tursunov,Nazarov,Ismoilov,Kholmatov,Saidov,Abdullaev,Ergashev',
+ id:'Rizky,Andi,Budi,Dimas,Bayu,Fajar,Yoga,Agus,Reza,Hendra/Pratama,Saputra,Wijaya,Nugroho,Santoso,Hidayat,Setiawan,Kurniawan,Ramadhan,Gunawan'}};
+/*MILLI-SON*/
 
 </script>
 <script>
@@ -545,7 +679,7 @@ const cupSizeFor=()=>S.teams.length>=150?36:S.teams.length>=110?32:16;
 const curAlloc=()=>({36:ALLOC36,32:ALLOC32}[S.cupSize]||ALLOC16);
 const STAGE={g:'Grup',po:'Play-off',r16:'Son 16',qf:'Çeyrek final',sf:'Yarı final',f:'Final'};
 const KO=['po','r16','qf','sf'];
-const GL='ABCDEFGH';
+const GL='ABCDEFGHIJKL';
 
 /* ======================= YARDIMCILAR ======================= */
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -565,15 +699,16 @@ const surname=n=>{const p=String(n).split(' ');return p.length>1?p.slice(1).join
 /* ======================= DURUM ======================= */
 let S=null;
 let UI={set:{sec:'general',lg:'',q:'',team:'',pid:null,tid:null},tab:'overview',start:'menu',league:null,modal:null,sale:null,tour:null,mkt:{pos:'',max:'',lg:'',q:'',all:false},saved:null,form:{},lgView:null,cupView:null};
-const T=id=>S.teams.find(t=>t.id===id);
+const T=id=>id>=1e6?(S.tur?S.tur.teams[id-1e6]:undefined):S.teams.find(t=>t.id===id); // 1e6 ve üstü: turnuva takımı
 // Oyuncu araması: ~2000 oyuncu olduğu için id → oyuncu haritası tutulur (oyuncu dizisi değişince yeniden kurulur)
 let PIDX=null;
 function P(id){
+  if(id>=1e7)return S.tur?S.tur.players[id-1e7]:undefined; // turnuvadaki oyuncu kopyası
   if(!PIDX||PIDX.arr!==S.players){PIDX={arr:S.players,m:new Map()};for(const p of S.players)PIDX.m.set(p.id,p);}
   let p=PIDX.m.get(id);if(!p&&id!=null){p=S.players.find(x=>x.id===id);if(p)PIDX.m.set(id,p);}
   return p;
 }
-const teamPlayers=id=>S.players.filter(p=>p.teamId===id);
+const teamPlayers=id=>(id>=1e6?(S.tur?S.tur.players:[]):S.players).filter(p=>p.teamId===id);
 const userTeam=()=>T(S.userTeamId);
 function addNews(t){S.news.unshift({s:S.season,w:S.slot,t});if(S.news.length>40)S.news.length=40;}
 function emptyFin(){return {tv:0,gate:0,prize:0,cup:0,sales:0,wages:0,buys:0,invest:0,coach:0};}
@@ -608,7 +743,7 @@ function newPlayer(pos,mean,teamId,ageMin=18,ageMax=33){
   const pot=Math.round(clamp(softPot(ovr+(age<22?rint(6,20):age<26?rint(0,7):0)),ovr,94));
   const t=teamId!=null?T(teamId):null,lg=t&&t.lg;
   const names=lg&&DATA[lg]?DATA[lg].isimler:(lg==null&&S.world==='real'?pick(['tr','int']):S.names);
-  const p={id:S.nextId++,name:genName(names),pos,age,ovr,pot,teamId,fit:100,goals:0,apps:0,b:lg?lgBase(lg):(S.base||62)};
+  const nt=natNew(lg),p={id:S.nextId++,name:nt?natName(nt):genName(names),pos,age,ovr,pot,teamId,fit:100,goals:0,apps:0,b:lg?lgBase(lg):(S.base||62)};if(nt)p.nat=nt;
   assignAlt(p);p.value=playerValue(p);p.wage=wageOf(p.value);return p;
 }
 /* Yan mevkiler: oyuncu ana mevkisinin yanında komşu bir mevkide de oynayabilir (stoper/bek ↔ ön libero, orta saha ↔ kanat/forvet).
@@ -893,9 +1028,9 @@ const skippable=k=>{const sl=S.cal[k];return sl.t==='C'?!myMatchIn(k):myRound(sl
 function curSlot(){let k=S.slot;while(k<S.cal.length&&skippable(k))k++;return k;}
 function compName(m){return m.c==='L'?lgName(m.lg):CUPS[m.c].n;}
 function stageLabel(m){if(m.c==='L')return `${m.r+1}. Hafta`;
-  return m.stage==='g'?(S.cups&&S.cups[m.c]&&S.cups[m.c].fmt==='lg'?`Lig aşaması · ${m.md+1}. maç`:`Grup ${GL[m.g]} · ${m.md+1}. maç`):m.stage==='f'?'Final':`${STAGE[m.stage]} · ${m.leg?'rövanş':'ilk maç'}`;}
+  return m.stage==='g'?(S.cups&&S.cups[m.c]&&S.cups[m.c].fmt==='lg'?`Lig aşaması · ${m.md+1}. maç`:`Grup ${GL[m.g]} · ${m.md+1}. maç`):m.stage==='f'?'Final':STAGE[m.stage]+(m.leg==null?'':m.leg?' · rövanş':' · ilk maç');}
 const myRound=n=>{const L=S.lgs[userTeam().lg];return L&&L.rAt[n]!=null?L.rAt[n]:n;};
-function slotLabel(k){const sl=S.cal[k];if(!sl)return 'Sezon sonu';if(sl.t==='L'){const L=S.lgs[userTeam().lg],r=myRound(sl.n);return r>=0?`Hafta ${r+1}/${L.fixtures.length}`:'Milli ara';}
+function slotLabel(k){const sl=S.cal[k];if(!sl)return turLive2()?turName(S.tur):'Sezon sonu';if(sl.t==='L'){const L=S.lgs[userTeam().lg],r=myRound(sl.n);return r>=0?`Hafta ${r+1}/${L.fixtures.length}`:'Milli ara';}
   const m=myMatchIn(k);return m?`${CUPS[m.c].s} ${stageLabel(m)}`:'Avrupa gecesi';}
 
 /* ======================= TAKTİK MOTORU ======================= */
@@ -939,7 +1074,7 @@ function teamStrength(team,home,fitMap){
   if(S&&S.userTeamId!=null&&team.id!==S.userTeamId&&!isFut()){const k=diffOf().ai;att*=k;dfn*=k;} // zorluk: rakipler güçlenir/zayıflar
   return {att,dfn,g:te.g,M:M*(0.85+0.05*m),fitPct:fitSum/slots.length*100,cond:cond/slots.length};
 }
-function expectedGoals(hs,as,neutral){const g=(hs.g+as.g)/2,kh=neutral?1.175:1.3,ka=neutral?1.175:1.05;return [clamp(kh*Math.pow(hs.att/as.dfn,2.4)*g,.1,5.5),clamp(ka*Math.pow(as.att/hs.dfn,2.4)*g,.1,5.5)];}
+function expectedGoals(hs,as,neutral){const g=(hs.g+as.g)/2,z=TX?3.8:2.4,kh=TX?1:neutral?1.175:1.3,ka=TX?1:neutral?1.175:1.05;return [clamp(kh*Math.pow(hs.att/as.dfn,z)*g,.1,5.5),clamp(ka*Math.pow(as.att/hs.dfn,z)*g,.1,5.5)];}
 function pickShooter(t,exclude){
   const slots=slotsOf(t.formation),W={FV:6,OS:2.2,DEF:.6};
   const c=t.lineup.map((id,i)=>({p:P(id),s:slots[i]})).filter(x=>x.p&&x.s!=='KL'&&x.p.id!==exclude&&!injNow(x.p.id));
@@ -1110,7 +1245,7 @@ function playWeek(force,quiet){
   if(S.gameOver||LM||meMust())return;
   // kullanıcının maçı olmayan Avrupa geceleri arka planda oynanır
   while(S.slot<S.cal.length&&skippable(S.slot)){prepSlot(slotMatches(S.slot));finishWeek(null,true);}
-  if(S.slot>=S.cal.length){endSeason();return;}
+  if(S.slot>=S.cal.length){if(turGate(force))return;endSeason();return;}
   const ms=slotMatches(S.slot);prepSlot(ms);
   const um=ms.find(m=>m.h===S.userTeamId||m.a===S.userTeamId);
   if(um&&userTeam().autoXI)autoLineup(userTeam()); // teknik direktör ilk 11'i kondisyon ve sakatlıklara göre seçer
@@ -1185,6 +1320,7 @@ function finishWeek(liveR,silent,quiet){
 }
 
 function endSeason(){
+  S.tur=null;
   const u=userTeam(),table=standings(u.lg),upos=table.findIndex(t=>t.id===u.id)+1,champ=table[0];
   const parts=supportParts();S.support=parts.total;
   let prize=0;const rank={},champs=[];
@@ -1265,7 +1401,7 @@ function startLive(m){
     ball:{x:50,y:50,tx:50,ty:50},poss:0,freeze:0,flash:0,flashText:'',pl:null,selOut:null,selIn:null,last:0,t:0,
     neutral,ko,comp:m.c==='L'?lgName(m.lg)+' · '+stageLabel(m):CUPS[m.c].n+' · '+stageLabel(m),compC:m.c==='L'?null:CUPS[m.c].c};
   [hT,aT].forEach(t=>teamPlayers(t.id).forEach(p=>LM.fit[p.id]=p.fit));
-  feed(neutral?`Hakem düdüğü çaldı! ${CUPS[m.c].n} finali başladı: ${hT.name} - ${aT.name}.`:`Hakem düdüğü çaldı! ${hT.name} - ${aT.name} maçı ${hT.stadium}'da başladı.`,'info');
+  feed(neutral?`Hakem düdüğü çaldı! ${CUPS[m.c].n} ${m.stage==='f'?'finali':'maçı'} başladı: ${hT.name} - ${aT.name}.`:`Hakem düdüğü çaldı! ${hT.name} - ${aT.name} maçı ${hT.stadium}'da başladı.`,'info');
   if(ko&&ko.first)feed(`İlk maç ${aT.short} ${ko.first.a}-${ko.first.h} ${hT.short} bitmişti.`,'info');
   LM.auto=false;LM.hold=0;if(isFut()){LM.meR=0;LM.mom=null;}
   vInit();openLive();
@@ -1274,7 +1410,7 @@ const minLabel=m=>m>90?`90+${m-90}'`:`${m}'`;
 function scorerText(ev,side,short){const g=new Map();(ev||[]).filter(e=>e.side===side).sort((a,b)=>a.m-b.m).forEach(e=>{if(!g.has(e.name))g.set(e.name,[]);g.get(e.name).push(minLabel(e.m)+(e.k==='pen'?' (P)':e.k==='fk'?' (F)':''));});
   return [...g].map(([n,ms])=>`⚽ ${esc(short?surname(n):n)} ${ms.join(', ')}`).join(short?' · ':'<br>');}
 const cardText=(r,side)=>(r.cards||[]).filter(c=>c.side===side&&c.k!=='y').map(c=>`<br><span class="bad">${c.k==='yr'?'🟨🟥':'🟥'} ${esc(c.name)} ${minLabel(c.m)}</span>`).join('');
-const injText=(r,side)=>(r.inj||[]).filter(x=>x.side===side).map(x=>`<br><span class="bad">🚑 ${esc(x.name)} sakatlandı (${x.w} hafta)</span>`).join('');
+const injText=(r,side)=>(r.inj||[]).filter(x=>x.side===side).map(x=>`<br><span class="bad">🚑 ${esc(x.name)} sakatlandı (${x.w} ${UI.modal&&UI.modal.tur?'maç':'hafta'})</span>`).join('');
 const scorerRow=r=>(r.hg||r.ag)?`<div class="fx-sc"><span class="h">${scorerText(r.ev,'h',true)}</span><span></span><span>${scorerText(r.ev,'a',true)}</span></div>`:'';
 function feed(t,type='info'){if(!LM)return;LM.feed.unshift({m:LM.min,t,type});if(LM.feed.length>80)LM.feed.length=80;}
 function liveTeams(){return [T(LM.h),T(LM.a)];}
@@ -1467,7 +1603,7 @@ function finishLive(){
     teamPlayers(t.id).forEach(p=>{const m=LM.mins[p.id];if(!m)return;p.apps++;p.fit=Math.max(25,Math.round(p.fit-(15+pr.f+te.f+rnd(0,4))*m/90));});
     t.lineup=LM.orig[key];t.tactics={...tac};
   }
-  closeLive();finishWeek(r);
+  closeLive();if(TX)turLive(r);else finishWeek(r);
 }
 function skipLive(){if(!LM)return;LM.auto=true;songStop();vStop();if(LM.mom)momPick(0);LM.hold=0;let g=0;while(!LM.done&&g++<200)liveStepSilent();updateLive();}
 function liveStepSilent(){liveStep();}
@@ -1923,7 +2059,7 @@ function drawLive(){
 
 /* ======================= KAYIT ======================= */
 let saveWarned=false;
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast('⚠ Oyun kaydedilemedi: tarayıcı depolama alanı dolu.'),50);}}}
+function save(){if(TX)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast('⚠ Oyun kaydedilemedi: tarayıcı depolama alanı dolu.'),50);}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&(s.v===2||s.v===3)&&s.userTeamId!=null)return s;}catch(e){}return null;}
 // v2 (tek ligli) kayıtları yeni yapıya çevirir: kupasız tek ligli dünya
 function upgradeV2(){
@@ -2299,6 +2435,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.song;if(!k)retur
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACTIONS[el.dataset.act];if(f)f(el.dataset);});
 document.addEventListener('change',e=>{
   const el=e.target;
+  if(el.dataset.slot!=null&&turTac()){inTur(()=>{const u=userTeam(),i=+el.dataset.slot,pid=+el.value,j=u.lineup.indexOf(pid);if(j>=0&&j!==i)u.lineup[j]=u.lineup[i];u.lineup[i]=pid;u.autoXI=false;});return;}
   if(el.dataset.slot!=null){const u=userTeam(),i=+el.dataset.slot,pid=+el.value,j=u.lineup.indexOf(pid);if(j>=0&&j!==i)u.lineup[j]=u.lineup[i];u.lineup[i]=pid;
     if(u.autoXI){u.autoXI=false;toast(`İlk 11'i artık sen seçiyorsun: teknik direktörün maç öncesi kadro yetkisi kapatıldı`);}save();render();}
   if(el.dataset.sf){UI.set[el.dataset.sf]=el.value;render();}
@@ -2465,7 +2602,7 @@ async function addLogos(files,tid){
   if(done.length)saveLogos();UI.set.logoMsg={done,bad};toast(done.length?(done.length===1?`${done[0]} logosu eklendi`:`${done.length} takımın logosu eklendi`):'Logo eklenemedi');render();}
 function pickLogos(tid){const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=tid==null;i.style.display='none';document.body.appendChild(i);i.onchange=()=>{const f=[...i.files];i.remove();if(f.length)addLogos(f,tid);};i.click();}
 const crest=(t,s=36)=>{const l=logoOf(t.name);return l?`<img class="crest-img" src="${l}" alt="" width="${s}" height="${Math.round(s*1.1)}">`:crestBox(t,s);};
-const crestBox=(t,s=36)=>`<span class="crest" style="--c1:${esc(t.c1)};--c2:${esc(t.c2)};width:${s}px;height:${Math.round(s*1.1)}px;font-size:${Math.round(s*0.3)}px"><b>${esc(t.short)}</b></span>`;
+const crestBox=(t,s=36)=>t.f?flag(t.f,s,t.name):`<span class="crest" style="--c1:${esc(t.c1)};--c2:${esc(t.c2)};width:${s}px;height:${Math.round(s*1.1)}px;font-size:${Math.round(s*0.3)}px"><b>${esc(t.short)}</b></span>`;
 const stars=rep=>{const n=clamp(Math.round((rep-45)/9),1,5);return `<span class="stars">${'★'.repeat(n)}<span class="muted">${'★'.repeat(5-n)}</span></span>`;};
 const posTag=p=>`<span class="pos pos-${p}">${p}</span>`;
 const posTags=p=>posTag(p.pos)+(p.alt||[]).map(a=>`<span class="pos alt pos-${a}" title="Yan mevki">${a}</span>`).join('');
@@ -2473,17 +2610,18 @@ const formHtml=f=>`<span class="form">${f.map(x=>`<span class="f-${x}">${x}</spa
 
 function render(){document.body.classList.remove('mopen');renderCore();mobTables();}
 function renderCore(){
+  if(TX)return; // turnuva bağlamı açık: iş bitince turAfter ya da inTur çizer
   const app=document.getElementById('app');
   document.body.classList.toggle('touring',UI.tour!=null);
   if(!S||S.userTeamId==null){app.innerHTML=renderStart()+(UI.modal&&UI.modal.type==='over'?renderModal():'');if(UI.start==='create')updatePreview();return;}
   if(S.gameOver&&!UI.modal){app.innerHTML=isFut()?careerOver():renderGameOver();return;}
-  if(isFut()){const V={overview:vMe,train:vTrain,life:vLife,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,clubs:vClubs,transfer:vMeOffers,career:vCareer,settings:setGeneral};
+  if(isFut()){const V={overview:vMe,train:vTrain,life:vLife,squad:vMates,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,clubs:vClubs,transfer:vMeOffers,turnuva:vTur,career:vCareer,settings:setGeneral};
     app.innerHTML=futHeader()+`<div class="wrap main">${(V[UI.tab]||vMe)()}</div>`+renderModal();return;}
-  const views={overview:vOverview,squad:vSquad,tactics:vTactics,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,clubs:vClubs,transfer:vTransfer,club:vClub,settings:vSettings};
+  const views={overview:vOverview,squad:vSquad,tactics:vTactics,calendar:vCalendar,league:vLeague,fixtures:vFixtures,europe:vEurope,clubs:vClubs,transfer:vTransfer,turnuva:vTur,club:vClub,settings:vSettings};
   app.innerHTML=renderHeader()+`<div class="wrap main">${(views[UI.tab]||vOverview)()}</div>`+renderModal()+renderTour();
 }
 // Telefonda alt menü: iki sekme, büyük oynama tuşu, bir sekme ve kalan her şeyin açıldığı Menü
-const TAB_IC={overview:'🏠',tactics:'📋',squad:'👥',calendar:'📅',league:'📊',fixtures:'⚽',europe:'🌍',clubs:'🛡️',transfer:'🔁',club:'🏛️',settings:'⚙️',train:'🏋️',life:'🏡',career:'📖'};
+const TAB_IC={turnuva:'🏆',overview:'🏠',tactics:'📋',squad:'👥',calendar:'📅',league:'📊',fixtures:'⚽',europe:'🌍',clubs:'🛡️',transfer:'🔁',club:'🏛️',settings:'⚙️',train:'🏋️',life:'🏡',career:'📖'};
 function mobBar(tabs,main,go,bdg,guide){
   const L=Object.fromEntries(tabs.map(([k,l])=>[k,l.replace(/ \(\d+\)$/,'').replace('⚙ ','')])),b=k=>bdg[k]?`<span class="bdg">${bdg[k]}</span>`:'',one=k=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}"><i>${TAB_IC[k]||'•'}</i>${L[k]}${b(k)}</button>`;
   const rest=tabs.filter(([k])=>!main.includes(k)),rb=rest.reduce((s,[k])=>s+(bdg[k]||0),0);
@@ -2508,18 +2646,18 @@ function mobTables(){
 if(MOB_MQ&&MOB_MQ.addEventListener)MOB_MQ.addEventListener('change',mobTables);
 function renderHeader(){
   const u=userTeam(),cs=curSlot(),done=cs>=S.cal.length,uc=cupOf(u.id);
-  const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['clubs','Kulüpler'],['transfer','Transfer'],['club','Başkanlık'],['settings','⚙ Ayarlar']];
+  const tabs=[['overview','Genel'],['tactics','Taktik'],['squad','Kadro'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['turnuva','Turnuvalar'],['clubs','Kulüpler'],['transfer','Transfer'],['club','Başkanlık'],['settings','⚙ Ayarlar']];
   return `<header class="top"><div class="wrap">
     <img class="brand" src="${LOGO_SM}" alt="ŞAMPİYON" title="ŞAMPİYON" width="36" height="36">${crest(u,38)}<div class="hd-n"><div class="club-name">${esc(u.name)}</div><div class="muted" style="font-size:12px"><span class="donly">${esc(lgName(u.lg))} · ${diffOf().n} · </span>Sezon ${S.season} · ${slotLabel(cs)}</div></div>
     <div class="chips"><span class="chip">💰 ${money(u.budget)}</span><span class="chip">📣 Taraftar ${pct(u.fanSat)}</span><span class="chip">🗳 Destek ${pct(S.support)}</span><span class="chip">🏆 ${posOf(u.id)}. sıra</span>${(S.offers||[]).length?`<span class="chip" data-act="tab" data-v="transfer" style="cursor:pointer;border-color:var(--gold)">📨 ${S.offers.length} teklif</span>`:''}${uc?`<span class="chip">🌍 ${CUPS[uc].s} · ${cupStage(uc,u.id)}</span>`:''}</div>
     <div class="row hd-b" style="gap:6px"><button class="small donly" data-act="goHome" title="Kaydet ve ana menüye dön">🚪 Ana Menü</button><button class="small donly" data-act="tour" data-v="0" title="Nasıl oynanır?">?</button>
-    ${done?`<button class="primary" data-act="play" ${S.gameOver?'disabled':''}>Sezonu Bitir 🏁</button>`:(()=>{const mm=myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
+    ${done?`<button class="primary" data-act="play" ${S.gameOver?'disabled':''}>${endLbl()[1]} ${endLbl()[0]}</button>`:(()=>{const mm=myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
       return `<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Oyna ⏩':w?'Maçı İzle ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı izlemeden sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı izle" ${dis}>📺</button>`):''}${!w?`<button data-act="simNext" title="Canlı izlemek istediğin bir sonraki maça kadar bütün maçları izlemeden geç" ${dis}>⏭<span class="donly"> İzlenecek maça geç</span></button>`:''}`;})()}</div>
-  </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`+mobBar(tabs,['overview','squad','transfer'],done?['🏁','Sezonu Bitir']:myMatchIn(cs)&&wantWatch(cs)?['▶','Maçı İzle']:['⏩','Haftayı Oyna'],{transfer:(S.offers||[]).length},true);
+  </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`+mobBar(tabs,['overview','squad','transfer'],done?endLbl():myMatchIn(cs)&&wantWatch(cs)?['▶','Maçı İzle']:['⏩','Haftayı Oyna'],{transfer:(S.offers||[]).length},true);
 }
 function vOverview(){
   const u=userTeam(),nm=nextMatch(u.id),sp=supportParts();
-  let next='<p class="muted">Bu sezon başka maç kalmadı. <b>Sezonu Bitir</b> butonuna bas.</p>';
+  let next=`<p class="muted">${endTxt()}</p>`;
   if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);
     next=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b class="lnk" ${lnk(o)}>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha (final)':home?'İç saha · '+esc(u.stadium):'Deplasman · '+esc(o.stadium)}</div>
     <div class="muted">${esc(lgName(o.lg))}${isPool(o.lg)?'':`: ${posOf(o.id)}. sıra`} · Form: ${formHtml(o.st.form)||'-'}</div></div></div>
@@ -2861,13 +2999,14 @@ function setPlayers(){
 }
 function renderModal(){
   const m=UI.modal||(S.cer&&!S.gameOver?{type:'cer'}:isFut()&&S.me.ev?{type:'mev'}:null);if(!m)return'';
+  if(m.type.startsWith('tur'))return turModal(m);
   if(m.type==='cer')return cerHtml();
   if(isFut()&&['mev','retire','season'].includes(m.type))return meModal(m);
   let body='';
   if(m.type==='over')return `<div class="modal-bg"><div class="modal"><h2>Kayıtlı oyunun silinsin mi?</h2><p>Yeni oyun başlarsa şu anki kaydın silinir ve geri gelmez. Kaldığın yerden oynamak için <b>Vazgeç</b> deyip ana menüde <b>Devam Et</b>'e bas.</p><div class="row"><button class="danger" data-act="overYes">Evet, yeni oyun başlat</button><button class="primary" data-act="closeModal">Vazgeç</button></div></div></div>`;
   if(m.type==='report'){
-    const rep=S.lastReport,u=userTeam();
-    if(!rep.my||rep.my.bye)body=`<h2>${esc(rep.label)}</h2><p>${rep.label==='Milli ara'?'Ligde bu hafta maç yok (milli ara). Diğer liglerde maçlar oynandı.':'Bu hafta maçın yoktu (bay haftası).'} Oyuncular dinlendi.</p>`;
+    const rep=m.tur?S.tur.rep:S.lastReport,u=userTeam();
+    if(m.tur&&!rep.my)body=`<h2>${esc(rep.label)}</h2>`;else if(!rep.my||rep.my.bye)body=`<h2>${esc(rep.label)}</h2><p>${rep.label==='Milli ara'?'Ligde bu hafta maç yok (milli ara). Diğer liglerde maçlar oynandı.':'Bu hafta maçın yoktu (bay haftası).'} Oyuncular dinlendi.</p>`;
     else{const r=rep.my.r,h=T(r.h),a=T(r.a),win=(rep.my.home?r.hg-r.ag:r.ag-r.hg);
       body=`<div style="margin-bottom:4px">${compChip(rep.my.m)}</div><h2>${esc(rep.label.split(' · ').slice(rep.my.m.c==='L'?0:1).join(' · '))} · <span class="${win>0?'good':win<0?'bad':''}">${win>0?'Galibiyet!':win<0?'Mağlubiyet':'Beraberlik'}</span></h2>
       <div class="score"><div>${crest(h,46)}<div><b>${esc(h.name)}</b></div></div><div class="sc">${r.hg} - ${r.ag}</div><div>${crest(a,46)}<div><b>${esc(a.name)}</b></div></div></div>
@@ -2880,14 +3019,14 @@ function renderModal(){
        <tr><td class="num">${r.hs.att}</td><td style="text-align:center" class="muted">Hücum gücü (başlangıç)</td><td>${r.as.att}</td></tr>
        <tr><td class="num">${r.hs.dfn}</td><td style="text-align:center" class="muted">Savunma gücü (başlangıç)</td><td>${r.as.dfn}</td></tr>
        <tr><td class="num">%${r.hs.fit}</td><td style="text-align:center" class="muted">Mevki uyumu</td><td>%${r.as.fit}</td></tr></table>
-      <p class="muted">Seyirci: ${r.att.toLocaleString('tr')}${rep.my.home?` · Bilet geliri: ${money(rep.my.fin.gate)}`:''}</p>
+      <p class="muted">Seyirci: ${r.att.toLocaleString('tr')}${rep.my.home&&!m.tur?` · Bilet geliri: ${money(rep.my.fin.gate)}`:''}</p>
       ${r.motm?`<p>⭐ Maçın oyuncusu: <b>${esc(r.motm.name)}</b> (${esc(r.motm.team)}) · ${rBadge(r.motm.r)}</p>`:''}
       ${r.rt?`<h3 style="margin-top:12px">Oyuncu Puanları</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px;font-size:13px">${r.rt.map(x=>`<div class="row between" style="flex-wrap:nowrap"><span>${posTag(x.pos)} ${esc(x.n)}</span>${rBadge(x.r)}</div>`).join('')}</div>`:''}
       ${r.chg&&r.chg.length?`<h3 style="margin-top:12px">Güç Değişimleri</h3>${r.chg.map(c=>`<div>${c.to>c.from?'📈':'📉'} ${esc(c.name)}: ${c.from} → <b class="${c.to>c.from?'good':'bad'}">${c.to}</b></div>`).join('')}`:''}`;}
-    if(isFut()&&rep.my&&!rep.my.bye)body=body.replace('</h2>','</h2>'+meReportTop());
+    if(isFut()&&rep.my&&!rep.my.bye)body=body.replace('</h2>','</h2>'+(m.tur?turMeTop():meReportTop()));
     const others=rep.others||[];
-    body+=`${others.length?`<h3 style="margin-top:14px">Diğer Maçlar${rep.isL?'':' · '+esc(CUPS[rep.my.m.c].n)}</h3>`:''}${others.map(r=>`<div class="fixture"><span class="h">${esc(T(r.h).name)}</span><span class="r">${r.hg}-${r.ag}${r.pen?` <span class="muted" style="font-size:11px">(p ${r.pen[0]}-${r.pen[1]})</span>`:''}</span><span>${esc(T(r.a).name)}</span></div>`).join('')}
-      ${rep.my&&!isFut()?(rep.isL?`<p class="muted" style="margin-top:12px">Haftalık: gelir ${money(rep.my.fin.tv+rep.my.fin.gate)} · maaş gideri ${money(rep.my.fin.wages)} · Lig sıralaması: ${posOf(u.id)}.</p>`:`<p class="muted" style="margin-top:12px">Avrupa gecesi: bilet geliri ${money(rep.my.fin.gate)} · maç primi kasaya eklendi.</p>`):''}`;
+    body+=`${others.length?`<h3 style="margin-top:14px">Diğer Maçlar${rep.isL?'':' · '+esc(CUPS[rep.c||rep.my.m.c].n)}</h3>`:''}${others.map(r=>`<div class="fixture"><span class="h">${esc(T(r.h).name)}</span><span class="r">${r.hg}-${r.ag}${r.pen?` <span class="muted" style="font-size:11px">(p ${r.pen[0]}-${r.pen[1]})</span>`:''}</span><span>${esc(T(r.a).name)}</span></div>`).join('')}
+      ${rep.my&&!isFut()&&!m.tur?(rep.isL?`<p class="muted" style="margin-top:12px">Haftalık: gelir ${money(rep.my.fin.tv+rep.my.fin.gate)} · maaş gideri ${money(rep.my.fin.wages)} · Lig sıralaması: ${posOf(u.id)}.</p>`:`<p class="muted" style="margin-top:12px">Avrupa gecesi: bilet geliri ${money(rep.my.fin.gate)} · maç primi kasaya eklendi.</p>`):''}`;
   }else if(m.type==='season'){
     const ls=S.lastSeason;
     body=`<h2>${ls.season}. Sezon Sona Erdi</h2>
@@ -3049,7 +3188,7 @@ function startCareer(tid){
   const f=UI.form,name=String(f.pname||'').trim(),t=T(tid);
   if(name.length<3)return toast('Önce futbolcunun adını yaz (en az 3 karakter)');
   const pos=validPos(f.ppos||'FV'),age=clamp(Math.round(+f.page||18),16,21),num=clamp(Math.round(+f.pnum||(pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9)),1,99),o=startOvr();
-  const p={id:S.nextId++,name,pos,age,ovr:o,pot:startPot(),teamId:tid,fit:100,goals:0,apps:0,made:1,b:lgBase(t.lg)};
+  const p={id:S.nextId++,name,pos,age,ovr:o,pot:startPot(),teamId:tid,fit:100,goals:0,apps:0,made:1,b:lgBase(t.lg),nat:NT[f.pnat]?f.pnat:'TUR'};
   p.alt=[];p.value=playerValue(p);p.wage=wageOf(p.value);S.players.push(p); // yan mevki yok: hoca seni hep kendi mevkinde oynatır
   S.mode='futbolcu';S.meId=p.id;
   S.me={num,trust:50,pop:3,cash:0,wage:p.wage,until:2,train:Object.keys(ATW[pos])[0],up:{},at:{},hist:[],tro:[],offers:[],ev:null,last:null,plan:null,sn:{rn:0,g:0,a:0}};
@@ -3192,7 +3331,7 @@ function meRetire(auto){
 }
 // Kariyer bitince aynı dünyada, son kulübün başkanı olarak devam
 function mePresident(){
-  const u=userTeam(),nm=meP().name;S.players=S.players.filter(p=>p.id!==S.meId);S.mode=null;S.exMe={name:nm,hist:S.me.hist,tro:S.me.tro};S.me=null;S.meId=null;
+  const u=userTeam(),nm=meP().name;S.players=S.players.filter(p=>p.id!==S.meId);S.tur=null;S.mode=null;S.exMe={name:nm,hist:S.me.hist,tro:S.me.tro};S.me=null;S.meId=null;
   S.gameOver=false;S.support=60;S.offers=[];S.fin=emptyFin();S.history=[];S.academy=null;S.lastSeason=null;u.lineup=[];fillSquad(u,u.mean-6,18,true);ensureLineup(u);u.fanSat=clamp(u.fanSat+15,40,90);ensureAcademy();
   addNews(`🏛 Kramponları astın, koltuğa oturdun: ${u.name} kulübünün yeni başkanısın!`);UI.tab='overview';UI.modal=null;UI.tour=null;save();render();window.scrollTo(0,0);
 }
@@ -3308,22 +3447,22 @@ function meLiveCtrl(el){
 const shirt=(t,num,s=70)=>`<span style="display:inline-grid;place-items:center;flex:none;width:${s}px;height:${s}px;background:linear-gradient(90deg,${esc(t.c1)} 0 50%,${esc(t.c2)} 50%);clip-path:polygon(28% 6%,40% 12%,60% 12%,72% 6%,100% 24%,88% 46%,78% 40%,78% 98%,22% 98%,22% 40%,12% 46%,0 24%);color:#fff;font-weight:900;font-size:${Math.round(s*.36)}px;text-shadow:0 0 4px #000,0 0 3px #000">${num}</span>`;
 function futHeader(){
   const u=userTeam(),p=meP(),me=S.me,cs=curSlot(),done=cs>=S.cal.length,mm=!done&&myMatchIn(cs),w=mm&&wantWatch(cs),dis=S.gameOver?'disabled':'';
-  const tabs=[['overview','Futbolcum'],['train','Antrenman'],['life','Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['clubs','Kulüpler'],['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
+  const tabs=[['overview','Futbolcum'],['train','Antrenman'],['life','Hayat'],['squad','Takım'],['calendar','Takvim'],['league','Puan Durumu'],['fixtures','Fikstür'],...(S.cups?[['europe','Avrupa']]:[]),['turnuva','Turnuvalar'],['clubs','Kulüpler'],['transfer','Teklifler'+(me.offers.length?` (${me.offers.length})`:'')],['career','Kariyer'],['settings','⚙ Ayarlar']];
   return `<header class="top"><div class="wrap">${shirt(u,me.num,40)}<div class="hd-n"><div class="club-name">${esc(p.name)}</div><div class="muted" style="font-size:12px">${esc(u.name)}<span class="donly"> · ${esc(lgShort(u.lg))}</span> · Sezon ${S.season} · ${slotLabel(cs)}</div></div>
     <div class="chips"><span class="chip">⭐ Güç ${p.ovr}</span><span class="chip">🤝 Hoca ${pct(me.trust)}</span><span class="chip">📣 Ün ${pct(me.pop)}</span><span class="chip" title="Kondisyon">⚡ ${pct(p.fit)}</span><span class="chip" title="Moral">😊 ${pct(meLife().mor)}</span><span class="chip">💰 ${money(me.cash)}</span>${isOut(p)?`<span class="chip bad">${outTag(p)}</span>`:''}</div>
-    <div class="row hd-b" style="gap:6px"><button class="small donly" data-act="goHome" title="Kaydet ve ana menüye dön">🚪 Ana Menü</button>${done?`<button class="primary" data-act="play" ${dis}>Sezonu Bitir 🏁</button>`:`<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Geç ⏩':w?'Maça Çık ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı oynamadan sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı oyna" ${dis}>📺</button>`):''}`}</div>
-  </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`+mobBar(tabs,['overview','train','life'],done?['🏁','Sezonu Bitir']:!mm?['⏩','Haftayı Geç']:w?['▶','Maça Çık']:['⏩','Haftayı Oyna'],{transfer:me.offers.length});
+    <div class="row hd-b" style="gap:6px"><button class="small donly" data-act="goHome" title="Kaydet ve ana menüye dön">🚪 Ana Menü</button>${done?`<button class="primary" data-act="play" ${dis}>${endLbl()[1]} ${endLbl()[0]}</button>`:`<button class="primary" data-act="play" ${dis}>${!mm?'Haftayı Geç ⏩':w?'Maça Çık ▶':'Haftayı Oyna ⏩'}</button>${mm?(w?`<button data-act="play" data-quick="quick" title="Bu maçı oynamadan sonucu göster" ${dis}>⏩</button>`:`<button data-act="play" data-quick="watch" title="Bu maçı canlı oyna" ${dis}>📺</button>`):''}`}</div>
+  </div><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${UI.tab===k?'on':''}">${l}</button>`).join('')}</nav></header>`+mobBar(tabs,['overview','train','life'],done?endLbl():!mm?['⏩','Haftayı Geç']:w?['▶','Maça Çık']:['⏩','Haftayı Oyna'],{transfer:me.offers.length});
 }
 const atBars=()=>{const w=ATW[meP().pos];return Object.keys(w).map(k=>`<div style="display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px;font-size:13px"><span>${ATN[k]}</span>${bar(S.me.at[k])}<b style="text-align:right">${Math.floor(S.me.at[k])}</b></div>`).join('');};
 function forecast(){const p=meP(),u=userTeam();if(isOut(p))return ['bad',p.inj>0?`Sakatsın (${p.inj} hafta)`:'Cezalısın'];const c={...u,lineup:[]};fillLineup(c,false);return c.lineup.includes(p.id)?['good','İlk 11']:chanceAt(u,p.pos,p.ovr)<2||S.me.trust>=55?['warn','Yedek, sonradan girebilirsin']:['bad','Kadro zor'];}
 function vMe(){
   const p=meP(),me=S.me,u=userTeam(),nm=nextMatch(u.id),[fc,ft]=forecast(),L=me.last,first=S.season===1&&!me.hist.length&&(p.rn||0)<2;
-  let nx='<p class="muted">Bu sezon başka maç kalmadı. <b>Sezonu Bitir</b> butonuna bas.</p>';
+  let nx=`<p class="muted">${endTxt()}</p>`;
   if(nm){const home=nm.h===u.id,o=T(home?nm.a:nm.h);nx=`<div style="margin-bottom:8px">${compChip(nm)} <span class="muted" style="font-size:13px">${esc(stageLabel(nm))}</span></div><div class="row" style="gap:14px">${crest(u,44)}<div class="big">vs</div>${crest(o,44)}<div><b class="lnk" ${lnk(o)}>${esc(o.name)}</b><div class="muted">${nm.neutral?'Tarafsız saha':home?'İç saha':'Deplasman'} · Form: ${formHtml(o.st.form)||'-'}</div></div></div><p style="margin:12px 0 0">Muhtemel rolün: <b class="${fc}">${ft}</b></p>${p.fit<65?'<p class="warn" style="font-size:13px;margin:6px 0 0">⚠ Yorgunsun. Bir hafta "Dinlen" seçersen toparlanırsın.</p>':''}`;}
   return songAsk()+`${me.must?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📝 Sözleşmen bitti. Yeni sezondan önce bir teklif seçmelisin.</b><button class="primary" data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:me.offers.length?`<div class="card" style="border-color:var(--gold)"><div class="row between"><b class="gold">📨 Masanda ${me.offers.length} teklif var.</b><button data-act="tab" data-v="transfer">Tekliflere bak</button></div></div>`:''}
   ${first?`<div class="card"><h3>Nasıl oynanır?</h3><p style="margin:0">Takımını teknik direktör yönetir, sen sadece kendi oyuncunsun. <b>Maça Çık</b> deyince maç canlı başlar; top sana geldiğinde oyun durur ve ne yapacağını sen seçersin. İyi puan alırsan hocanın güveni artar, ilk 11'e yerleşirsin. Hafta içinde <b>Antrenman</b> sekmesinden neye çalışacağını seç, kazandığın parayı <b>Hayat</b> sekmesinde harca. İyi sezonlar daha büyük kulüplerden teklif getirir.</p></div>`:''}
   <div class="grid g2">
-   <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap">${shirt(u,me.num,84)}<div style="min-width:0"><div style="font-size:20px;font-weight:800">${esc(p.name)}</div><div class="muted">${posTags(p)} · ${p.age} yaş · ${esc(u.name)}</div><div style="margin-top:4px"><span class="big">${p.ovr}</span> <span class="muted">/ potansiyel ${p.pot}</span></div></div></div>
+   <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap">${shirt(u,me.num,84)}<div style="min-width:0"><div style="font-size:20px;font-weight:800">${esc(p.name)}</div><div class="muted">${posTags(p)} · ${p.age} yaş · ${natTag(natOf(p),18)} ${esc(u.name)}</div><div style="margin-top:4px"><span class="big">${p.ovr}</span> <span class="muted">/ potansiyel ${p.pot}</span></div></div></div>
     <div style="margin-top:12px">${atBars()}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Değer ${money(p.value)} · Maaş ${money(me.wage/1000)}/hf · Sözleşme ${me.until}. sezon sonuna kadar</p>${ownIcons()?`<div class="row between" style="margin-top:10px;flex-wrap:nowrap"><span style="font-size:22px">${ownIcons()}</span><button class="small" data-act="tab" data-v="life">Hayat ▶</button></div>`:'<button class="small" style="margin-top:10px" data-act="tab" data-v="life">🛍️ Paranı harca: Hayat ▶</button>'}</div>
    <div><div class="card"><h3>Sıradaki Maç</h3>${nx}</div>
     <div class="card"><h3>Teknik Direktör · ${esc(u.coach.name)}</h3><div class="row between"><span>Sana güveni</span><b>${pct(me.trust)}</b></div>${bar(me.trust)}<p class="muted" style="font-size:12px;margin:8px 0 0">Güven yüksekse benzer güçteki rakiplerinin önüne geçersin. Senin mevkinde ${RBASE[p.pos].toFixed(1).replace('.',',')} üstü maç puanı güveni artırır.</p></div></div>
@@ -3389,7 +3528,7 @@ function vStartPlayer(){
    <div class="card"><div class="row" style="align-items:flex-end"><label class="f" style="flex:2;min-width:180px">Adın<input data-form="pname" maxlength="24" placeholder="Örn. Burak Yıldız" value="${v('pname')}"></label>
     <label class="f" style="flex:1;min-width:120px">Mevki<select data-form="ppos" data-re="1">${['FV','OS','DEF','KL'].map(k=>`<option value="${k}" ${pos===k?'selected':''}>${POS_NAME[k]}</option>`).join('')}</select></label>
     <label class="f">Yaş<select data-form="page" data-re="1">${[16,17,18,19,20,21].map(a=>`<option ${(+f.page||18)===a?'selected':''}>${a}</option>`).join('')}</select></label>
-    <label class="f">Forma no<input data-form="pnum" type="number" min="1" max="99" placeholder="${pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9}" value="${v('pnum')}" style="width:90px"></label></div>
+    ${MIL?`<label class="f" style="flex:1;min-width:130px">Milli takım<select data-form="pnat">${natOpts(f.pnat||'TUR')}</select></label>`:''}<label class="f">Forma no<input data-form="pnum" type="number" min="1" max="99" placeholder="${pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9}" value="${v('pnum')}" style="width:90px"></label></div>
     <div class="row between" style="margin-top:12px"><span class="muted" style="font-size:13px">Zorluk</span><div class="seg">${Object.entries(DIFFS).map(([k,d])=>`<button class="small ${(UI.diff||'normal')===k?'on':''}" data-act="diff" data-v="${k}">${d.n}</button>`).join('')}</div></div>
     <div class="grid g2" style="gap:12px;margin-top:14px"><label class="f"><span class="row between"><span>Reytingin</span><b class="gold" id="v-povr" style="font-size:22px">${o}</b></span><input type="range" data-form="povr" data-re="1" min="${OVR_MIN}" max="${OVR_MAX}" value="${o}" style="width:100%"></label>
      <label class="f"><span class="row between"><span>Potansiyelin</span><b class="gold" id="v-ppot" style="font-size:22px">${startPot()}</b></span><input type="range" data-form="ppot" data-re="1" min="${OVR_MIN}" max="${OVR_MAX}" value="${startPot()}" style="width:100%"></label></div>
@@ -3585,11 +3724,376 @@ function ballonRace(){
 }
 const ballonHist=()=>(S.bdo||[]).length?`<div class="card"><h3>🏆 Ballon d'Or Kazananları</h3><div class="tbl-wrap"><table><tr><th>Sezon</th><th>🥇 Kazanan</th><th>🥈 İkinci</th><th>🥉 Üçüncü</th></tr>${S.bdo.map(b=>`<tr><td>${b.s}</td>${b.t.map((x,i)=>`<td>${i?'':'<b class="gold">'}${esc(x.n)}${i?'':'</b>'} <span class="muted" style="font-size:12px">${esc(x.ts)} · ${x.g}g ${x.a}a</span></td>`).join('')}</tr>`).join('')}</table></div></div>`:'';
 
+/* ======================= TURNUVALAR ======================= */
+/* Dünya Kupası, Avrupa Şampiyonası, Copa América ve Kulüpler Dünya Kupası. Turnuva S.tur içinde kendi takım ve oyuncu kopyalarıyla yaşar
+   (takım id ≥ 1e6, oyuncu id ≥ 1e7); kulüplerin puanı, kadrosu ve sezon istatistikleri hiç değişmez. Maç sürerken S.userTeamId ve S.meId
+   geçici olarak turnuvadaki karşılıklarına çevrilir (turIn/turOut); o sırada save() ve render() beklemede kalır. */
+const MIL=window.MILLI||null,TB=1e6,PB=1e7;
+const TURS={
+  wc:{n:'Dünya Kupası',s:'DK',c:'#b8892b',i:'🌍',ng:12,th:8,ko:['r32','r16','qf','sf','f'],d:"48 ülke, 12 grup. İlk ikiler ve en iyi 8 üçüncü son 32'ye kalır."},
+  euro:{n:'Avrupa Şampiyonası',s:'EURO',c:'#2456c7',i:'⭐',ng:6,th:4,ko:['r16','qf','sf','f'],d:"24 ülke, 6 grup. İlk ikiler ve en iyi 4 üçüncü son 16'ya kalır."},
+  copa:{n:'Copa América',s:'COPA',c:'#0f8f5f',i:'🌎',ng:4,th:0,ko:['qf','sf','f'],d:'Güney Amerika ülkeleri ve 6 davetli: 16 ülke, 4 grup. İlk ikiler çeyrek finale kalır.'},
+  cwc:{n:'Kulüpler Dünya Kupası',s:'KDK',c:'#7b3fd1',i:'🏟️',ng:8,th:0,ko:['r16','qf','sf','f'],club:1,d:"32 kulüp, 8 grup. İlk ikiler son 16'ya kalır."}};
+for(const k in TURS)Object.defineProperty(CUPS,k,{value:TURS[k]}); // for..in ile dolaşılan Avrupa kupalarına karışmasın
+STAGE.r32='Son 32';
+const CONF={U:'Avrupa',S:'Güney Amerika',N:'Kuzey ve Orta Amerika',A:'Asya',C:'Afrika',O:'Okyanusya'};
+const HOSTS={euro2028:['ENG','SCO','WAL','IRL'],wc2030:['ESP','POR','MAR'],euro2032:['ITA','TUR'],wc2034:['KSA']};
+const NT={},NBY=new Map(),MCL=[];
+if(MIL){
+  MIL.t.trim().split('\n').forEach(l=>{const c=l.trim().split('|'),N=NT[c[0]]={k:c[0],n:c[1],cf:c[2],c1:c[3],c2:c[4],f:c[5],b:+c[6],nm:c[7],ex:[]};
+    const put=(n,a)=>{if(!NBY.has(n))NBY.set(n,[]);NBY.get(n).push({k:c[0],a});};
+    c[8].split(',').filter(Boolean).forEach(x=>{const [n,a]=x.split('@');put(n,a?+a:null);});
+    c[9].split(',').filter(Boolean).forEach(x=>{const [n,p,a,o]=x.split(':');put(n,null);N.ex.push({n,p,a:+a,o:+o});});});
+  MIL.k.trim().split('\n').forEach(l=>{const c=l.trim().split('|');MCL.push({n:c[0],s:c[1],cf:c[2],c1:c[3],c2:c[4],b:+c[5],k:c[6],st:((MIL.kp||{})[c[0]]||'').split(',').filter(Boolean)});});
+}
+const DBN=new Set();for(const k in DATA)for(const t of DATA[k].teams||[])for(const p of t.players||[])DBN.add(p.n);
+const NATL=Object.values(NT).sort((a,b)=>a.n.localeCompare(b.n,'tr'));
+const LGN={superlig:'TUR',tff1:'TUR',premier:'ENG',laliga:'ESP',seriea:'ITA',bundesliga:'GER',ligue1:'FRA',portekiz:'POR',belcika:'BEL',hollanda:'NED'};
+const REGN=['BRA','BRA','ARG','ARG','URU','COL','CRO','SRB','POL','DEN','SWE','NOR','SUI','AUT','CZE','GRE','UKR','SCO','MAR','SEN','NGA','CIV','GHA','CMR','ALG','JPN','KOR','USA','MEX','ECU'];
+// Altyapıdan gelen yeni oyuncunun ülkesi: çoğu kulübün kendi ülkesinden
+const natNew=lg=>!MIL||S.world!=='real'||!LGN[lg]?null:Math.random()<(LGN[lg]==='TUR'?.85:.58)?LGN[lg]:pick(REGN);
+function natName(k){const nm=NT[k]&&NT[k].nm;if(!nm||nm==='tr'||!MIL.ad[nm])return genName('tr');const [f,l]=MIL.ad[nm].split('/').map(x=>x.split(','));return pick(f)+' '+pick(l);}
+function natOf(p){
+  if(p.nat)return p.nat;if(p.made)return 'TUR';
+  if(p.real){const L=NBY.get(p.name);if(!L)return null;const x=L.find(e=>e.a==null||Math.abs(p.age-(S.season-1)-e.a)<=1);return x?x.k:null;}
+  const i=p.name.indexOf(' ');return NAMES.tr.f.includes(p.name.slice(0,i))&&NAMES.tr.l.includes(p.name.slice(i+1))?'TUR':null;
+}
+const natGen=k=>NT[k]?NT[k].n:'';
+/* ---- Bayraklar: küçük SVG çizimleri (Windows bayrak simgelerini göstermiyor) ---- */
+function flag(f,s,ti){
+  const W=30,H=20;let o='';
+  for(const part of f.split(';')){const t=part[0],c=part.slice(1).split(',').map(esc),n=c.length,R=(x,y,w,h,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k}"/>`;
+    if(t==='h')c.forEach((k,i)=>o+=R(0,i*H/n,W,H/n+.1,k));
+    else if(t==='v')c.forEach((k,i)=>o+=R(i*W/n,0,W/n+.1,H,k));
+    else if(t==='p')o+=R(0,0,12,H,c[0])+R(12,0,18,H,c[1]);
+    else if(t==='n'){o+=R(0,0,W,H,c[0])+R(8,0,5,H,c[1])+R(0,7.5,W,5,c[1]);if(c[2])o+=R(9.4,0,2.2,H,c[2])+R(0,8.9,W,2.2,c[2]);}
+    else if(t==='k')o+=`<path fill="${c[0]}" d="M14.4 5.9A5 5 0 1 0 14.4 14.1A4.1 4.1 0 1 1 14.4 5.9ZM18.6 7.2l.7 2 2.1.05-1.7 1.25.6 2-1.7-1.2-1.7 1.2.6-2-1.7-1.25 2.1-.05z"/>`;
+    else if(t==='x')o+=R(12.8,4,4.4,12,c[0])+R(9,7.8,12,4.4,c[0]);
+    else if(t==='+')o+=R(13,0,4,H,c[0])+R(0,8,W,4,c[0]);
+    else if(t==='t')o+=`<path fill="${c[0]}" d="M0 0L12 10L0 20Z"/>`;
+    else if(t==='/')o+=`<path stroke="${c[0]}" stroke-width="3.4" d="M0 0L30 20M30 0L0 20"/>`;
+    else if(t==='o')o+=`<circle cx="15" cy="10" r="4.4" fill="${c[0]}"/>`;
+    else if(t==='r')o+=`<path fill="${c[0]}" d="M15 2L27 10L15 18L3 10Z"/>`;
+    else if(t==='q')o+=R(0,0,13,10,c[0]);
+    else if(t==='y')o+=`<g transform="rotate(-33 15 10)"><path fill="${c[1]}" d="M10 10A5 5 0 0 0 20 10Z"/><path fill="${c[0]}" d="M10 10A5 5 0 0 1 20 10A2.5 2.5 0 0 1 15 10A2.5 2.5 0 0 0 10 10Z"/></g><path stroke="#111" stroke-width="1.8" d="M4.6 6L7 2.8M23 17.2L25.4 14M4.6 14L7 17.2M23 2.8L25.4 6"/>`; // Güney Kore
+    else if(t==='g')[[6.5,4],[23.5,4],[6.5,16],[23.5,16]].forEach(([x,y])=>o+=R(x-.6,y-2,1.2,4,c[0])+R(x-2,y-.6,4,1.2,c[0])); // Gürcistan
+    else if(t==='s')o+=`<path fill="${c[0]}" stroke="#fff" stroke-width=".9" d="M5 4.5H13V10Q13 14 9 16Q5 14 5 10Z"/>`+(c[1]?R(8.4,6.3,1.2,7,c[1])+R(6.6,8.2,4.8,1.2,c[1]):'');
+    else if(t==='d')o+=`<path fill="${c[0]}" stroke="#ed1c24" stroke-width=".7" d="M5 2.8H10V7Q10 9.5 7.5 10.6Q5 9.5 5 7Z"/><path fill="#fff" d="M5.6 8.2L7.5 5L9.4 8.2L7.5 10Z"/>`;
+    else if(t==='c'){o+=R(11.5,5,7,8,'#fff');for(let i=0;i<16;i++)if((i+(i>>2))%2===0)o+=R(11.5+i%4*1.75,5+(i>>2)*2,1.75,2,c[0]);}
+    else if(t==='e')o+=`<circle cx="15" cy="10" r="2.4" fill="${c[0]}"/>`;
+    else if(t==='-')o+=R(7,8,16,2.6,c[0])+R(10,12.4,12,1.2,c[0]);
+  }
+  return `<svg class="flag" width="${s}" height="${Math.round(s*.68)}" viewBox="0 0 30 20" preserveAspectRatio="none" role="img" aria-label="${esc(ti||'')}">${o}</svg>`;
+}
+const natTag=(k,s=18)=>NT[k]?flag(NT[k].f,s,NT[k].n):'';
+
+/* ---- Bağlam değişimi ---- */
+let TX=null;
+function turIn(){const X=S.tur;if(TX||!X)return;TX={u:S.userTeamId,m:S.meId,pl:S.me?S.me.plan:null,mn:S.me?S.me.mn:null};S.userTeamId=X.my!=null?X.my:-1;if(isFut())S.meId=X.me!=null?X.me:-1;}
+function turOut(){if(!TX)return;S.userTeamId=TX.u;if(S.me){S.meId=TX.m;S.me.plan=TX.pl;S.me.mn=TX.mn;}TX=null;}
+
+/* ---- Kadrolar ---- */
+function natPool(){const m={};for(const p of S.players){if(p.inj>3)continue;const k=natOf(p);if(k)(m[k]=m[k]||[]).push(p);}return m;}
+// Kulübü oyunda olmayan yıldızlar: sezon geçtikçe yaşlanır, çok yaşlanınca bırakır
+function exNow(e){
+  if(DBN.has(e.n))return null;const d=S.season-1,a=e.a+d;if(d>0&&a>(e.p==='KL'?39:37))return null;
+  return {name:e.n,pos:e.p,age:a,ovr:Math.round(clamp(e.o+(e.a<=23?Math.min(5,d*1.5):0)-(a>31?Math.min(d,a-31)*1.3:0),45,93))};
+}
+const exOf=k=>NT[k].ex.map(exNow).filter(Boolean);
+// Milli takım seviyesinin çok altındaki oyuncular (zayıf gençler, yeni başlayan futbolcu) kadroya alınmaz
+const natFloor=k=>NT[k].b-8;
+const natC=(k,pool)=>[...(pool[k]||[]),...exOf(k)].filter(p=>turSel(p)>=natFloor(k));
+const natPow=(k,pool)=>{const o=natC(k,pool).map(p=>p.ovr).sort((a,b)=>b-a).slice(0,18);while(o.length<18)o.push(NT[k].b-1);return o.reduce((a,b)=>a+b,0)/18;};
+const TQ={KL:3,DEF:8,OS:7,FV:5};
+function turPl(X,tid,q,src){
+  const p={id:PB+X.players.length,name:q.name,pos:q.pos,alt:q.alt||null,age:q.age,ovr:q.ovr,pot:Math.max(q.ovr,q.pot||0),teamId:tid,fit:100,goals:0,apps:0,asts:0,inj:0,ban:0};
+  if(q.b)p.b=q.b;if(!p.alt)assignAlt(p);if(src){p.src=src.id;const c=src.teamId!=null&&T(src.teamId);if(c)p.cl=c.name;if(isMe(src))X.me=p.id;}
+  X.players.push(p);return p;
+}
+function turTeam(X,o){
+  const t=baseTeam(TB+X.teams.length,{name:o.n,short:o.s,city:'',c1:o.c1,c2:o.c2,stadium:'',rep:70});
+  ['budget','tv','capacity','fanSat','ticketPrice','facility','expPos','custom','st','city','stadium'].forEach(k=>delete t[k]);
+  t.cf=o.cf;if(o.f)t.f=o.f;if(o.k)t.nat=o.k;X.teams.push(t);return t;
+}
+function turFill(X,t,cands,mean,nm){
+  const c={KL:0,DEF:0,OS:0,FV:0};
+  for(const pos in TQ)cands.filter(x=>x.pos===pos).sort((a,b)=>turSel(b)-turSel(a)).slice(0,TQ[pos]).forEach(q=>{turPl(X,t.id,q,q.id!=null?q:null);c[pos]++;});
+  for(const pos in TQ)while(c[pos]<TQ[pos]){let n=nm(),g=0;while(g++<8&&X.players.some(p=>p.teamId===t.id&&p.name===n))n=nm();turPl(X,t.id,{name:n,pos,age:rint(20,32),ovr:Math.round(clamp(mean-1+gauss()*1.7,45,88))});c[pos]++;}
+  t.mean=teamMeanOf(t);
+}
+// Milli takım hocası güce bakar; sezonu çok iyi geçen futbolcu kariyeri oyuncusuna küçük bir artı
+const turSel=q=>q.ovr+(isMe(q)&&(q.rn||0)>=10&&q.rs/q.rn>=7.1?1.5:0);
+function natTeam(X,k,pool){
+  const N=NT[k],t=turTeam(X,{n:N.n,s:N.k,c1:N.c1,c2:N.c2,f:N.f,k,cf:N.cf});
+  turFill(X,t,natC(k,pool),N.b,()=>natName(k));
+  t.coach={name:natName(k),rating:clamp(Math.round(t.mean+rint(-3,3)),55,90)};return t;
+}
+function clubTeam(X,c){
+  if(c.t){const u=c.t,t=turTeam(X,{n:u.name,s:u.short,c1:u.c1,c2:u.c2,cf:'U'});teamPlayers(u.id).filter(p=>!(p.inj>3)||isMe(p)).sort((a,b)=>b.ovr-a.ovr).filter((p,i)=>i<27||isMe(p)).forEach(p=>turPl(X,t.id,p,p));
+    if(u.coach)t.coach={name:u.coach.name,rating:u.coach.rating};t.formation=u.formation;t.mean=teamMeanOf(t);return t;}
+  const d=c.d,t=turTeam(X,{n:d.n,s:d.s,c1:d.c1,c2:d.c2,cf:d.cf}),ex=[];for(const n of d.st)for(const k in NT){const e=NT[k].ex.find(x=>x.n===n);if(e){const q=exNow(e);if(q)ex.push(q);}}
+  turFill(X,t,ex,d.b,()=>natName(Math.random()<.72?d.k:pick(['BRA','ARG','URU','COL','SEN','POR','ESP'])));
+  t.coach={name:natName(d.k),rating:clamp(Math.round(d.b+rint(-4,4)),55,88)};return t;
+}
+/* ---- Katılımcılar ---- */
+// Avrupa'nın 12 bileti: son kupa şampiyonları + büyük liglerin (ve kullanıcının liginin) şampiyonları + en güçlü kulüpler (lig başına en çok 2)
+function cwcList(){
+  const L=[],add=t=>{if(t&&!L.includes(t)&&L.length<12)L.push(t);},byN=n=>S.teams.find(t=>t.name===n),H=S.cupHist||[],u=userTeam();
+  if(S.cups)['ucl','uel','uecl'].forEach(k=>{const C=S.cups[k];if(C&&C.winner!=null)add(T(C.winner));});
+  if(S.slot<S.cal.length||!(S.cups&&S.cups.ucl&&S.cups.ucl.winner!=null)){const h=H[H.length-1];if(h)h.w.forEach(n=>add(byN(n)));}
+  H.slice(-2).forEach(h=>add(byN(h.w[0])));
+  const played=S.teams.some(t=>t.st.p>=10);
+  if(played)[...new Set(['superlig','premier','laliga','seriea','bundesliga','ligue1',...(u&&LGN[u.lg]&&u.lg!=='tff1'?[u.lg]:[])])].forEach(k=>{if(S.lgs[k])add(standings(k)[0]);});
+  const pw=S.teams.map(t=>({t,v:teamPower(t)})).sort((a,b)=>b.v-a.v);
+  for(const cap of [2,99])for(const {t} of pw){if(L.length>=12)break;if(isPool(t.lg)||L.filter(x=>x.lg===t.lg).length<cap)add(t);}
+  return [...L.map(t=>({n:t.name,t,cf:'U'})),...MCL.map(d=>({n:d.n,d,cf:d.cf}))];
+}
+function natList(kind,pool,must){
+  const pw={};for(const k in NT)pw[k]=natPow(k,pool)+gauss()*.9;
+  const take=(cf,n)=>{const A=Object.keys(NT).filter(k=>NT[k].cf===cf).sort((a,b)=>must.includes(b)-must.includes(a)||pw[b]-pw[a]);return A.slice(0,n);};
+  return kind==='wc'?[...take('U',16),...take('C',10),...take('A',9),...take('S',6),...take('N',6),...take('O',1)]:kind==='euro'?take('U',24):[...take('S',10),...take('N',6)];
+}
+const turYear=()=>2026+S.season;
+// Yaz takvimi: gerçekteki yıllar; boş kalan tek yazlarda da Kulüpler Dünya Kupası oynanır
+const turKinds=y=>y%4===0?['euro','copa']:y%4===2?['wc']:['cwc'];
+const turOk=()=>!!(MIL&&S&&S.world==='real'&&S.cups);
+const turDue=()=>turOk()&&!S.gameOver&&setOf().tur!==false&&S.turS!==S.season&&curSlot()>=S.cal.length?turKinds(turYear()):null;
+const RR=[[[0,1],[2,3]],[[0,2],[3,1]],[[3,0],[1,2]]];
+function makeTur(kind,my,off){
+  const C=TURS[kind],X=S.tur={k:kind,y:turYear(),off:off?1:0,teams:[],players:[],my:null,me:null,gr:[],st:{},fx:[],res:[],ko:[],rd:0,log:[]};
+  if(C.club)cwcList().forEach(c=>{const t=clubTeam(X,c);if(my&&c.n===my)X.my=t.id;});
+  else{const pool=natPool(),must=[...(my?[my]:[]),...(off&&HOSTS[kind+X.y]||[])];natList(kind,pool,must).forEach(k=>{const t=natTeam(X,k,pool);if(k===my)X.my=t.id;});}
+  if(X.my==null)X.me=null;
+  else{const t=T(X.my);t.autoXI=true;t.autoSubs=isFut()?true:!!userTeam().autoSubs;}
+  if(isFut()&&X.me!=null&&P(X.me).teamId!==X.my)X.me=null;
+  // kura: güce göre torbalar; aynı kıtadan takımlar mümkün olduğunca ayrı gruplara
+  const n=C.ng,ids=X.teams.slice().sort((a,b)=>b.mean-a.mean).map(t=>t.id),lim={U:kind==='euro'?9:2,S:kind==='copa'?9:1,N:kind==='copa'?2:1,A:1,C:1,O:1};let best=null,bc=1e9;
+  for(let g=0;g<250&&bc>0;g++){const G=Array.from({length:n},()=>[]);for(let p=0;p<4;p++)shuffle(ids.slice(p*n,p*n+n)).forEach((id,i)=>G[i].push(id));
+    let c=0;G.forEach(q=>{const m={};q.forEach(id=>{const f=T(id).cf;m[f]=(m[f]||0)+1;});for(const f in m)c+=Math.max(0,m[f]-lim[f]);});if(c<bc){bc=c;best=G;}}
+  X.gr=best;X.gr.flat().forEach(id=>X.st[id]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,form:[]});
+  X.fx=RR.map(r=>X.gr.flatMap((q,gi)=>r.map(([a,b])=>[q[a],q[b],gi])));
+  X.teams.forEach(autoLineup);
+  return X;
+}
+/* ---- Oynanış ---- */
+const turName=X=>TURS[X.k].n+(X.off?' '+X.y:'');
+function turMatches(){
+  const X=S.tur;if(!X||X.done)return [];
+  if(X.rd<3)return X.fx[X.rd].map(([h,a,g])=>({c:X.k,stage:'g',md:X.rd,g,h,a,neutral:true}));
+  const K=X.ko[X.rd-3];return K.t.map((x,i)=>({c:X.k,stage:K.k,i,h:x.a,a:x.b,neutral:true}));
+}
+const turMine=()=>{const X=S.tur;return X&&X.my!=null?turMatches().find(m=>m.h===X.my||m.a===X.my)||null:null;};
+const turLbl=()=>{const X=S.tur;return X.rd<3?`Grup ${X.rd+1}. maçları`:STAGE[X.ko[X.rd-3].k];};
+function turPrep(ms){
+  const X=S.tur;ms.forEach(m=>[[m.h,m.a],[m.a,m.h]].forEach(([i,o])=>{const t=T(i);if(i===X.my&&!isFut()){if(t.autoXI)autoLineup(t);else ensureLineup(t);}else aiPrepare(t,T(o));}));
+  if(isFut()){if(X.me!=null&&ms.some(m=>m.h===X.my||m.a===X.my))mePlan();else S.me.plan={st:'none',why:'Kadroda değilsin'};}
+}
+// Bir tur: bütün maçlar oynanır, tablo ya da eşleşmeler ilerler. turIn() içindeyken çağrılır.
+function turRound(liveR){
+  const X=S.tur,ms=turMatches(),pl=new Set(ms.flatMap(m=>[m.h,m.a])),lab=turLbl(),all=[],q=X.me!=null?P(X.me):null;let my=null;
+  const b4=X.b4||(q?{n:q.rn||0,g:q.goals,a:q.asts}:null);
+  X.players.forEach(p=>{const on=pl.has(p.teamId);if(p.inj>0&&!p.injFresh&&on)p.inj--;delete p.injFresh;if(p.ban>0&&!p.banFresh&&on)p.ban--;delete p.banFresh;});
+  for(const m of ms){
+    const mine=m.h===X.my||m.a===X.my,r=mine&&liveR?liveR:simMatch(T(m.h),T(m.a),true,true);r.att=rint(48000,86000);
+    if(m.stage==='g'){updStats(X.st[m.h],r.hg,r.ag);updStats(X.st[m.a],r.ag,r.hg);}
+    else{if(r.hg===r.ag&&!r.pen)r.pen=shootout();const x=X.ko[X.rd-3].t[m.i];x.w=r.hg>r.ag||(r.pen&&r.pen[0]>r.pen[1])?m.h:m.a;x.r=slimR(r);
+      if(r.pen)r.note=`Penaltılarda ${T(x.w).name} kazandı (${r.pen[0]}-${r.pen[1]}).`;else if(mine)r.note=x.w===X.my?(m.stage==='f'?'🏆 ŞAMPİYON!':'Tur atladık!'):'Elendik.';}
+    const s={...slimR(r),g:m.g};all.push(s);
+    if(mine){my={r,home:m.h===X.my,m};X.log.push({...slimR(r),l:stageLabel(m)});}
+  }
+  if(X.rd<3)X.res[X.rd]=all.map(x=>({h:x.h,a:x.a,hg:x.hg,ag:x.ag}));
+  X.mr=null;if(q&&my)X.mr=(q.rn||0)>b4.n?{rt:q.rt[q.rt.length-1],mn:S.me.mn||90,g:q.goals-b4.g,a:q.asts-b4.a}:{why:(S.me.plan&&S.me.plan.why)||'Oyuna girmedin'};
+  delete X.b4;X.players.forEach(p=>{p.fit=Math.min(100,Math.round(p.fit+10+.45*(100-p.fit)));}); // maçlar arası birkaç gün dinlenme
+  X.rep={label:`${turName(X)} · ${my?stageLabel(my.m):lab}`,c:X.k,my,isL:false,others:all.filter(x=>x.h!==X.my&&x.a!==X.my&&(!my||my.m.stage!=='g'||x.g===my.m.g))};
+  X.rd++;turNext();
+}
+function turNext(){
+  const X=S.tur,C=TURS[X.k];
+  if(X.rd===3){
+    const tb=X.gr.map(g=>sortSt(X.st,g)),grp={};X.gr.forEach((g,i)=>g.forEach(id=>grp[id]=i));
+    const W=sortSt(X.st,tb.map(t=>t[0])),R=sortSt(X.st,tb.map(t=>t[1])),H=C.th?sortSt(X.st,tb.map(t=>t[2])).slice(0,C.th):[];X.q=[...W,...R,...H];
+    // birinciler önce en iyi üçüncülerle, kalanlar ikincilerle; artan ikinciler kendi aralarında. Aynı gruptan takımlar geç buluşsun
+    let best=null,bc=1e9;
+    for(let n=0;n<400&&bc>0;n++){const T3=shuffle(H),R2=shuffle(R),P2=[];let bad=0;W.forEach((w,i)=>P2.push([w,i<T3.length?T3[i]:R2.pop()]));while(R2.length)P2.push([R2.pop(),R2.pop()]);
+      const O=shuffle(P2),pos={};O.forEach((x,i)=>x.forEach(id=>pos[id]=i));bad+=O.filter(([a,b])=>grp[a]===grp[b]).length*50;
+      const by={};Object.keys(pos).forEach(id=>(by[grp[id]]=by[grp[id]]||[]).push(pos[id]));for(const g in by)for(let i=0;i<by[g].length;i++)for(let j=i+1;j<by[g].length;j++)if(by[g][i]>>1===by[g][j]>>1)bad+=5;else if(by[g][i]>>2===by[g][j]>>2&&O.length>4)bad+=1;
+      if(bad<bc){bc=bad;best=O;}}
+    X.ko.push({k:C.ko[0],t:best.map(([a,b])=>({a,b}))});
+  }else if(X.rd>3){
+    const K=X.ko[X.rd-4],w=K.t.map(x=>x.w);if(K.k==='f'){X.win=w[0];X.ru=K.t[0].a===w[0]?K.t[0].b:K.t[0].a;X.done=1;return;}
+    const n=[];for(let i=0;i<w.length;i+=2)n.push({a:w[i],b:w[i+1]});X.ko.push({k:C.ko[X.rd-3],t:n});
+  }
+}
+function turStage(X,id){if(X.win===id)return 'Şampiyon';for(let i=X.ko.length-1;i>=0;i--)if(X.ko[i].t.some(x=>x.a===id||x.b===id))return STAGE[X.ko[i].k];return 'Grup aşaması';}
+const turAlive=X=>X.my!=null&&!X.done&&(X.rd<3||X.ko[X.rd-3].t.some(x=>x.a===X.my||x.b===X.my));
+function turPlay(force){
+  const X=S.tur;if(!X||X.done||LM||TX||S.gameOver)return;let live=false;turIn();
+  try{const ms=turMatches();turPrep(ms);const um=ms.find(m=>m.h===X.my||m.a===X.my);
+    if(um&&force!=='quick'&&!(isFut()&&S.me.plan.st==='none')&&(force==='watch'||setOf().watch!=='none')){
+      if(X.me!=null){const q=P(X.me);X.b4={n:q.rn||0,g:q.goals,a:q.asts};}UI.modal=null;UI.tour=null;live=true;startLive(um);return;}
+    turRound(null);
+  }finally{if(!live)turOut();}
+  turAfter();
+}
+function turLive(r){try{turRound(r);}finally{turOut();}turAfter();}
+function turAfter(){
+  const X=S.tur;UI.tab='turnuva';UI.turV=X.rd<3?'gr':X.done||X.rd>=3?'ko':UI.turV;
+  if(X.done&&!X.end)turEnd();
+  UI.modal=X.rep&&(X.rep.my||!X.done)?{type:'report',tur:1,next:X.done?'turEnd':null}:X.done?{type:'turEnd'}:null;save();render();
+}
+function turSim(){const X=S.tur;turIn();try{let g=0;while(!X.done&&g++<9){turPrep(turMatches());turRound(null);}}finally{turOut();}}
+function turSkip(){if(!S.tur||S.tur.done||LM||TX)return;turSim();turEnd();UI.tab='turnuva';UI.turV='ko';UI.modal={type:'turEnd'};save();render();}
+function turHist(X){
+  const w=T(X.win),b=X.players.slice().sort((a,c)=>c.goals-a.goals||c.asts-a.asts||a.apps-c.apps)[0],v=X.players.filter(p=>(p.rn||0)>=4).sort((a,c)=>c.rs/c.rn-a.rs/a.rn+(c.teamId===X.win?.25:0)-(a.teamId===X.win?.25:0))[0];
+  const o=t=>({n:t.name,s:t.short,c1:t.c1,c2:t.c2,...(t.f?{f:t.f}:{})}),e={k:X.k,y:X.y,off:X.off,w:o(w),ru:o(T(X.ru)),ts:{n:b.name,t:T(b.teamId).name,g:b.goals,me:b.id===X.me?1:0}};
+  if(v)e.mvp={n:v.name,t:T(v.teamId).name,r:+(v.rs/v.rn).toFixed(2),me:v.id===X.me?1:0};
+  if(X.my!=null)e.my={n:T(X.my).name,st:turStage(X,X.my)};
+  S.turH=S.turH||[];S.turH.unshift(e);if(S.turH.length>40)S.turH.length=40;return e;
+}
+const CWP={part:8,w:1.5,r16:6,qf:10,sf:16,f:22,win:30};
+function turEnd(){
+  const X=S.tur;if(X.end)return;const e=turHist(X);X.end=e;const nm=turName(X),won=X.win===X.my,C=TURS[X.k],fx=X.fxs=[];
+  if(!X.off)return;
+  S.turS=S.season;addNews(won?`🏆 ${nm} BİZİM! ${e.w.n} finalde ${e.ru.n} takımını yendi.`:`🏆 ${nm} şampiyonu: ${e.w.n}.${e.my?` ${e.my.n}: ${e.my.st}.`:''}`);
+  if(isFut()&&X.me!=null){
+    const me=meLife(),q=P(X.me),N=me.nt=me.nt||{ap:0,g:0,a:0};if(!C.club){N.ap+=q.apps;N.g+=q.goals;N.a+=q.asts;}
+    let pop=q.goals*1.2+q.asts*.7+(won?14:X.ru===X.my?6:0),cash=won?.6:X.ru===X.my?.25:.05;
+    if(won&&q.apps)me.tro.push({s:S.season,t:`${nm} şampiyonluğu`});
+    if(e.ts.me&&q.goals){me.tro.push({s:S.season,t:`${nm} gol krallığı (${q.goals} gol)`});pop+=6;}if(e.mvp&&e.mvp.me){me.tro.push({s:S.season,t:`${nm} en iyi oyuncusu`});pop+=6;}
+    me.pop=clamp(me.pop+pop,0,100);me.mor=clamp(me.mor+(won?25:X.ru===X.my?5:0),0,100);me.cash=+(me.cash+cash).toFixed(4);if(pop>=.5)fx.push(`ün +${pop.toFixed(0)}`);fx.push(`prim ${money(cash)}`);
+  }
+  if(!isFut()&&C.club&&X.my!=null&&T(X.my).name===userTeam().name){ // başkanın kendi kulübü: ödül kasaya girer
+    const u=userTeam(),st=X.st[X.my],ks=X.ko.filter(K=>K.t.some(x=>x.a===X.my||x.b===X.my)).map(K=>K.k);let p=CWP.part+st.w*CWP.w+ks.reduce((s,k)=>s+(CWP[k]||0),0)+(won?CWP.win:0);p=+p.toFixed(1);
+    u.budget=+(u.budget+p).toFixed(3);S.fin.cup=(S.fin.cup||0)+p;if(won){u.fanSat=clamp(u.fanSat+12,0,100);u.rep=clamp(u.rep+3,40,97);}fx.push(`Kasaya ${money(p)} ödül girdi`);addNews(`🌍 ${C.n} ödülü: ${money(p)}`);
+  }
+  // aynı yazın öbür turnuvası arka planda oynanır
+  for(const k of turKinds(X.y))if(k!==X.k){makeTur(k,null,true);turSim();const o=turHist(S.tur);S.tur=X;X.oth=o;addNews(`🏆 ${TURS[k].n} ${X.y} şampiyonu: ${o.w.n}.`);}
+}
+/* ---- Başlatma ---- */
+const myNat=()=>isFut()?natOf(meP()):S.nat||'TUR';
+const inKind=(k,ks)=>ks.find(x=>x==='wc'||(NT[k].cf==='U'?x==='euro':(NT[k].cf==='S'||NT[k].cf==='N')&&x==='copa'));
+function turAsk(ks,off){
+  const m={type:'turStart',ks,off};if(ks[0]==='cwc'){m.list=cwcList().map(c=>({n:c.n,cf:c.cf}));const u=userTeam();m.q=m.list.some(x=>x.n===u.name);m.v=m.q?u.name:'';}
+  else{const n=myNat();m.v=n&&inKind(n,ks)?n:'';}
+  UI.modal=m;UI.tour=null;render();
+}
+function turGo(quick){
+  const m=UI.modal;if(!m||m.type!=='turStart'||LM)return;const nat=m.ks[0]!=='cwc',k=nat&&m.v?inKind(m.v,m.ks):m.ks[0];
+  if(nat&&!isFut()&&m.v)S.nat=m.v;
+  makeTur(k,m.v||null,m.off);UI.tab='turnuva';UI.turV='gr';UI.turT=null;
+  if(quick){turSkip();return;}
+  UI.modal=isFut()&&S.tur.my!=null?{type:'turCall'}:null;save();render();window.scrollTo(0,0);
+}
+// Sezonun son maçından sonra oyna tuşu önce yaz turnuvasını açar. true: sezon henüz bitmesin
+function turGate(force){
+  const X=S.tur;if(X&&X.off&&!X.done){turPlay(force);return true;}
+  const d=turDue();if(d){turAsk(d,true);return true;}return false;
+}
+const turLive2=()=>!!(S.tur&&S.tur.off&&!S.tur.done);
+const endLbl=()=>turLive2()?(turMine()?['▶','Turnuva Maçı']:['⏩','Turu Oyna']):turDue()?['🏆','Turnuvaya Git']:['🏁','Sezonu Bitir'];
+const endTxt=()=>{const d=turDue(),l=endLbl()[1];return turLive2()?`Lig bitti, ${esc(turName(S.tur))} sürüyor. <b>${l}</b> butonuna bas.`:d?`Lig bitti. Şimdi yaz turnuvası zamanı: <b class="gold">${d.map(k=>TURS[k].n).join(' ve ')} ${turYear()}</b>. <b>${l}</b> butonuna bas.`:'Bu sezon başka maç kalmadı. <b>Sezonu Bitir</b> butonuna bas.';};
+
+/* ---- Ekranlar ---- */
+const turOpts=(ks,v)=>['U','S','N','A','C','O'].map(cf=>{const L=NATL.filter(n=>n.cf===cf&&inKind(n.k,ks));return L.length?`<optgroup label="${CONF[cf]}">${L.map(n=>`<option value="${n.k}" ${v===n.k?'selected':''}>${esc(n.n)}</option>`).join('')}</optgroup>`:'';}).join('');
+const natOpts=v=>turOpts(['wc'],v);
+const hTeam=(o,s)=>o.f?flag(o.f,s,o.n):crest({name:o.n,short:o.s,c1:o.c1,c2:o.c2},s);
+const tRow=(id,s=20)=>{const t=T(id);return `<span class="tt" data-act="turTeam" data-id="${id}">${crest(t,s)}<span>${esc(t.name)}</span></span>`;};
+function turTie(x,X){const L=(id,g)=>`<div class="row between" style="flex-wrap:nowrap"><span class="${x.w===id?'w':''} ${id===X.my?'me':''}">${tRow(id,18)}</span><b>${g}</b></div>`,r=x.r;
+  return `<div class="tie">${L(x.a,r?r.hg:'–')}${L(x.b,r?r.ag:'–')}${r&&r.pen?`<div class="muted" style="font-size:11px">pen. ${r.pen[0]}-${r.pen[1]}</div>`:''}</div>`;}
+function turGroups(X){
+  const C=TURS[X.k],o=X.gr.map((g,i)=>i);if(X.my!=null){const m=X.gr.findIndex(g=>g.includes(X.my));o.splice(m,1);o.unshift(m);}
+  return `<div class="grid g2">${o.map(i=>`<div class="card"><h3>Grup ${GL[i]}</h3><div class="tbl-wrap"><table><tr><th>#</th><th>Takım</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">Av</th><th class="num">P</th></tr>${sortSt(X.st,X.gr[i]).map((id,j)=>{const s=X.st[id],q=X.q?X.q.includes(id):j<2;return `<tr class="${id===X.my?'me':''}"><td style="${q?'box-shadow:inset 3px 0 0 var(--accent)':j===2&&C.th&&!X.q?'box-shadow:inset 3px 0 0 var(--gold)':''}">${j+1}</td><td>${tRow(id,20)}</td><td class="num">${s.p}</td><td class="num">${s.w}</td><td class="num">${s.d}</td><td class="num">${s.l}</td><td class="num">${s.gf-s.ga}</td><td class="num"><b>${s.pts}</b></td></tr>`;}).join('')}</table></div>
+    ${X.res.length||X.rd<3?`<div class="muted" style="font-size:12px;margin-top:8px">${X.res.flatMap(r=>r.filter(x=>X.gr[i].includes(x.h))).map(r=>`${esc(T(r.h).name)} ${r.hg}-${r.ag} ${esc(T(r.a).name)}`).join(' · ')||'Henüz maç oynanmadı.'}</div>`:''}</div>`).join('')}</div>
+    <p class="muted" style="font-size:12px"><span style="color:var(--accent)">▌</span> üst tura çıkar${C.th?` · <span style="color:var(--gold)">▌</span> en iyi ${C.th} üçüncü de çıkar`:''}</p>`;
+}
+function turKo(X){
+  const C=TURS[X.k];if(!X.ko.length)return `<div class="card"><p class="muted">Eşleşmeler grup maçları bitince belli olacak. ${C.d} Eleme turları tek maç, eşitlikte penaltılar.</p></div>`;
+  return C.ko.slice().reverse().filter(k=>X.ko.some(z=>z.k===k)).map(k=>`<div class="card"><h3>${STAGE[k]}</h3><div class="ko turko">${X.ko.find(z=>z.k===k).t.map(x=>turTie(x,X)).join('')}</div></div>`).join('');
+}
+function turSquad(X){
+  const id=X.teams.some(t=>t.id===UI.turT)?UI.turT:X.my!=null?X.my:X.gr[0][0],t=T(id),L=teamPlayers(id).sort((a,b)=>POS_ORDER[a.pos]-POS_ORDER[b.pos]||b.ovr-a.ovr);
+  return `<div class="card"><div class="row between"><div class="row" style="gap:10px">${crest(t,36)}<div><b style="font-size:18px">${esc(t.name)}</b><div class="muted" style="font-size:12px">Teknik direktör: ${esc(t.coach?t.coach.name:'-')} · ortalama güç ${t.mean.toFixed(1)}</div></div></div>
+   <select data-turx="team">${X.teams.slice().sort((a,b)=>a.name.localeCompare(b.name,'tr')).map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+   <div class="tbl-wrap" style="margin-top:10px"><table><tr><th>Mevki</th><th>Oyuncu</th><th class="num">Yaş</th><th class="num">Güç</th>${TURS[X.k].club?'':'<th>Kulübü</th>'}<th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${L.map(p=>`<tr class="${p.id===X.me?'me':''}"><td style="white-space:nowrap">${posTags(p)}</td><td>${esc(p.name)}${isOut(p)?` <span class="bad" style="font-size:11px">${p.inj>0?`🚑 ${p.inj} maç`:'🟥 cezalı'}</span>`:''}</td><td class="num">${p.age}</td><td class="num"><b>${p.ovr}</b></td>${TURS[X.k].club?'':`<td class="muted" style="font-size:12px">${esc(p.cl||'–')}</td>`}<td class="num">${p.apps}</td><td class="num">${p.goals}</td><td class="num">${p.asts}</td><td class="num">${rBadge(avgRating(p))}</td></tr>`).join('')}</table></div></div>`;
+}
+function turTop(X){
+  const L=X.players.filter(p=>p.goals>0).sort((a,b)=>b.goals-a.goals||b.asts-a.asts).slice(0,20);
+  return `<div class="card"><h3>Gol Krallığı</h3>${L.length?`<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Takım</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Maç</th></tr>${L.map((p,i)=>`<tr class="${p.id===X.me||p.teamId===X.my?'me':''}"><td>${i+1}</td><td>${esc(p.name)}</td><td>${tRow(p.teamId,18)}</td><td class="num"><b>${p.goals}</b></td><td class="num">${p.asts}</td><td class="num">${p.apps}</td></tr>`).join('')}</table></div>`:'<p class="muted">Henüz gol atılmadı.</p>'}</div>`;
+}
+function vTur(){
+  if(!turOk())return '<div class="card"><h3>Turnuvalar</h3><p class="muted">Dünya Kupası, Avrupa Şampiyonası, Copa América ve Kulüpler Dünya Kupası gerçek liglerle oynanan oyunlarda var. Yeni oyunda gerçek bir takım seç.</p></div>';
+  const X=S.tur;return X?turView(X):turHome();
+}
+function turView(X){
+  const C=TURS[X.k],m=turMine(),me=X.me!=null?P(X.me):null,tabs=[['gr','Gruplar'],['ko','Eleme'],['kd','Kadrolar'],['go','Golcüler'],...(X.my!=null&&!isFut()&&!X.done?[['tk','Taktik']]:[])],v=tabs.some(t=>t[0]===UI.turV)?UI.turV:'gr';
+  let top='';
+  if(X.done)top=`<div class="row" style="gap:14px">${hTeam(X.end.w,52)}<div><div class="muted">Şampiyon</div><div class="big">${esc(X.end.w.n)}</div><div class="muted">Finalde ${esc(X.end.ru.n)} takımını yendi · Gol kralı ${esc(X.end.ts.n)} (${X.end.ts.g})</div></div></div><div class="row" style="margin-top:12px">${X.off?`<button class="primary" data-act="play">${endLbl()[1]} ${endLbl()[0]}</button>`:'<button class="primary" data-act="turClose">Turnuvayı kapat</button>'}</div>`;
+  else if(m){const o=T(m.h===X.my?m.a:m.h),u=T(X.my);
+    top=`<div class="muted" style="margin-bottom:8px">${esc(stageLabel(m))} · tarafsız saha</div><div class="row" style="gap:14px">${crest(u,48)}<b>${esc(u.name)}</b><div class="big">vs</div>${crest(o,48)}<b>${esc(o.name)}</b></div><p class="muted" style="margin:8px 0 0">Ortalama güç: ${u.mean.toFixed(1)} - ${o.mean.toFixed(1)}</p>
+     ${isFut()?`<p style="margin:8px 0 0">${me?(isOut(me)?`<b class="bad">${me.inj>0?'Sakatsın':'Cezalısın'}, bu maçı kaçırıyorsun.</b>`:`Kadrodasın · güç ${me.ovr} · kondisyon ${pct(me.fit)}`):'<b class="warn">Bu turnuvada kadroda değilsin.</b>'}</p>`:''}
+     <div class="row" style="margin-top:12px">${isFut()&&(!me||isOut(me))?'':`<button class="primary" data-act="turPlay" data-v="watch">${isFut()?'Maça Çık ▶':'Maçı İzle ▶'}</button>`}<button data-act="turPlay" data-v="quick">Sonucu göster ⏩</button></div>`;}
+  else top=`<p style="margin:0">${X.my!=null?(turStage(X,X.my)==='Grup aşaması'&&X.rd<3?'':`<b class="bad">${esc(T(X.my).name)} elendi (${turStage(X,X.my)}).</b> `):''}Sıradaki: <b>${turLbl()}</b></p><div class="row" style="margin-top:12px"><button class="primary" data-act="turPlay" data-v="quick">Turu Oyna ⏩</button><button data-act="turSkip">Sonuna kadar oynat ⏭</button></div>`;
+  const log=X.log.length?`<div class="card"><h3>${esc(T(X.my).name)} Maçları</h3>${X.log.map(r=>`<div class="muted" style="font-size:11px;margin-top:6px">${esc(r.l)}${r.pen?` · pen. ${r.pen[0]}-${r.pen[1]}`:''}</div><div class="fixture me"><span class="h">${esc(T(r.h).name)}</span><span class="r">${r.hg}-${r.ag}</span><span>${esc(T(r.a).name)}</span></div>`).join('')}</div>`:'';
+  let body='';
+  if(v==='tk'){turIn();try{body=vTactics();}finally{turOut();}}else body=v==='ko'?turKo(X):v==='kd'?turSquad(X):v==='go'?turTop(X):turGroups(X);
+  return `<div class="card" style="border-color:${C.c}"><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">${C.i} ${esc(turName(X))}</h2><span class="muted" style="font-size:12px">${X.off?`${HOSTS[X.k+X.y]?'Ev sahibi: '+HOSTS[X.k+X.y].map(k=>NT[k].n).join(', '):'Yaz turnuvası'}`:'Serbest turnuva'}</span></div>${top}</div>
+   <div class="seg" style="margin-bottom:12px">${tabs.map(([k,l])=>`<button class="${v===k?'on':''}" data-act="turV" data-v="${k}">${l}</button>`).join('')}</div>${body}${v==='gr'||v==='ko'?log:''}
+   ${!X.off&&!X.done?'<div class="row"><button class="small danger" data-act="turClose">Turnuvayı yarıda bırak</button></div>':''}`;
+}
+function turHome(){
+  const y=turYear(),due=turDue(),done=S.turS===S.season,fut=isFut(),n=myNat(),lock=fut&&S.me.nt&&S.me.nt.ap>0,H=S.turH||[],on=setOf().tur!==false;
+  const sch=[];for(let i=done?1:0;sch.length<4;i++)sch.push(y+i);
+  return `<div class="card"><h2 style="margin:0 0 4px">🏆 Turnuvalar</h2><p class="muted" style="margin:0 0 12px">Yaz turnuvaları lig bitince, sezonu kapatmadan önce oynanır.</p>
+    <div class="grid g4">${sch.map((q,i)=>`<div class="stat" style="${i===0?'border-color:var(--gold)':''}"><div class="k">${q} yazı · ${q-2026}. sezon sonu</div><div style="font-weight:800;margin-top:4px">${turKinds(q).map(k=>TURS[k].i+' '+TURS[k].n).join('<br>')}</div></div>`).join('')}</div>
+    ${due?'<div class="row" style="margin-top:12px"><button class="primary" data-act="play">Turnuvaya Git 🏆</button></div>':''}
+    <label class="row" style="gap:8px;margin-top:12px;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="turOn" ${on?'checked':''}> <span>Sezon sonunda yaz turnuvası oynansın</span></label></div>
+   <div class="card"><h3>${fut?'Milli Takımın':'Yöneteceğin Milli Takım'}</h3><div class="row" style="gap:12px">${natTag(n,44)}<select data-turx="nat" ${lock?'disabled':''}>${n?'':'<option value="">Seç…</option>'}${natOpts(n)}</select>
+     ${fut?`<span class="muted" style="font-size:13px">${lock?`Milli forma giydin, artık değiştiremezsin. ${S.me.nt.ap} maç · ${S.me.nt.g} gol · ${S.me.nt.a} asist`:'Gücün mevkindeki rakiplerine yeterse turnuva kadrosuna çağrılırsın.'}</span>`:'<span class="muted" style="font-size:13px">Turnuva başlarken başka bir ülke de seçebilirsin.</span>'}</div></div>
+   <div class="card"><h3>Hemen Oyna</h3><p class="muted" style="margin:0 0 12px;font-size:13px">Beklemeden serbest turnuva oyna. Kariyerini, kasanı ve lig maçlarını etkilemez.</p>
+    <div class="grid g2">${Object.entries(TURS).map(([k,C])=>`<div class="stat" style="border-left:4px solid ${C.c}"><div class="row between" style="flex-wrap:nowrap"><b style="font-size:16px">${C.i} ${C.n}</b><button class="small primary" data-act="turFree" data-v="${k}">Oyna</button></div><div class="muted" style="font-size:12px;margin-top:6px">${C.d}</div></div>`).join('')}</div></div>
+   ${H.length?`<div class="card"><h3>Geçmiş Turnuvalar</h3><div class="tbl-wrap"><table><tr><th>Turnuva</th><th>Şampiyon</th><th>İkinci</th><th>Gol kralı</th><th>Takımın</th></tr>${H.map(e=>`<tr><td style="white-space:nowrap">${TURS[e.k].n} ${e.off?e.y:'<span class="muted">(serbest)</span>'}</td><td><span class="tt">${hTeam(e.w,20)}<b>${esc(e.w.n)}</b></span></td><td>${esc(e.ru.n)}</td><td>${esc(e.ts.n)} (${e.ts.g})</td><td>${e.my?`${esc(e.my.n)}: ${e.my.st}`:'–'}</td></tr>`).join('')}</table></div></div>`:''}`;
+}
+function turMeTop(){const r=S.tur.mr;if(!r)return '';return `<div class="stat" style="margin-bottom:14px;border-color:var(--gold)"><div class="row between"><b class="gold">Senin karnen</b>${r.rt?`<span style="font-size:22px">${rBadge(r.rt)}</span>`:''}</div><div style="margin-top:4px">${r.rt?`${r.mn} dakika${r.g?` · ⚽ ${r.g} gol`:''}${r.a?` · 🅰 ${r.a} asist`:''}`:`Forma giymedin: ${esc(r.why)}`}</div></div>`;}
+function turModal(m){
+  const wrap=b=>`<div class="modal-bg"><div class="modal">${b}</div></div>`,X=S.tur;
+  if(m.type==='turStart'){
+    const cwc=m.ks[0]==='cwc',fut=isFut(),u=userTeam(),C=TURS[m.ks[0]];let mid='';
+    if(cwc)mid=fut?`<p>${m.q?`<b class="good">${esc(u.name)} turnuvada!</b> Sen de kadrodasın.`:`<b class="warn">${esc(u.name)} bu turnuvaya katılamadı.</b> Lig şampiyonu olan ya da Avrupa kupası kazanan kulüpler gidiyor.`}</p>`
+      :`<p>${m.q?`<b class="good">${esc(u.name)} turnuvada!</b>`:`${esc(u.name)} katılamadı: Avrupa'nın 12 biletini kupa şampiyonları, lig şampiyonları ve en güçlü kulüpler aldı. İstersen başka bir kulübü yönet.`}</p><label class="f">Yöneteceğin kulüp<select data-turx="pick"><option value="">Sadece izle</option>${['U','S','N','A','C','O'].map(cf=>`<optgroup label="${CONF[cf]}">${m.list.filter(x=>x.cf===cf).map(x=>`<option ${x.n===m.v?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+    else mid=fut?`<p>Milli takımın: ${natTag(myNat(),26)} <b>${esc(natGen(myNat()))}</b>. ${m.v?'Kadro şimdi açıklanacak.':'Ülken bu turnuvada oynamıyor, sonuçları izleyebilirsin.'} <span class="muted">Ülkeni Turnuvalar sekmesinden değiştirebilirsin.</span></p>`
+      :`<label class="f">Yöneteceğin milli takım<select data-turx="pick"><option value="">Sadece izle</option>${turOpts(m.ks,m.v)}</select></label>`;
+    return wrap(`<h2>${m.ks.map(k=>TURS[k].i+' '+TURS[k].n).join(' ve ')}${m.off?' '+turYear():''}</h2><p class="muted">${m.ks.map(k=>TURS[k].d).join(' ')}</p>${mid}<div class="row" style="margin-top:14px"><button class="primary" data-act="turGo">Başla ▶</button><button data-act="turGo" data-q="1">Oynamadan sonucu gör ⏩</button>${m.off?'':'<button data-act="closeModal">Vazgeç</button>'}</div>`);
+  }
+  if(m.type==='turCall'){
+    const t=T(X.my),me=X.me!=null?P(X.me):null,club=TURS[X.k].club,p=meP(),low=me?null:teamPlayers(X.my).filter(q=>q.pos===p.pos).sort((a,b)=>a.ovr-b.ovr)[0];
+    return wrap(`<div style="text-align:center">${crest(t,84)}<h2 style="margin-top:12px">${me?(club?'Kadrodasın!':'Milli takıma çağrıldın!'):'Bu kez olmadı'}</h2><p>${me?`${esc(t.name)} forması seni bekliyor. ${esc(turName(X))} başlıyor!`:p.inj>3?`Sakatlığın yüzünden ${esc(t.name)} kadrosuna alınmadın.`:`${esc(t.name)} hocası senin mevkinde en az ${low?low.ovr:'-'} güçte oyuncular seçti, sen ${p.ovr} güçtesin. Gelişmeye devam et.`}</p><button class="primary" data-act="closeModal">Devam ▶</button></div>`);
+  }
+  const e=X&&X.end;if(!e){UI.modal=null;return '';}const won=X.win===X.my;
+  return `${won?confetti():''}`+wrap(`<div style="text-align:center"><div style="font-size:64px;line-height:1.1">🏆</div><div class="muted">${esc(turName(X))} şampiyonu</div><div style="margin:12px 0 6px">${hTeam(e.w,84)}</div><h2 style="font-size:28px;margin:0 0 6px" class="${won?'gold':''}">${esc(e.w.n)}</h2>${won?`<p><b class="gold">${isFut()?'KUPA SENİN!':'KUPAYI SEN KALDIRDIN!'}</b></p>`:''}</div>
+    <table style="margin-top:8px"><tr><td class="muted">Finalde yenilen</td><td><span class="tt">${hTeam(e.ru,20)}${esc(e.ru.n)}</span></td></tr><tr><td class="muted">Gol kralı</td><td>${esc(e.ts.n)} (${esc(e.ts.t)}) · ${e.ts.g} gol</td></tr>${e.mvp?`<tr><td class="muted">En iyi oyuncu</td><td>${esc(e.mvp.n)} (${esc(e.mvp.t)}) · ${e.mvp.r.toFixed(2)}</td></tr>`:''}${e.my&&!won?`<tr><td class="muted">${esc(e.my.n)}</td><td>${e.my.st}</td></tr>`:''}${X.fxs&&X.fxs.length?`<tr><td class="muted">Sana etkisi</td><td>${X.fxs.map(esc).join(' · ')}</td></tr>`:''}${X.oth?`<tr><td class="muted">${TURS[X.oth.k].n}</td><td><span class="tt">${hTeam(X.oth.w,20)}${esc(X.oth.w.n)}</span></td></tr>`:''}</table>
+    <div class="row" style="margin-top:14px;justify-content:center"><button class="primary" data-act="closeModal">Devam ▶</button></div>`);
+}
+Object.assign(ACTIONS,{
+  turV:d=>{UI.turV=d.v;render();},turTeam:d=>{UI.turT=+d.id;UI.turV='kd';UI.tab='turnuva';UI.modal=null;render();window.scrollTo(0,0);},
+  turPlay:d=>turPlay(d.v||undefined),turSkip:()=>turSkip(),turGo:d=>turGo(!!d.q),turFree:d=>turAsk([d.v],false),
+  turClose:()=>{if(LM||TX)return;S.tur=null;UI.turT=null;save();render();window.scrollTo(0,0);},
+  turOn:()=>{S.set=S.set||{};S.set.tur=setOf().tur===false;save();render();},
+});
+{const f=ACTIONS.closeModal;ACTIONS.closeModal=d=>{const n=UI.modal&&UI.modal.next;if(n&&S.tur&&S.tur.end){UI.modal={type:n};render();return;}f(d);};}
+// Taktik ekranı turnuvada kulübü değil turnuvadaki takımı değiştirir
+const turTac=()=>!LM&&!TX&&S&&S.tur&&S.tur.my!=null&&UI.tab==='turnuva'&&UI.turV==='tk';
+function inTur(f){turIn();try{f();}finally{turOut();}save();render();}
+['formation','tactic','bestXI','autoXI','autoSubs'].forEach(k=>{const f=ACTIONS[k];ACTIONS[k]=d=>turTac()?inTur(()=>f(d)):f(d);});
+document.addEventListener('change',e=>{const k=e.target.dataset.turx,v=e.target.value;if(!k)return;
+  if(k==='pick'){if(UI.modal)UI.modal.v=v;}
+  else if(k==='team'){UI.turT=+v;render();}
+  else if(k==='nat'&&NT[v]){if(isFut()){meP().nat=v;}else S.nat=v;save();render();}});
+
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
 UI.league=leagueList()[0].key;
 render();
-window.Game={ballonRank,momPick,meAccept,meRetire,mePresident,acadPromote,meWindow,get me(){return S&&S.me;},fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
+window.Game={turGo,turPlay,turSkip,makeTur,turSim,turAsk,natOf,ballonRank,momPick,meAccept,meRetire,mePresident,acadPromote,meWindow,get me(){return S&&S.me;},fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
 </script>
 </body>
 </html>
