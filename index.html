@@ -2234,7 +2234,7 @@ const ACTIONS={
   songLink:()=>{const r=parseSong(document.getElementById('song-link').value);if(r.e)return toast(r.e);songStop();Object.assign(SP,{t:r.t,lt:r.t,link:r.id,ls:r.st,ll:0,ln:''});saveSong();UI.set.link=false;render();songPlay(true);},
   songSel:d=>{UI.set.link=false;songStop(.1);SP.t=d.v;saveSong();render();if(d.v!=='off')songPlay(true);else toast('Gol şarkısı kapalı. Ayarlar bölümünden açabilirsin.');},
   songFile:()=>{UI.set.link=false;if(SP.name&&SP.t!=='file'){songStop(.1);SP.t='file';saveSong();render();songPlay(true);}else if(SP.t!=='file')songPick();},songPick:()=>songPick(),
-  songDu:d=>{SP.du=+d.v;SG.tok++;SG.buf=null;saveSong();render();},songTeam:()=>{SP.team=SP.team?0:1;saveSong();render();},
+  songTeam:()=>{SP.team=SP.team?0:1;saveSong();render();},
   songTry:()=>songPlay(true),songStop:()=>songStop(),songSet:()=>{UI.set.sec='general';ACTIONS.tab({v:'settings'});},
   goHome:()=>{songStop();if(S&&S.userTeamId!=null){save();UI.saved=S;}S=null;UI.start='menu';UI.modal=null;UI.tour=null;UI.tm=null;render();window.scrollTo(0,0);},
   overYes:()=>{const f=UI.pend;UI.pend=null;UI.modal=null;if(f)f();},
@@ -2294,8 +2294,8 @@ const ACTIONS={
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)songStop();});
 document.addEventListener('click',()=>{if(!songOn())return;if(!isLink())songCtx();else if(SP.t==='url'){linkReady();const a=SG.au;if(!a.dataset.ok&&!SG.cur){a.dataset.ok=1;a.muted=true;a.play().then(()=>{if(!SG.cur){a.pause();a.muted=false;}}).catch(()=>{});}}},true); // tarayıcılar sese ancak dokunuştan sonra izin verir
-document.addEventListener('input',e=>{const k=e.target.dataset.song;if(!k)return;const v=+e.target.value,o=document.getElementById('v-song'+k);if(k==='vol'){SP.vol=v/100;if(SG.cur)SG.cur.g.gain.setTargetAtTime(SP.vol,SG.ac.currentTime,.05);o.textContent='%'+v;}else{SP[isLink()?'ls':'st']=v;o.textContent=mmss(v);}});
-document.addEventListener('change',e=>{const k=e.target.dataset.song;if(!k)return;saveSong();if(k==='st'){SG.tok++;SG.buf=null;songPlay(true);}});
+document.addEventListener('input',e=>{const k=e.target.dataset.song;if(!k)return;const v=+e.target.value,o=document.getElementById('v-song'+k);if(k==='vol'){SP.vol=v/100;if(SG.cur)SG.cur.g.gain.setTargetAtTime(SP.vol,SG.ac.currentTime,.05);o.textContent='%'+v;}else if(k==='du'){SP.du=clamp(Math.round(v),1,30);o.textContent=SP.du+' sn';}else{SP[isLink()?'ls':'st']=v;o.textContent=mmss(v);}});
+document.addEventListener('change',e=>{const k=e.target.dataset.song;if(!k)return;saveSong();if(k==='st'||k==='du'){SG.tok++;SG.buf=null;songPlay(true);}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACTIONS[el.dataset.act];if(f)f(el.dataset);});
 document.addEventListener('change',e=>{
   const el=e.target;
@@ -2376,13 +2376,13 @@ function linkReady(){
   return SG.ytp=ytApi().then(()=>new Promise((ok,no)=>{const b=document.getElementById('ytbox');b.innerHTML='<div id="ytp"></div>';const to=setTimeout(()=>no(new Error('yt')),9000);
     SG.yt=new YT.Player('ytp',{width:'100%',height:'100%',videoId:SG.yid,playerVars:{playsinline:1,rel:0,start:songSt(),origin:location.origin},events:{onReady:()=>{clearTimeout(to);ok(true);},
       onError:e=>{toast('🎵 '+(YT_ERR[e.data]||'YouTube videosu açılamadı'));songStop();},
-      onStateChange:e=>{if(e.data===1){const n=Math.floor(SG.yt.getDuration()||0),ti=((SG.yt.getVideoData&&SG.yt.getVideoData())||{}).title||'';if(n&&(SP.ll!==n||SP.ln!==ti)&&SP.t==='yt'){SP.ll=n;SP.ln=ti.slice(0,80);saveSong();if(S&&!LM&&UI.tab==='settings')render();}if(!SG.cur)SG.yt.pauseVideo();}}}});}))
+      onStateChange:e=>{if(e.data===1){const n=Math.floor(SG.yt.getDuration()||0),ti=((SG.yt.getVideoData&&SG.yt.getVideoData())||{}).title||'';if(n&&(SP.ll!==n||SP.ln!==ti)&&SP.t==='yt'){SP.ll=n;SP.ln=ti.slice(0,80);saveSong();if(S&&!LM&&UI.tab==='settings')render();}const c=SG.cur;if(!c)SG.yt.pauseVideo();else if(c.yt&&!c.on){c.on=1;clearTimeout(c.to);c.to=setTimeout(()=>{if(SG.cur===c)songStop();},songDur()*1000);}}}}});}))
     .catch(()=>{SG.yt=null;SG.yid=null;toast('🎵 YouTube açılamadı. İnternetini kontrol et ya da oyunu kendi sitenden aç.');return false;});}
 function linkPlay(){
   const d=songDur(),v=songVol();
   if(SP.t==='url'){const a=SG.au;a.muted=false;a.volume=v;if(a.readyState<1)a.addEventListener('loadedmetadata',()=>{a.currentTime=songSt();},{once:true});else a.currentTime=songSt();a.play().catch(()=>{toast('🎵 Bu link çalınamadı');songStop();});SG.cur={au:a};}
   else{ytBox(true);const y=SG.yt;y.unMute();y.setVolume(Math.round(v*100));y.seekTo(songSt(),true);y.playVideo();SG.cur={yt:y};}
-  const c=SG.cur;c.to=setTimeout(()=>{if(SG.cur===c)songStop();},d*1000+(SP.t==='yt'?1200:0));}
+  const c=SG.cur;c.to=setTimeout(()=>{if(SG.cur===c)songStop();},d*1000+(SP.t==='yt'?12000:0));}
 function songStop(fade=.35){if(SG.cur&&(SG.cur.yt||SG.cur.au)){const c=SG.cur;SG.cur=null;SG.req=0;clearTimeout(c.to);try{c.yt?c.yt.pauseVideo():c.au.pause();}catch(e){}ytBox(false);const x=document.getElementById('song');if(x)x.innerHTML='';return;}
   ytBox(false);SG.req=0;const c=SG.cur;const el=document.getElementById('song');if(el)el.innerHTML='';if(!c)return;SG.cur=null;clearTimeout(c.to);const t=SG.ac.currentTime;try{c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0.0001,t+fade);}catch(e){}setTimeout(()=>{c.n.forEach(x=>{try{x.stop();}catch(e){}});try{c.g.disconnect();}catch(e){}},fade*1000+60);}
 // Hazır ezgiler: [vuruş, midi nota, süre] — hepsi bu oyun için yazıldı
@@ -2410,7 +2410,7 @@ async function songPlay(prev){
   if(isLink()){linkPlay();const x=document.getElementById('song');if(x)x.innerHTML='<button class="song-x" data-act="songStop">🎵 Sustur</button>';return;}
   const g=ac.createGain(),v=Math.max(.0001,songVol()),d=SP.t==='file'?Math.min(songDur(),SG.buf.duration):songDur(),t=ac.currentTime;let n;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(SP.t==='file'?.15:.02));g.connect(ac.destination);
   if(SP.t==='file'){const s=ac.createBufferSource();s.buffer=SG.buf;s.connect(g);s.start();n=[s];}else n=songTune(ac,g,SP.t,d);
-  SG.cur={g,n,to:setTimeout(()=>songStop(1.2),Math.max(300,(d-1.2)*1000))};
+  SG.cur={g,n,to:setTimeout(()=>songStop(Math.min(1.2,d*.35)),(d-Math.min(1.2,d*.35))*1000)};
   const el=document.getElementById('song');if(el)el.innerHTML='<button class="song-x" data-act="songStop">🎵 Sustur</button>';}
 const songFor=(t,sc)=>songOn()&&!LM.auto&&(isFut()?sc.id===S.meId||(SP.team&&t.id===S.userTeamId):t.id===S.userTeamId);
 function songGoal(t,sc){if(!songFor(t,sc))return;const v=LM.v;if(v&&(v.batch||v.sc))v.gs=true;else songPlay();} // top ağlara gidince çalar
@@ -2429,7 +2429,7 @@ function songCard(){
     ${isLink()&&!UI.set.link?`<div style="margin-top:12px;overflow-wrap:anywhere">🔗 <b>${esc(SP.ln||(SP.t==='yt'?'YouTube videosu':decodeURIComponent(SP.link.split('/').pop().split('?')[0]).slice(0,60)))}</b> <button class="small" data-act="songLinkOpen" data-v="o">Değiştir</button></div>${SP.t==='yt'?'<p class="muted" style="font-size:12px;margin:6px 0 0">Gol olunca YouTube videosu küçük bir pencerede açılır. İnternet gerekir. Video kendiliğinden başlamazsa bir kez üstündeki ▶ tuşuna dokun.</p>':''}`:''}
     ${fl?`<div style="margin-top:12px;overflow-wrap:anywhere">🎶 <b>${esc(SP.name||'Şarkım')}</b> <button class="small" data-act="songPick">Değiştir</button></div>`:''}
       ${(fl||isLink())&&songLen()>5?`<label class="f" style="margin-top:10px"><span class="row between"><span>Başlangıç yeri (nakarata getir)</span><b class="gold" id="v-songst">${mmss(songSt())}</b></span><input type="range" data-song="st" min="0" max="${Math.max(1,songLen()-3)}" value="${songSt()}" style="width:100%"></label>`:''}
-    ${on?`<div class="muted" style="font-size:12px;margin:10px 0 4px">Ne kadar çalsın</div><div class="seg">${[8,15,20,30].map(x=>`<button class="small ${songDur()===x?'on':''}" data-act="songDu" data-v="${x}">${x} sn</button>`).join('')}</div>
+    ${on?`<label class="f" style="margin-top:10px"><span class="row between"><span>Ne kadar çalsın</span><b class="gold" id="v-songdu">${songDur()} sn</b></span><input type="range" data-song="du" min="1" max="30" step="1" value="${songDur()}" style="width:100%"></label>
       <label class="f" style="margin-top:10px"><span class="row between"><span>Ses</span><b class="gold" id="v-songvol">%${Math.round(songVol()*100)}</b></span><input type="range" data-song="vol" min="5" max="100" value="${Math.round(songVol()*100)}" style="width:100%"></label>
       ${isFut()?`<label class="row" style="gap:8px;margin-top:10px;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="songTeam" ${SP.team?'checked':''}> Takım arkadaşlarım gol atınca da çalsın</label>`:''}
       <div class="row" style="margin-top:12px"><button class="primary" data-act="songTry">▶ Dinle</button><button data-act="songStop">⏹ Durdur</button></div>`:''}</div>`;}
