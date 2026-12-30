@@ -3191,7 +3191,7 @@ function startCareer(tid){
   const p={id:S.nextId++,name,pos,age,ovr:o,pot:startPot(),teamId:tid,fit:100,goals:0,apps:0,made:1,b:lgBase(t.lg),nat:NT[f.pnat]?f.pnat:'TUR'};
   p.alt=[];p.value=playerValue(p);p.wage=wageOf(p.value);S.players.push(p); // yan mevki yok: hoca seni hep kendi mevkinde oynatır
   S.mode='futbolcu';S.meId=p.id;
-  S.me={num,trust:50,pop:3,cash:0,wage:p.wage,until:2,train:Object.keys(ATW[pos])[0],up:{},at:{},hist:[],tro:[],offers:[],ev:null,last:null,plan:null,sn:{rn:0,g:0,a:0}};
+  S.me={num,trust:50,pop:3,cash:0,wage:p.wage,until:2,train:Object.keys(ATW[pos])[0],up:{},at:{},hist:[],sp:[],tro:[],offers:[],ev:null,last:null,plan:null,sn:{rn:0,g:0,a:0}};
   for(const k in ATW[pos])S.me.at[k]=o+ATO[pos][k];
   for(let i=0;i<8;i++){const d=o-meCalc();for(const k in S.me.at)S.me.at[k]=clamp(S.me.at[k]+d,15,99);}
   startGame(tid);
@@ -3300,7 +3300,7 @@ function meAccept(i){
   const me=S.me,p=meP(),o=me.offers[i];if(!o||LM)return;const b=T(o.b);
   me.wage=o.wage;me.until=S.season+o.yrs-1;me.must=false;
   if(o.own){addNews(`✍️ ${b.name} ile sözleşmeni ${o.yrs} sezon uzattın: haftalık ${money(o.wage/1000)}.`);toast('Yeni sözleşme imzalandı');}
-  else{const old=userTeam();movePlayer(p,b.id,o.fee);S.userTeamId=b.id;S.league=b.lg;S.leagueName=lgName(b.lg);
+  else{const old=userTeam();if(S.slot>0){const c=meStints();me.sp.push(c[c.length-1]);}else meSp();movePlayer(p,b.id,o.fee);S.userTeamId=b.id;S.league=b.lg;S.leagueName=lgName(b.lg);
     b.autoXI=true;b.autoSubs=true;ensureLineup(old);ensureLineup(b);old.mean=teamMeanOf(old);b.mean=teamMeanOf(b);
     me.trust=o.role===0?56:50;me.plan=null;S.watch={};S.myRes=[];S.lastReport=null;rebuildMyLog();
     addNews(`✈️ ${old.name} → ${b.name}! ${o.fee?money(o.fee)+' bonservisle':'Bonservissiz'} transfer oldun: ${o.yrs} sezon, haftalık ${money(o.wage/1000)}.`);toast(`Artık ${b.name} oyuncususun!`);}
@@ -3309,6 +3309,23 @@ function meAccept(i){
 
 /* ---- Sezon sonu ---- */
 // Sezonluk sayılar sıfırlanmadan önce çağrılır
+/* Bir sezonda birden çok kulüp: me.sp = bu sezon ayrıldığın kulüpler ve oradaki sayıların. Son kulübün payı = sezon toplamı - bunlar. */
+function meSp(){
+  const me=S.me;if(me.sp)return me.sp;me.sp=[];
+  // Eski kayıt: devre arası transferi transfer listesinden bul (yaz transferin sezonun ilk kaydı olur; önünde aynı sezondan kayıt varsa kış transferidir). Maç dağılımı bilinmez.
+  const n=meP().name,L=S.tlog||[],win=s=>{const i=L.findIndex(y=>y.s===s&&y.n===n),x=L[i];return x&&L.slice(i+1).some(y=>y.s===s&&y.n!==n)&&x.f!=null&&x.t!=null&&T(x.f)&&T(x.t)?x:null;};
+  const old=x=>({id:x.f,cn:T(x.f).name,lg:lgShort(T(x.f).lg),o:x.o,ap:null});
+  me.hist.forEach(r=>{const x=win(r.s);if(x&&!r.cl&&T(x.t).name===r.cn)r.cl=[old(x),{cn:r.cn,lg:r.lg,o:r.o,pos:r.pos,ap:r.ap,g:r.g,a:r.a,avg:r.avg}];});
+  const x=win(S.season);if(x&&S.slot>=Math.floor(S.cal.length/2)&&x.t===S.userTeamId)me.sp.push(old(x));
+  return me.sp;
+}
+// Bu sezonun kulüpleri, sonuncusu şimdiki kulüp
+function meStints(){
+  const p=meP(),u=userTeam(),sp=meSp(),sum=k=>sp.reduce((a,x)=>a+(x[k]||0),0),rn=(p.rn||0)-sum('rn'),rs=(p.rs||0)-sum('rs');
+  return [...sp,{id:u.id,cn:u.name,lg:lgShort(u.lg),o:p.ovr,ap:(p.apps||0)-sum('ap'),g:(p.goals||0)-sum('g'),a:(p.asts||0)-sum('a'),rn,rs,avg:rn>0?+(rs/rn).toFixed(2):null}]
+    .map(x=>({...x,pos:x.id!=null&&T(x.id)&&S.slot>0?posOf(x.id):null}));
+}
+const stintTxt=c=>c.map(x=>`<b>${esc(x.cn)}</b> ${x.ap==null?'':`${x.ap} maç, ${x.g} gol, ${x.a} asist`}`).join(' · ');
 function meSeasonEnd(upos,champ){
   const me=S.me,p=meP(),u=userTeam(),avg=avgRating(p),tro=[],ap=p.apps||0;
   if(champ.id===u.id&&ap>=5)tro.push(`${lgShort(u.lg)} şampiyonluğu`);
@@ -3317,6 +3334,7 @@ function meSeasonEnd(upos,champ){
   if(sc[0]&&sc[0].id===p.id)tro.push(`${lgShort(u.lg)} gol krallığı (${p.goals} gol)`);
   S.cer=champ.id!=null?ballonNight():null;const aw=myAwards(S.cer);
   const row={s:S.season,c:u.short,cn:u.name,lg:lgShort(u.lg),ap,g:p.goals,a:p.asts||0,avg:avg?+avg.toFixed(2):null,o:p.ovr,pos:upos,tro:tro.length+aw.length};
+  if(meSp().length)row.cl=meStints().map(({id,rs,rn,...x})=>x);me.sp=[];
   me.hist.push(row);[...tro,...aw].forEach(t=>me.tro.push({s:S.season,t}));me.pop=clamp(me.pop+(tro.length+aw.length)*5+(S.cer&&S.cer.top[0].me?10:0),0,100);
   return {row,tro};
 }
@@ -3467,6 +3485,7 @@ function vMe(){
    <div><div class="card"><h3>Sıradaki Maç</h3>${nx}</div>
     <div class="card"><h3>Teknik Direktör · ${esc(u.coach.name)}</h3><div class="row between"><span>Sana güveni</span><b>${pct(me.trust)}</b></div>${bar(me.trust)}<p class="muted" style="font-size:12px;margin:8px 0 0">Güven yüksekse benzer güçteki rakiplerinin önüne geçersin. Senin mevkinde ${RBASE[p.pos].toFixed(1).replace('.',',')} üstü maç puanı güveni artırır.</p></div></div>
    <div class="card"><h3>Bu Sezon</h3><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${[['Maç',p.apps||0],['Gol',p.goals||0],['Asist',p.asts||0],['Ortalama',avgRating(p)?avgRating(p).toFixed(2):'–']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+    ${meSp().length?`<p class="muted" style="font-size:13px;margin:10px 0 0">${stintTxt(meStints())}</p>`:''}
     <div class="row between" style="margin-top:12px"><span>Form (son 5)</span><span>${(p.rt||[]).map(rBadge).join(' ')||'<span class="muted">Henüz maç yok</span>'}</span></div>
     <div class="row between" style="margin-top:6px"><span>Gelişim çubuğu</span>${progBar(p)}</div>
     ${L?`<p style="margin:12px 0 0">Son maç: <b>${L.gf}-${L.ga}</b> ${esc(L.opp)} · ${L.rt?`${rBadge(L.rt)}${L.g?` · ⚽ ${L.g}`:''}${L.a?` · 🅰 ${L.a}`:''}`:esc(L.why)}</p>`:''}</div>
@@ -3493,9 +3512,10 @@ function vMeOffers(){
    ${me.must||me.offers.length?'':me.req?'<p class="warn" style="margin:12px 0 0">Transfer isteğin iletildi. Bir sonraki dönemde en az bir teklif bekleyebilirsin.</p>':'<div class="row" style="margin-top:12px"><button data-act="meReq">Transfer iste</button><span class="muted" style="font-size:12px">Bir sonraki dönemde fazladan teklif gelir, hocanın güveni 12 düşer.</span></div>'}</div>${tlogHtml()}`;
 }
 function careerTable(me){
-  const H=me.hist,s=k=>H.reduce((a,h)=>a+(h[k]||0),0),av=H.filter(h=>h.avg);
+  meSp();const q=meP(),now=me.done||!q?null:{s:S.season,live:1,cl:meStints(),ap:q.apps||0,g:q.goals||0,a:q.asts||0,avg:avgRating(q)};
+  const H=now?[...me.hist,now]:me.hist,R=H.flatMap(h=>(h.cl||[h]).map((c,i,a)=>({...c,s:h.s,live:h.live&&i===a.length-1}))),unk=R.some(c=>c.ap==null),s=k=>H.reduce((a,h)=>a+(h[k]||0),0),av=H.filter(h=>h.avg);
   return `<div class="grid g4" style="margin-bottom:12px">${[['Sezon',H.length],['Maç',s('ap')],['Gol',s('g')],['Asist',s('a')],['Ortalama',av.length?(av.reduce((a,h)=>a+h.avg*h.ap,0)/Math.max(1,av.reduce((a,h)=>a+h.ap,0))).toFixed(2):'–'],['Kupa ve ödül',me.tro.length]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
-   ${H.length?`<div class="tbl-wrap"><table><tr><th>Sezon</th><th>Kulüp</th><th>Lig</th><th class="num">Sıra</th><th class="num">Güç</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${H.map(h=>`<tr><td>${h.s}</td><td>${esc(h.cn)}</td><td class="muted">${esc(h.lg)}</td><td class="num">${h.pos}.</td><td class="num">${h.o}</td><td class="num">${h.ap}</td><td class="num">${h.g}</td><td class="num">${h.a}</td><td class="num">${rBadge(h.avg)}</td></tr>`).join('')}</table></div>`:'<p class="muted">İlk sezonun bitince kariyer tablon burada oluşur.</p>'}
+   ${H.length?`<div class="tbl-wrap"><table><tr><th>Sezon</th><th>Kulüp</th><th>Lig</th><th class="num">Sıra</th><th class="num">Güç</th><th class="num">Maç</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${R.slice().reverse().map(h=>`<tr><td>${h.s}${h.live?' <span class="good" style="font-size:11px">sürüyor</span>':''}</td><td>${esc(h.cn)}</td><td class="muted">${esc(h.lg)}</td><td class="num">${h.pos?h.pos+'.':'–'}</td><td class="num">${h.o??'–'}</td><td class="num">${h.ap??'?'}</td><td class="num">${h.g??'?'}</td><td class="num">${h.a??'?'}</td><td class="num">${rBadge(h.avg)}</td></tr>`).join('')}</table></div>${unk?'<p class="muted" style="font-size:12px">? : Eski kayıtlarda maçlar kulüplere ayrılmıyordu. O sezonun bütün maçları son kulübün satırında duruyor.</p>':''}`:'<p class="muted">İlk sezonun bitince kariyer tablon burada oluşur.</p>'}
    <h3 style="margin-top:16px">Kupalar ve Ödüller</h3>${me.tro.length?`<ul class="news">${me.tro.slice().reverse().map(t=>`<li>🏆 ${esc(t.t)} <span class="muted">(${t.s}. sezon)</span></li>`).join('')}</ul>`:'<p class="muted">Henüz yok.</p>'}`;
 }
 const vCareer=()=>`<div class="card"><h3>Kariyerin</h3>${careerTable(S.me)}</div>${ballonHist()}<div class="card"><div class="row between"><span class="muted">Futbolu 40 yaşına kadar oynayabilirsin. Bıraktığında son kulübünün başkanı olarak devam edebilirsin.</span><button class="danger" data-act="meRetireAsk">Futbolu bırak</button></div></div>`;
@@ -3510,7 +3530,7 @@ function meModal(m){
   const x=ls.me,r=x.row; // sezon sonu
   return `<div class="modal-bg"><div class="modal"><h2>${ls.season}. Sezon Sona Erdi</h2>
    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">${[['Maç',r.ap],['Gol',r.g],['Asist',r.a],['Ortalama',r.avg?r.avg.toFixed(2):'–']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
-   <p>${esc(r.cn)} ligi <b>${r.pos}.</b> bitirdi.${x.now?` Yeni sezonda ${x.now.age} yaşındasın, gücün <b>${r.o} → ${x.now.o}</b> (potansiyel ${x.now.pot}).`:''}</p>
+   ${r.cl?`<p class="muted">${stintTxt(r.cl)}</p>`:''}<p>${esc(r.cn)} ligi <b>${r.pos}.</b> bitirdi.${x.now?` Yeni sezonda ${x.now.age} yaşındasın, gücün <b>${r.o} → ${x.now.o}</b> (potansiyel ${x.now.pot}).`:''}</p>
    ${x.tro.length?`<p class="gold" style="font-size:16px">${x.tro.map(t=>'🏆 '+esc(t)).join('<br>')}</p>`:''}
    ${(ls.ud||[]).filter(u=>u.me).map(u=>`<p class="${u.me==='up'?'good':'bad'}"><b>${u.me==='up'?`🎉 Takımın ${esc(u.up)}'e yükseldi!`:`😞 Takımın ${esc(u.down)}'e düştü.`}</b></p>`).join('')}
    ${S.cer?'<p class="gold">🏆 Bu akşam Ballon d\'Or gecesi var. Bu pencereyi kapatınca tören başlar.</p>':''}
@@ -3528,7 +3548,7 @@ function vStartPlayer(){
    <div class="card"><div class="row" style="align-items:flex-end"><label class="f" style="flex:2;min-width:180px">Adın<input data-form="pname" maxlength="24" placeholder="Örn. Burak Yıldız" value="${v('pname')}"></label>
     <label class="f" style="flex:1;min-width:120px">Mevki<select data-form="ppos" data-re="1">${['FV','OS','DEF','KL'].map(k=>`<option value="${k}" ${pos===k?'selected':''}>${POS_NAME[k]}</option>`).join('')}</select></label>
     <label class="f">Yaş<select data-form="page" data-re="1">${[16,17,18,19,20,21].map(a=>`<option ${(+f.page||18)===a?'selected':''}>${a}</option>`).join('')}</select></label>
-    ${MIL?`<label class="f" style="flex:1;min-width:130px">Milli takım<select data-form="pnat">${natOpts(f.pnat||'TUR')}</select></label>`:''}<label class="f">Forma no<input data-form="pnum" type="number" min="1" max="99" placeholder="${pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9}" value="${v('pnum')}" style="width:90px"></label></div>
+    ${MIL?`<label class="f" style="flex:1;min-width:130px">Milli takım (değişmez)<select data-form="pnat">${natOpts(f.pnat||'TUR')}</select></label>`:''}<label class="f">Forma no<input data-form="pnum" type="number" min="1" max="99" placeholder="${pos==='KL'?1:pos==='DEF'?4:pos==='OS'?8:9}" value="${v('pnum')}" style="width:90px"></label></div>
     <div class="row between" style="margin-top:12px"><span class="muted" style="font-size:13px">Zorluk</span><div class="seg">${Object.entries(DIFFS).map(([k,d])=>`<button class="small ${(UI.diff||'normal')===k?'on':''}" data-act="diff" data-v="${k}">${d.n}</button>`).join('')}</div></div>
     <div class="grid g2" style="gap:12px;margin-top:14px"><label class="f"><span class="row between"><span>Reytingin</span><b class="gold" id="v-povr" style="font-size:22px">${o}</b></span><input type="range" data-form="povr" data-re="1" min="${OVR_MIN}" max="${OVR_MAX}" value="${o}" style="width:100%"></label>
      <label class="f"><span class="row between"><span>Potansiyelin</span><b class="gold" id="v-ppot" style="font-size:22px">${startPot()}</b></span><input type="range" data-form="ppot" data-re="1" min="${OVR_MIN}" max="${OVR_MAX}" value="${startPot()}" style="width:100%"></label></div>
@@ -3971,6 +3991,9 @@ function turEnd(){
 }
 /* ---- Başlatma ---- */
 const myNat=()=>isFut()?natOf(meP()):S.nat||'TUR';
+// Milli takım bir kez seçilir: futbolcuda oyuncunun ülkesi, başkanda S.natL
+const natLock=()=>isFut()?!!meP().nat:!!S.natL;
+function natSet(k){if(!NT[k]||natLock())return;if(isFut())meP().nat=k;else{S.nat=k;S.natL=1;}addNews(`${isFut()?'🧬 Milli takım seçimin':'🌍 Yöneteceğin milli takım'}: ${NT[k].n}. Bu seçim artık değişmez.`);}
 const inKind=(k,ks)=>ks.find(x=>x==='wc'||(NT[k].cf==='U'?x==='euro':(NT[k].cf==='S'||NT[k].cf==='N')&&x==='copa'));
 function turAsk(ks,off){
   const m={type:'turStart',ks,off};if(ks[0]==='cwc'){m.list=cwcList().map(c=>({n:c.n,cf:c.cf}));const u=userTeam();m.q=m.list.some(x=>x.n===u.name);m.v=m.q?u.name:'';}
@@ -3979,7 +4002,7 @@ function turAsk(ks,off){
 }
 function turGo(quick){
   const m=UI.modal;if(!m||m.type!=='turStart'||LM)return;const nat=m.ks[0]!=='cwc',k=nat&&m.v?inKind(m.v,m.ks):m.ks[0];
-  if(nat&&!isFut()&&m.v)S.nat=m.v;
+  if(nat&&m.off&&m.v&&!quick)natSet(m.v); // resmî turnuvaya başlamak seçimi kesinleştirir
   makeTur(k,m.v||null,m.off);UI.tab='turnuva';UI.turV='gr';UI.turT=null;
   if(quick){turSkip();return;}
   UI.modal=isFut()&&S.tur.my!=null?{type:'turCall'}:null;save();render();window.scrollTo(0,0);
@@ -4041,14 +4064,14 @@ function turView(X){
    ${!X.off&&!X.done?'<div class="row"><button class="small danger" data-act="turClose">Turnuvayı yarıda bırak</button></div>':''}`;
 }
 function turHome(){
-  const y=turYear(),due=turDue(),done=S.turS===S.season,fut=isFut(),n=myNat(),lock=fut&&S.me.nt&&S.me.nt.ap>0,H=S.turH||[],on=setOf().tur!==false;
+  const y=turYear(),due=turDue(),done=S.turS===S.season,fut=isFut(),n=natLock()?myNat():NT[UI.natP]?UI.natP:myNat(),lock=natLock(),H=S.turH||[],on=setOf().tur!==false;
   const sch=[];for(let i=done?1:0;sch.length<4;i++)sch.push(y+i);
   return `<div class="card"><h2 style="margin:0 0 4px">🏆 Turnuvalar</h2><p class="muted" style="margin:0 0 12px">Yaz turnuvaları lig bitince, sezonu kapatmadan önce oynanır.</p>
     <div class="grid g4">${sch.map((q,i)=>`<div class="stat" style="${i===0?'border-color:var(--gold)':''}"><div class="k">${q} yazı · ${q-2026}. sezon sonu</div><div style="font-weight:800;margin-top:4px">${turKinds(q).map(k=>TURS[k].i+' '+TURS[k].n).join('<br>')}</div></div>`).join('')}</div>
     ${due?'<div class="row" style="margin-top:12px"><button class="primary" data-act="play">Turnuvaya Git 🏆</button></div>':''}
     <label class="row" style="gap:8px;margin-top:12px;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="turOn" ${on?'checked':''}> <span>Sezon sonunda yaz turnuvası oynansın</span></label></div>
-   <div class="card"><h3>${fut?'Milli Takımın':'Yöneteceğin Milli Takım'}</h3><div class="row" style="gap:12px">${natTag(n,44)}<select data-turx="nat" ${lock?'disabled':''}>${n?'':'<option value="">Seç…</option>'}${natOpts(n)}</select>
-     ${fut?`<span class="muted" style="font-size:13px">${lock?`Milli forma giydin, artık değiştiremezsin. ${S.me.nt.ap} maç · ${S.me.nt.g} gol · ${S.me.nt.a} asist`:'Gücün mevkindeki rakiplerine yeterse turnuva kadrosuna çağrılırsın.'}</span>`:'<span class="muted" style="font-size:13px">Turnuva başlarken başka bir ülke de seçebilirsin.</span>'}</div></div>
+   <div class="card"><h3>${fut?'Milli Takımın':'Yöneteceğin Milli Takım'}</h3><div class="row" style="gap:12px">${natTag(n,44)}${lock?`<b style="font-size:18px">${esc(natGen(n))}</b><span class="muted" style="font-size:13px">🔒 Seçimin yapıldı, değiştirilemez.${fut?` ${S.me.nt&&S.me.nt.ap?`${S.me.nt.ap} maç · ${S.me.nt.g} gol · ${S.me.nt.a} asist`:'Gücün mevkindeki rakiplerine yeterse turnuva kadrosuna çağrılırsın.'}`:''}</span>`
+     :`<select data-turx="nat">${natOpts(n)}</select><button class="primary" data-act="natOk" data-v="${n}">Onayla</button><span class="warn" style="font-size:13px">Bir kez seçersin, sonra değiştiremezsin.</span>`}</div></div>
    <div class="card"><h3>Hemen Oyna</h3><p class="muted" style="margin:0 0 12px;font-size:13px">Beklemeden serbest turnuva oyna. Kariyerini, kasanı ve lig maçlarını etkilemez.</p>
     <div class="grid g2">${Object.entries(TURS).map(([k,C])=>`<div class="stat" style="border-left:4px solid ${C.c}"><div class="row between" style="flex-wrap:nowrap"><b style="font-size:16px">${C.i} ${C.n}</b><button class="small primary" data-act="turFree" data-v="${k}">Oyna</button></div><div class="muted" style="font-size:12px;margin-top:6px">${C.d}</div></div>`).join('')}</div></div>
    ${H.length?`<div class="card"><h3>Geçmiş Turnuvalar</h3><div class="tbl-wrap"><table><tr><th>Turnuva</th><th>Şampiyon</th><th>İkinci</th><th>Gol kralı</th><th>Takımın</th></tr>${H.map(e=>`<tr><td style="white-space:nowrap">${TURS[e.k].n} ${e.off?e.y:'<span class="muted">(serbest)</span>'}</td><td><span class="tt">${hTeam(e.w,20)}<b>${esc(e.w.n)}</b></span></td><td>${esc(e.ru.n)}</td><td>${esc(e.ts.n)} (${e.ts.g})</td><td>${e.my?`${esc(e.my.n)}: ${e.my.st}`:'–'}</td></tr>`).join('')}</table></div></div>`:''}`;
@@ -4060,8 +4083,9 @@ function turModal(m){
     const cwc=m.ks[0]==='cwc',fut=isFut(),u=userTeam(),C=TURS[m.ks[0]];let mid='';
     if(cwc)mid=fut?`<p>${m.q?`<b class="good">${esc(u.name)} turnuvada!</b> Sen de kadrodasın.`:`<b class="warn">${esc(u.name)} bu turnuvaya katılamadı.</b> Lig şampiyonu olan ya da Avrupa kupası kazanan kulüpler gidiyor.`}</p>`
       :`<p>${m.q?`<b class="good">${esc(u.name)} turnuvada!</b>`:`${esc(u.name)} katılamadı: Avrupa'nın 12 biletini kupa şampiyonları, lig şampiyonları ve en güçlü kulüpler aldı. İstersen başka bir kulübü yönet.`}</p><label class="f">Yöneteceğin kulüp<select data-turx="pick"><option value="">Sadece izle</option>${['U','S','N','A','C','O'].map(cf=>`<optgroup label="${CONF[cf]}">${m.list.filter(x=>x.cf===cf).map(x=>`<option ${x.n===m.v?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
-    else mid=fut?`<p>Milli takımın: ${natTag(myNat(),26)} <b>${esc(natGen(myNat()))}</b>. ${m.v?'Kadro şimdi açıklanacak.':'Ülken bu turnuvada oynamıyor, sonuçları izleyebilirsin.'} <span class="muted">Ülkeni Turnuvalar sekmesinden değiştirebilirsin.</span></p>`
-      :`<label class="f">Yöneteceğin milli takım<select data-turx="pick"><option value="">Sadece izle</option>${turOpts(m.ks,m.v)}</select></label>`;
+    else mid=fut?`<p>Milli takımın: ${natTag(myNat(),26)} <b>${esc(natGen(myNat()))}</b>. ${m.v?'Kadro şimdi açıklanacak.':'Ülken bu turnuvada oynamıyor, sonuçları izleyebilirsin.'} ${natLock()?'':'<span class="warn">Başlarsan ülken kesinleşir. Başka ülke için önce Turnuvalar sekmesinden seç.</span>'}</p>`
+      :m.off&&S.natL?`<p>Milli takımın: ${natTag(S.nat,26)} <b>${esc(natGen(S.nat))}</b> 🔒 ${m.v?'':'<span class="muted">Bu turnuvada oynamıyor, sonuçları izleyebilirsin.</span>'}</p>`
+      :`<label class="f">Yöneteceğin milli takım<select data-turx="pick"><option value="">Sadece izle</option>${turOpts(m.ks,m.v)}</select></label>${m.off?'<p class="warn" style="font-size:13px">Başla dersen bu ülke kesinleşir, sonra değiştiremezsin.</p>':'<p class="muted" style="font-size:13px">Serbest turnuvada istediğin ülkeyi seçebilirsin, kariyerindeki milli takımın değişmez.</p>'}`;
     return wrap(`<h2>${m.ks.map(k=>TURS[k].i+' '+TURS[k].n).join(' ve ')}${m.off?' '+turYear():''}</h2><p class="muted">${m.ks.map(k=>TURS[k].d).join(' ')}</p>${mid}<div class="row" style="margin-top:14px"><button class="primary" data-act="turGo">Başla ▶</button><button data-act="turGo" data-q="1">Oynamadan sonucu gör ⏩</button>${m.off?'':'<button data-act="closeModal">Vazgeç</button>'}</div>`);
   }
   if(m.type==='turCall'){
@@ -4074,6 +4098,7 @@ function turModal(m){
     <div class="row" style="margin-top:14px;justify-content:center"><button class="primary" data-act="closeModal">Devam ▶</button></div>`);
 }
 Object.assign(ACTIONS,{
+  natOk:d=>{natSet(d.v);UI.natP=null;toast(`${natGen(d.v)} seçildi`);save();render();},
   turV:d=>{UI.turV=d.v;render();},turTeam:d=>{UI.turT=+d.id;UI.turV='kd';UI.tab='turnuva';UI.modal=null;render();window.scrollTo(0,0);},
   turPlay:d=>turPlay(d.v||undefined),turSkip:()=>turSkip(),turGo:d=>turGo(!!d.q),turFree:d=>turAsk([d.v],false),
   turClose:()=>{if(LM||TX)return;S.tur=null;UI.turT=null;save();render();window.scrollTo(0,0);},
@@ -4087,7 +4112,7 @@ function inTur(f){turIn();try{f();}finally{turOut();}save();render();}
 document.addEventListener('change',e=>{const k=e.target.dataset.turx,v=e.target.value;if(!k)return;
   if(k==='pick'){if(UI.modal)UI.modal.v=v;}
   else if(k==='team'){UI.turT=+v;render();}
-  else if(k==='nat'&&NT[v]){if(isFut()){meP().nat=v;}else S.nat=v;save();render();}});
+  else if(k==='nat'&&NT[v]){if(!natLock())UI.natP=v;render();}});
 
 /* ======================= BAŞLAT ======================= */
 UI.saved=load();
