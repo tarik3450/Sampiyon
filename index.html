@@ -116,6 +116,7 @@ body.touring .main{padding-bottom:260px}
 .cer .stat{background:rgba(255,255,255,.05);border-color:rgba(245,197,66,.35)}
 .gball{filter:drop-shadow(0 12px 26px rgba(245,197,66,.35));animation:cerPop .8s cubic-bezier(.2,1.4,.4,1) both}
 .cer-in{animation:cerUp .6s ease both}.cer-win{animation:cerPop .7s .25s cubic-bezier(.2,1.4,.4,1) both}
+.cer-cup{font-size:12px;line-height:1.45;margin-top:3px;color:#f5d98a}
 .cer-li{display:flex;gap:10px;align-items:center;padding:9px 12px;margin-bottom:6px;border-radius:10px;background:rgba(255,255,255,.05);animation:cerUp .5s ease both}.cer-li.mine{outline:2px solid var(--gold)}
 .cer-no{width:26px;color:var(--gold);font-size:18px}
 .cer-pitch{background:repeating-linear-gradient(180deg,#1d6a39 0 12%,#195c32 12% 24%);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 8px;display:grid;gap:14px;max-width:640px;margin:0 auto}
@@ -3915,17 +3916,34 @@ document.addEventListener('input',e=>{if(!e.target.dataset.tmq)return;UI.tmQ=e.t
 /* ======================= BALLON D'OR ======================= */
 // Mevkinin olağan ortalamasına göre ölçülür: olağanüstü bir kaleci ya da defans da kazanabilir
 // Oylama puanı: maç puanı ortalaması, gol/asist, ligin ve kulübün seviyesi, kazanılan kupalar
-function ballonRank(min){
-  const lead=new Set(),ls={};for(const k in S.lgs){const ts=lgTeams(k);if(!ts.length)continue;ls[k]=ts.reduce((s,t)=>s+t.mean,0)/ts.length;const t=standings(k)[0];if(t&&t.st.p>0)lead.add(t.id);}
-  const cw={};if(S.cups)for(const ck in S.cups){const w=S.cups[ck].winner;if(w!=null)cw[w]=(cw[w]||0)+({ucl:4,uel:1.8,uecl:.8})[ck];}if(S.dom)for(const k in S.dom){const w=S.dom[k].win;if(w!=null)cw[w]=(cw[w]||0)+.6;}
-  return S.players.filter(q=>q.teamId!=null&&(q.rn||0)>=min).map(q=>{const t=T(q.teamId),avg=q.rs/q.rn;
-    return {q,t,avg,s:(avg-RBASE[q.pos])*({KL:22,DEF:21,OS:13,FV:8})[q.pos]+q.goals*.42+(q.asts||0)*.35+t.rep*.1+((ls[t.lg]||65)-65)*.5+(lead.has(t.id)?1.6:0)+(cw[t.id]||0)};}).sort((a,b)=>b.s-a.s);
+// Kupaların oylama puanı (1 puan = 0.1 s). Lig, ülke kupası ve Süper Kupa puanı ligin seviyesinden gelir.
+const CUPP={wc:45,ucl:40,euro:35,copa:30,uel:20,cwc:15,uecl:10},ligP=l=>Math.round(clamp((l-60)*1.4,4,28)),domP=l=>Math.max(2,Math.round(ligP(l)*.35)),supP=l=>Math.max(1,Math.round(ligP(l)*.12));
+const lgLvl=()=>{const o={};for(const k in S.lgs){const t=lgTeams(k);if(t.length)o[k]=t.reduce((s,x)=>s+x.mean,0)/t.length;}return o;};
+const domLvl=(k,ls)=>Math.max(60,...Object.keys(ls).filter(l=>domKey(l)===k).map(l=>ls[l]));
+// Takım id → [[kupa, puan]]; milli turnuvalarda oyuncu id → [[kupa, puan]]
+function cupPts(ls){
+  const t={},q={},add=(o,id,n,p)=>{if(id!=null)(o[id]=o[id]||[]).push([n,p]);};
+  if(S.cups)for(const c in S.cups)add(t,S.cups[c].winner,CUPS[c].n,CUPP[c]||10);
+  for(const k in ls){const a=standings(k)[0];if(a&&a.st.p>0)add(t,a.id,lgShort(k),ligP(ls[k]));}
+  if(S.dom)for(const k in S.dom){const D=S.dom[k],l=domLvl(k,ls);add(t,D.win,DOMS[k].n,domP(l));if(D.sup)add(t,D.sup.w,DOMS[k].sn,supP(l));}
+  (S.turH||[]).filter(e=>e.off&&e.ids&&e.y===turYear()).forEach(e=>e.ids.forEach(i=>add(q,i,TURS[e.k].n,CUPP[e.k])));
+  return {t,q};
 }
-const bSnap=(x,i,s0)=>({i:i+1,id:x.q.id,n:x.q.name,pos:x.q.pos,age:x.q.age,o:x.q.ovr,g:x.q.goals||0,a:x.q.asts||0,r:+x.avg.toFixed(2),tn:x.t.name,ts:x.t.short,c1:x.t.c1,c2:x.t.c2,me:isMe(x.q)?1:0,my:x.t.id===S.userTeamId?1:0,p:Math.max(1,Math.round(1240*Math.exp(-(s0-x.s)/5)))});
+const XIN={KL:1,DEF:4,OS:3,FV:3};
+// Önce yılın 11'i, sonra diğerleri (ikisi de puana göre): ilk 10 aday hep 11'in içinden çıkar
+function ballonRank(min){
+  const ls=lgLvl(),C=cupPts(ls);
+  const R=S.players.filter(q=>q.teamId!=null&&(q.rn||0)>=min).map(q=>{const t=T(q.teamId),avg=q.rs/q.rn,cw=[...(C.q[q.id]||[]),...(C.t[t.id]||[])].sort((a,b)=>b[1]-a[1]),cp=cw.reduce((s,x)=>s+x[1],0);
+    return {q,t,avg,cw,cp,s:(avg-RBASE[q.pos])*({KL:22,DEF:21,OS:13,FV:8})[q.pos]+q.goals*.42+(q.asts||0)*.35+t.rep*.1+((ls[t.lg]||65)-65)*.5+cp/10};}).sort((a,b)=>b.s-a.s);
+  // 11'e girerken sezon performansı ağır basar (kupanın %40'ı sayılır), oylamada kupa puanının tamamı: tek takım 11'i doldurmasın
+  const n={},X11=new Set(),f=x=>x.s-x.cp*.06;for(const x of R.slice().sort((a,b)=>f(b)-f(a)))if((n[x.q.pos]=(n[x.q.pos]||0)+1)<=XIN[x.q.pos])X11.add(x);
+  return [...R.filter(x=>X11.has(x)),...R.filter(x=>!X11.has(x))];
+}
+const bSnap=(x,i)=>({i:i+1,id:x.q.id,n:x.q.name,pos:x.q.pos,age:x.q.age,o:x.q.ovr,g:x.q.goals||0,a:x.q.asts||0,r:+x.avg.toFixed(2),tn:x.t.name,ts:x.t.short,c1:x.t.c1,c2:x.t.c2,me:isMe(x.q)?1:0,my:x.t.id===S.userTeamId?1:0,cw:x.cw,cp:x.cp,p:Math.max(1,Math.round(x.s*10))});
 function ballonNight(){
   let R=ballonRank(20);if(R.length<11)R=ballonRank(5);if(R.length<11)return null;
-  const s0=R[0].s,sn=(x,i=0)=>x?bSnap(x,i,s0):null,top=R.slice(0,10).map((x,i)=>sn(x,i)),xi={};
-  for(const [p,n] of [['KL',1],['DEF',4],['OS',3],['FV',3]])xi[p]=R.filter(x=>x.q.pos===p).slice(0,n).map(x=>sn(x));
+  const sn=(x,i=0)=>x?bSnap(x,i):null,top=R.slice(0,10).map((x,i)=>sn(x,i)),xi={};
+  for(const [p,n] of Object.entries(XIN))xi[p]=R.filter(x=>x.q.pos===p).slice(0,n).map(x=>sn(x));
   const C={s:S.season,st:0,top,xi,yng:sn(R.find(x=>x.q.age<=21)),gk:xi.KL[0]||null,sco:sn(R.slice().sort((a,b)=>b.q.goals-a.q.goals||b.s-a.s)[0]),rank:isFut()?R.findIndex(x=>isMe(x.q))+1:0};
   (S.bdo=S.bdo||[]).unshift({s:S.season,t:top.slice(0,3).map(x=>({n:x.n,ts:x.ts,g:x.g,a:x.a}))});if(S.bdo.length>30)S.bdo.length=30;
   return C;
@@ -3942,6 +3960,7 @@ const goldBall=(s=170)=>`<svg class="gball" width="${s}" height="${s*1.18}" view
 const confetti=()=>`<div class="conf" aria-hidden="true">${Array.from({length:44},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#f5c542','#fff2b8','#3ddc84','#6cb8ff','#ff8a5c'][i%5]};animation-delay:${((i*53)%30)/10}s;animation-duration:${2.8+((i*29)%20)/10}s"></i>`).join('')}</div>`;
 const cerCrest=(x,s)=>crest({c1:x.c1,c2:x.c2,short:x.ts,name:x.tn},s);
 const cerWho=x=>`${x.me?'<span class="gold">★ Sen</span>':x.my&&!isFut()?'<span class="good">● Senin oyuncun</span>':''}`;
+const cerCup=x=>(x.cw||[]).length?`<div class="cer-cup">🏆 ${x.cw.map(c=>`${esc(c[0])} <b>+${c[1]}</b>`).join(' · ')}</div>`:'';
 const cerLine=x=>`${x.g} gol · ${x.a} asist · ort. ${x.r.toFixed(2)}`;
 const LOOKS=[['🤵 Klasik smokin',{pop:2,tr:1},'Kırmızı halıda ağırbaşlı ve şıktın.'],['✨ Altın işlemeli ceket',{pop:5,tr:-1},'Fotoğrafın bütün gazetelerin kapağında.'],['👟 Takım eşofmanı',{pop:1,mor:4},'Rahattın, herkes seni konuştu.']];
 const SPEECH=[['Aileme ve ilk hocama teşekkür ederim',{mor:10,pop:4},'Salonda gözyaşlarını tutamayanlar vardı.'],['Bu ödül bütün takımın',{tr:12,pop:3},'Takım arkadaşların ekran başında ayağa kalktı.'],['Daha yeni başlıyorum!',{pop:9,tr:-2},'Bu cümle dünyanın her yerinde manşet oldu.']];
@@ -3951,12 +3970,12 @@ function cerHtml(){
   if(st===0){b=`${goldBall(150)}<h1>BALLON D'OR</h1><p class="cer-sub">${C.s}. sezonun ödül gecesi</p>${nom?`<p><b class="gold">Son 10 aday arasındasın!</b> Kırmızı halıya ne giyerek çıkıyorsun?</p>${C.lk!=null?`<p><b>${LOOKS[C.lk][2]}</b> <span class="muted">${esc(C.lf||'')}</span></p>`:`<div class="mom-o" style="max-width:620px;margin:0 auto">${LOOKS.map((l,i)=>`<button data-act="cerLook" data-i="${i}"><b>${l[0]}</b></button>`).join('')}</div>`}`:fut?`<p class="muted">${C.rank?`Bu yıl oylamada ${C.rank>100?'ilk 100 dışında kaldın':C.rank+'. sıradasın'}`:'Oylamaya girmek için en az 20 maç oynaman gerekiyordu'}. Töreni televizyondan izliyorsun.</p>`:t.some(x=>x.my)?`<p><b class="good">${t.filter(x=>x.my).map(x=>esc(x.n)).join(', ')}</b> aday! Başkan olarak ön sıradasın.</p>`:'<p class="muted">Dünyanın en iyi futbolcuları bu salonda.</p>'}`;btn=nom&&C.lk==null?'':next('Tören başlasın ▶');}
   else if(st===1){const card=(ti,ic,x,v)=>x?`<div class="stat cer-in"><div class="gold" style="font-weight:800">${ic} ${ti}</div><div class="row" style="gap:10px;margin-top:10px;flex-wrap:nowrap">${cerCrest(x,44)}<div style="text-align:left"><b style="font-size:17px">${esc(x.n)}</b><div class="muted" style="font-size:13px">${esc(x.tn)} · ${x.age} yaş</div><div style="font-size:13px">${v} ${cerWho(x)}</div></div></div></div>`:'';
     b=`<h2>Gecenin İlk Ödülleri</h2><div class="grid g3" style="gap:12px">${card('Yılın Genç Oyuncusu','🌱',C.yng,C.yng?cerLine(C.yng):'')}${card('Yılın Kalecisi','🧤',C.gk,C.gk?'ort. '+C.gk.r.toFixed(2):'')}${card('Yılın Golcüsü','⚽',C.sco,C.sco?C.sco.g+' gol':'')}</div>`;btn=next();}
-  else if(st===2){b=`<h2>Yılın 11'i</h2><div class="cer-pitch">${['FV','OS','DEF','KL'].map(p=>`<div class="cer-row">${C.xi[p].map(x=>`<div class="cer-pl cer-in">${cerCrest(x,40)}<b class="${x.me?'gold':x.my&&!fut?'good':''}">${esc(surname(x.n))}</b><span>${esc(x.ts)} · ${x.r.toFixed(1)}</span></div>`).join('')}</div>`).join('')}</div>`;btn=next('Adayları göster ▶');}
-  else if(st===3){b=`<h2>Ballon d'Or Oylaması · 10'dan 4'e</h2><div style="max-width:560px;margin:0 auto">${t.slice(3).reverse().map((x,i)=>`<div class="cer-li ${x.me||(x.my&&!fut)?'mine':''}" style="animation-delay:${i*.35}s"><b class="cer-no">${x.i}</b>${cerCrest(x,32)}<div style="flex:1;text-align:left;min-width:0"><b>${esc(x.n)}</b> ${cerWho(x)}<div class="muted" style="font-size:12px">${esc(x.tn)} · ${cerLine(x)}</div></div><span class="gold">${x.p} puan</span></div>`).join('')}</div>`;btn=next('İlk 3 kim? ▶');}
-  else if(st===4){const pod=(x,m)=>`<div class="stat cer-in" style="border-color:${m==='🥈'?'#c9d1cd':'#c98b4b'}"><div style="font-size:40px">${m}</div>${cerCrest(x,56)}<div style="font-size:20px;font-weight:800;margin-top:6px">${esc(x.n)}</div><div class="muted">${esc(x.tn)}</div><div style="font-size:13px;margin-top:4px">${cerLine(x)}</div><div class="gold" style="margin-top:4px">${x.p} puan</div>${cerWho(x)}</div>`;
+  else if(st===2){b=`<h2>Yılın 11'i</h2><p class="cer-sub" style="margin:0 0 10px">Ballon d'Or'u bu 11 oyuncudan biri kazanacak.</p><div class="cer-pitch">${['FV','OS','DEF','KL'].map(p=>`<div class="cer-row">${C.xi[p].map(x=>`<div class="cer-pl cer-in">${cerCrest(x,40)}<b class="${x.me?'gold':x.my&&!fut?'good':''}">${esc(surname(x.n))}</b><span>${esc(x.ts)} · ${x.r.toFixed(1)}</span></div>`).join('')}</div>`).join('')}</div>`;btn=next('Adayları göster ▶');}
+  else if(st===3){b=`<h2>Ballon d'Or Oylaması · 10'dan 4'e</h2><div style="max-width:560px;margin:0 auto">${t.slice(3).reverse().map((x,i)=>`<div class="cer-li ${x.me||(x.my&&!fut)?'mine':''}" style="animation-delay:${i*.35}s"><b class="cer-no">${x.i}</b>${cerCrest(x,32)}<div style="flex:1;text-align:left;min-width:0"><b>${esc(x.n)}</b> ${cerWho(x)}<div class="muted" style="font-size:12px">${esc(x.tn)} · ${cerLine(x)}</div>${cerCup(x)}</div><span class="gold">${x.p} puan</span></div>`).join('')}</div>`;btn=next('İlk 3 kim? ▶');}
+  else if(st===4){const pod=(x,m)=>`<div class="stat cer-in" style="border-color:${m==='🥈'?'#c9d1cd':'#c98b4b'}"><div style="font-size:40px">${m}</div>${cerCrest(x,56)}<div style="font-size:20px;font-weight:800;margin-top:6px">${esc(x.n)}</div><div class="muted">${esc(x.tn)}</div><div style="font-size:13px;margin-top:4px">${cerLine(x)}</div><div class="gold" style="margin-top:4px">${x.p} puan</div>${cerCup(x)}${cerWho(x)}</div>`;
     b=`<h2>İkinci ve Üçüncü</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:560px;margin:0 auto;gap:14px">${pod(t[1],'🥈')}${pod(t[2],'🥉')}</div>`;btn=next('Zarfı getirin ▶');}
   else if(st===5){b=`<div class="cer-env">✉️</div><h2 style="font-size:26px">Ve Ballon d'Or'un sahibi...</h2><p class="muted">Salonda çıt çıkmıyor.${nom&&!t.slice(1,3).some(x=>x.me)&&!t.slice(3).some(x=>x.me)?' <b class="gold">Kalbin yerinden çıkacak gibi atıyor.</b>':''}</p>`;btn=next('Zarfı aç ✉️');}
-  else{b=`${confetti()}${goldBall(180)}<p class="cer-sub" style="margin-bottom:4px">${C.s}. sezonun en iyi futbolcusu</p><h1 class="cer-win">${esc(w.n)}</h1><div class="row" style="justify-content:center;gap:10px">${cerCrest(w,40)}<b>${esc(w.tn)}</b></div><p>${cerLine(w)} · <b class="gold">${w.p} puan</b></p>${w.me?(C.sp==null?`<p style="font-size:18px"><b class="gold">🏆 BALLON D'OR SENİN! Kürsüde ne söylüyorsun?</b></p><div class="mom-o" style="max-width:640px;margin:0 auto">${SPEECH.map((x,i)=>`<button data-act="cerSpeech" data-i="${i}"><b>"${x[0]}"</b></button>`).join('')}</div>`:`<p><b>${SPEECH[C.sp][2]}</b><br><span class="muted">${esc(C.sf||'')}</span></p>`):w.my&&!fut?'<p class="good"><b>Kulübünün oyuncusu dünyanın en iyisi! Taraftar sokaklara döküldü, sponsorlar sıraya girdi (+€2.0M).</b></p>':C.rank&&C.rank<=10?`<p>Sen oylamayı <b class="gold">${C.rank}.</b> bitirdin. Seneye neden olmasın?</p>`:''}`;
+  else{b=`${confetti()}${goldBall(180)}<p class="cer-sub" style="margin-bottom:4px">${C.s}. sezonun en iyi futbolcusu</p><h1 class="cer-win">${esc(w.n)}</h1><div class="row" style="justify-content:center;gap:10px">${cerCrest(w,40)}<b>${esc(w.tn)}</b></div><p>${cerLine(w)} · <b class="gold">${w.p} puan</b></p>${cerCup(w)}${w.me?(C.sp==null?`<p style="font-size:18px"><b class="gold">🏆 BALLON D'OR SENİN! Kürsüde ne söylüyorsun?</b></p><div class="mom-o" style="max-width:640px;margin:0 auto">${SPEECH.map((x,i)=>`<button data-act="cerSpeech" data-i="${i}"><b>"${x[0]}"</b></button>`).join('')}</div>`:`<p><b>${SPEECH[C.sp][2]}</b><br><span class="muted">${esc(C.sf||'')}</span></p>`):w.my&&!fut?'<p class="good"><b>Kulübünün oyuncusu dünyanın en iyisi! Taraftar sokaklara döküldü, sponsorlar sıraya girdi (+€2.0M).</b></p>':C.rank&&C.rank<=10?`<p>Sen oylamayı <b class="gold">${C.rank}.</b> bitirdin. Seneye neden olmasın?</p>`:''}`;
     btn=w.me&&C.sp==null?'':`<button class="primary" data-act="cerEnd">Törenden ayrıl</button>`;}
   return `<div class="cer-bg"><div class="cer${st===0&&C.lk!=null||st===6&&C.sp!=null?' still':''}"><div class="cer-spot" aria-hidden="true"></div><div class="cer-body">${b}</div><div class="row" style="justify-content:center;margin-top:20px">${btn}${st<6&&st!==5?'<button class="small" data-act="cerSkip">Sonuca geç ⏭</button>':''}</div></div></div>`;
 }
@@ -3970,11 +3989,15 @@ Object.assign(ACTIONS,{cerNext:()=>{S.cer.st++;save();render();},cerSkip:()=>{S.
   cerLook:d=>{const C=S.cer,i=+d.i;if(!C||C.lk!=null)return;C.lk=i;C.lf=lifeFx(LOOKS[i][1]);save();render();},
   cerSpeech:d=>{const C=S.cer,i=+d.i;if(!C||C.sp!=null)return;C.sp=i;C.sf=lifeFx({...SPEECH[i][1],ck:250});save();render();}});
 // Sezon içi yarış ve geçmiş kazananlar
+function cupPtsHtml(){
+  const ls=lgLvl(),L=Object.keys(ls).filter(k=>lgTeams(k).some(t=>t.st.p>0)).sort((a,b)=>ls[b]-ls[a]),dk=S.dom?Object.keys(S.dom):[],r=(n,p)=>`<span class="chip">${esc(n)} <b class="gold">+${p}</b></span>`,g=(t,b)=>b?`<div class="muted" style="font-size:12px;margin:8px 0 4px">${t}</div><div class="row" style="gap:6px">${b}</div>`:'';
+  return `<details style="margin:0 0 10px"><summary style="cursor:pointer;padding:8px 0"><b>Hangi kupa kaç puan?</b></summary>${g('Turnuvalar ve Avrupa kupaları',[...(MIL?['wc','ucl','euro','copa','uel','cwc','uecl']:['ucl','uel','uecl'])].map(k=>r(CUPS[k].n,CUPP[k])).join(''))}${g('Lig şampiyonluğu (lig güçlendikçe artar)',L.map(k=>r(lgShort(k),ligP(ls[k]))).join(''))}${g('Ülke kupası',dk.map(k=>r(DOMS[k].n,domP(domLvl(k,ls)))).join(''))}${dk.length?`<div class="muted" style="font-size:12px;margin-top:8px">Süper Kupa: +${Math.min(...dk.map(k=>supP(domLvl(k,ls))))} ile +${Math.max(...dk.map(k=>supP(domLvl(k,ls))))} arası.</div>`:''}</details>`;
+}
 function ballonRace(){
   const mx=S.players.reduce((m,p)=>p.rn>m?p.rn:m,0);if(mx<6)return '';
   const R=ballonRank(Math.max(5,Math.floor(mx*.5))).slice(0,300),L=R.slice(0,10),i=isFut()?R.findIndex(x=>isMe(x.q)):-1;if(L.length<10)return '';
-  const row=(x,n)=>`<tr class="${isMe(x.q)||(!isFut()&&x.t.id===S.userTeamId)?'me':''}"><td>${n}</td><td><b>${esc(x.q.name)}</b></td><td><div class="row lnk" ${lnk(x.t)} style="gap:6px;flex-wrap:nowrap">${crest(x.t,18)}${esc(x.t.short)}</div></td><td class="num">${x.q.goals||0}</td><td class="num">${x.q.asts||0}</td><td class="num">${rBadge(x.avg)}</td></tr>`;
-  return `<div class="card"><h3>🏆 Ballon d'Or Yarışı</h3><p class="muted" style="font-size:12px;margin:0 0 6px">Bütün liglerden şu anki tahmini sıralama. Gol, asist, maç puanı, ligin seviyesi ve kupalar etkiler. Tören sezon sonunda.</p><div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${L.map((x,n)=>row(x,n+1)).join('')}${i>=10?row(R[i],i+1):''}</table></div></div>`;
+  const row=(x,n)=>`<tr class="${isMe(x.q)||(!isFut()&&x.t.id===S.userTeamId)?'me':''}"><td>${n}</td><td><b>${esc(x.q.name)}</b></td><td><div class="row lnk" ${lnk(x.t)} style="gap:6px;flex-wrap:nowrap">${crest(x.t,18)}${esc(x.t.short)}</div></td><td class="num gold"><b>${Math.max(1,Math.round(x.s*10))}</b></td><td class="num">${x.cp?'+'+x.cp:'–'}</td><td class="num">${x.q.goals||0}</td><td class="num">${x.q.asts||0}</td><td class="num">${rBadge(x.avg)}</td></tr>`;
+  return `<div class="card"><h3>🏆 Ballon d'Or Yarışı</h3><p class="muted" style="font-size:12px;margin:0 0 6px">Bütün liglerden şu anki tahmini sıralama. Gol, asist, maç puanı, ligin seviyesi ve kupalar etkiler. İlk 10 aday her mevkinin en iyilerinden, yani yılın 11'inden çıkar. Lig lideri şampiyon sayılır. Tören sezon sonunda.</p>${cupPtsHtml()}<div class="tbl-wrap"><table><tr><th>#</th><th>Oyuncu</th><th>Kulüp</th><th class="num">Puan</th><th class="num">Kupa</th><th class="num">Gol</th><th class="num">Asist</th><th class="num">Ort.</th></tr>${L.map((x,n)=>row(x,n+1)).join('')}${i>=10?row(R[i],i+1):''}</table></div></div>`;
 }
 const ballonHist=()=>(S.bdo||[]).length?`<div class="card"><h3>🏆 Ballon d'Or Kazananları</h3><div class="tbl-wrap"><table><tr><th>Sezon</th><th>🥇 Kazanan</th><th>🥈 İkinci</th><th>🥉 Üçüncü</th></tr>${S.bdo.map(b=>`<tr><td>${b.s}</td>${b.t.map((x,i)=>`<td>${i?'':'<b class="gold">'}${esc(x.n)}${i?'':'</b>'} <span class="muted" style="font-size:12px">${esc(x.ts)} · ${x.g}g ${x.a}a</span></td>`).join('')}</tr>`).join('')}</table></div></div>`:'';
 
@@ -4199,7 +4222,7 @@ function turSim(){const X=S.tur;turIn();try{let g=0;while(!X.done&&g++<9){turPre
 function turSkip(){if(!S.tur||S.tur.done||LM||TX)return;turSim();turEnd();UI.tab='turnuva';UI.turV='ko';UI.modal={type:'turEnd'};save();render();}
 function turHist(X){
   const w=T(X.win),b=X.players.slice().sort((a,c)=>c.goals-a.goals||c.asts-a.asts||a.apps-c.apps)[0],v=X.players.filter(p=>(p.rn||0)>=4).sort((a,c)=>c.rs/c.rn-a.rs/a.rn+(c.teamId===X.win?.25:0)-(a.teamId===X.win?.25:0))[0];
-  const o=t=>({n:t.name,s:t.short,c1:t.c1,c2:t.c2,...(t.f?{f:t.f}:{})}),e={k:X.k,y:X.y,off:X.off,w:o(w),ru:o(T(X.ru)),ts:{n:b.name,t:T(b.teamId).name,g:b.goals,me:b.id===X.me?1:0}};
+  const o=t=>({n:t.name,s:t.short,c1:t.c1,c2:t.c2,...(t.f?{f:t.f}:{})}),e={k:X.k,y:X.y,off:X.off,...(X.off?{ids:X.players.filter(p=>p.teamId===X.win&&p.apps>0&&p.src!=null).map(p=>p.src)}:{}),w:o(w),ru:o(T(X.ru)),ts:{n:b.name,t:T(b.teamId).name,g:b.goals,me:b.id===X.me?1:0}};
   if(v)e.mvp={n:v.name,t:T(v.teamId).name,r:+(v.rs/v.rn).toFixed(2),me:v.id===X.me?1:0};
   if(X.my!=null)e.my={n:T(X.my).name,st:turStage(X,X.my)};
   S.turH=S.turH||[];S.turH.unshift(e);if(S.turH.length>40)S.turH.length=40;return e;
