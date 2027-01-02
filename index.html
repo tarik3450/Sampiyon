@@ -44,8 +44,8 @@ header.top .wrap{padding:10px 16px;display:flex;gap:12px;align-items:center;flex
 .club-name{font-weight:800;font-size:17px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 16px;max-width:1180px;margin:0 auto}
-nav.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:9px 12px;white-space:nowrap}
+nav.tabs{display:flex;flex-wrap:wrap;padding:0 16px;max-width:1180px;margin:0 auto}
+nav.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:9px 10px;white-space:nowrap}
 nav.tabs button.on{color:var(--text);border-bottom-color:var(--accent);background:none;font-weight:600}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -68,6 +68,7 @@ tr.me td{background:rgba(61,220,132,.10)}
 .nw-li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.nw-li:first-of-type{border-top:0}.nw-i{width:28px;flex:none;text-align:center;font-size:20px}.nw-d{font-size:12px;white-space:nowrap}
 .nw-peek{cursor:pointer;background:var(--panel2);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:8px}.nw-peek .nw-k{margin-bottom:2px}
 .modal.ani{border:2px solid var(--gold);animation:aniIn .35s ease both}.modal.ani.red{border-color:var(--bad)}.ani-k{color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:13px}.red .ani-k{color:var(--bad)}.ani-i{font-size:54px;line-height:1.1;margin:8px 0 2px}.modal.ani h2{margin:4px 0 8px}@keyframes aniIn{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.modal.ani{animation:none}}
+.tb-h{color:var(--muted);font-size:12px;font-weight:700;margin:0 0 6px}
 .news li{margin-bottom:6px}.news{padding-left:18px;margin:0}
 .pitch{position:relative;width:100%;max-width:440px;aspect-ratio:68/90;margin:0 auto;border-radius:10px;border:2px solid #cfe9d8;
   background:repeating-linear-gradient(180deg,var(--pitch) 0 10%,var(--pitch2) 10% 20%);overflow:hidden}
@@ -2865,13 +2866,14 @@ const lgSeg=(cur,act)=>`<div class="seg" style="margin-bottom:12px">${Object.key
 function vPool(lg){
   const u=userTeam(),pw=t=>{const o=teamPlayers(t.id).map(p=>p.ovr).sort((a,b)=>b-a).slice(0,14);return o.length?o.reduce((a,b)=>a+b,0)/o.length:0;};
   const ts=lgTeams(lg).map(t=>({t,p:pw(t)})).sort((a,b)=>b.p-a.p);
-  return `${lgSeg(lg,'lgView')}<div class="card"><h3>${esc(lgName(lg))} · ${ts.length} kulüp</h3>
+  return `${tblBar(lg)}<div class="card"><h3>${esc(lgName(lg))} · ${ts.length} kulüp</h3>
    <p class="muted" style="font-size:13px;margin:0 0 8px">Bu kulüpler lig maçı oynamaz: Avrupa kupalarında rakibin olurlar, oyuncularını Transfer sekmesinden alabilirsin. Gelecek sezon kupaya katılım güç sırasına göre belirlenir.</p>
    <div class="tbl-wrap"><table><tr><th>#</th><th>Kulüp</th><th>Şehir</th><th class="num">Güç</th><th class="num">Kadro değeri</th><th>Bu sezon</th></tr>
    ${ts.map(({t,p},i)=>{const ck=cupOf(t.id);return `<tr><td>${i+1}</td><td><div class="row lnk" ${lnk(t)} style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="muted">${esc(t.city||'')}</td><td class="num">${Math.round(p)}</td><td class="num">${money(squadValue(t.id))}</td><td>${ck?`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].s}</span> <span class="muted" style="font-size:12px">${cupStage(ck,t.id)}</span>`:'<span class="muted">-</span>'}</td></tr>`;}).join('')}
    </table></div></div>`;
 }
 function vLeague(){
+  const tv=tblView();if(tv)return tv;
   if(S.lgs[UI.lgView]&&S.lgs[UI.lgView].pool)return vPool(UI.lgView);
   const u=userTeam(),lg=S.lgs[UI.lgView]&&!S.lgs[UI.lgView].pool?UI.lgView:u.lg,ids=new Set(lgTeams(lg).map(t=>t.id));
   const scorers=S.players.filter(p=>p.goals>0&&ids.has(p.teamId)).sort((a,b)=>b.goals-a.goals||(b.asts||0)-(a.asts||0)).slice(0,10);
@@ -2879,7 +2881,7 @@ function vLeague(){
   const best=S.players.filter(p=>ids.has(p.teamId)&&(p.rn||0)>=minApps).sort((a,b)=>avgRating(b)-avgRating(a)).slice(0,10);
   // kupa kontenjanı renk şeridi
   const zone=i=>{if(!S.cups&&S.world!=='real')return '';const AL=curAlloc();for(const ck in AL){const r=AL[ck][lg];if(r&&i+1>=r[0]&&i+1<=r[1])return CUPS[ck].c;}return '';};
-  return `${Object.keys(S.lgs).length>1?lgSeg(lg,'lgView'):''}<div class="card"><h3>${esc(lgName(lg))} · Puan Durumu</h3><div class="tbl-wrap"><table>
+  return `${tblBar(lg)}<div class="card"><h3>${esc(lgName(lg))} · Puan Durumu</h3><div class="tbl-wrap"><table>
    <tr><th>#</th><th>Kulüp</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AG</th><th class="num">YG</th><th class="num">Av</th><th class="num">P</th><th>Form</th></tr>
    ${standings(lg).map((t,i)=>{const z=zone(i);return `<tr class="${t.id===u.id?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td><div class="row lnk" ${lnk(t)} style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div></td><td class="num">${t.st.p}</td><td class="num">${t.st.w}</td><td class="num">${t.st.d}</td><td class="num">${t.st.l}</td><td class="num">${t.st.gf}</td><td class="num">${t.st.ga}</td><td class="num">${t.st.gf-t.st.ga}</td><td class="num"><b>${t.st.pts}</b></td><td>${formHtml(t.st.form)}</td></tr>`;}).join('')}
   </table></div>${S.cups?`<p class="muted" style="font-size:12px;margin:8px 0 0">Sezon sonu sırası gelecek sezonun Avrupa kupalarını belirler: ${Object.keys(CUPS).map(ck=>`<span class="cup-chip" style="background:${CUPS[ck].c}">${CUPS[ck].n}</span>`).join(' ')}</p>`:''}</div>
@@ -4243,6 +4245,7 @@ function turAfter(){
 function turSim(){const X=S.tur;turIn();try{let g=0;while(!X.done&&g++<9){turPrep(turMatches());turRound(null);}}finally{turOut();}}
 function turSkip(){if(!S.tur||S.tur.done||LM||TX)return;turSim();turEnd();UI.tab='turnuva';UI.turV='ko';UI.modal={type:'turEnd'};save();render();}
 function turHist(X){
+  turKeep(X);
   const w=T(X.win),b=X.players.slice().sort((a,c)=>c.goals-a.goals||c.asts-a.asts||a.apps-c.apps)[0],v=X.players.filter(p=>(p.rn||0)>=4).sort((a,c)=>c.rs/c.rn-a.rs/a.rn+(c.teamId===X.win?.25:0)-(a.teamId===X.win?.25:0))[0];
   const o=t=>({n:t.name,s:t.short,c1:t.c1,c2:t.c2,...(t.f?{f:t.f}:{})}),e={k:X.k,y:X.y,off:X.off,...(X.off?{ids:X.players.filter(p=>p.teamId===X.win&&p.apps>0&&p.src!=null).map(p=>p.src)}:{}),w:o(w),ru:o(T(X.ru)),ts:{n:b.name,t:T(b.teamId).name,g:b.goals,me:b.id===X.me?1:0}};
   if(v)e.mvp={n:v.name,t:T(v.teamId).name,r:+(v.rs/v.rn).toFixed(2),me:v.id===X.me?1:0};
@@ -4822,6 +4825,55 @@ function aniHtml(){
 }
 Object.assign(ACTIONS,{aniPick:d=>aniPick(+d.i),aniClose:()=>{S.ani=null;save();render();},newsF:d=>{UI.nf=d.v;render();},goNews:()=>{UI.modal=null;UI.tab='news';render();window.scrollTo(0,0);},
   rehab:d=>{if(S.me&&S.me.rh&&RHM[d.v]){S.me.rh.m=d.v;save();render();}},rehabSkip:()=>rehabSkip(),setAni:d=>{S.set={...setOf(),ani:+d.v};save();render();}});
+
+/* ======================= PUAN DURUMUNDA TURNUVALAR ======================= */
+/* UI.lgView: lig anahtarı, 'c_ucl' gibi Avrupa kupası ya da 't_wc' gibi yaz turnuvası.
+   S.turG[k]: türün son resmi turnuvası, S.turG[k+'_f']: son serbest turnuva. {y,off,n sıra,gr:[[[takım,o,g,b,m,ag,yg,p,çıktı]]],ko:[[aşama,[[a,b,ag,bg,pen,kazanan]]]],tm:[takım],my,win} */
+function turSnap(X){
+  const ids=X.gr.flat(),ix=id=>ids.indexOf(id);
+  return {k:X.k,y:X.y,off:X.off?1:0,my:X.my!=null?ix(X.my):-1,win:X.win!=null?ix(X.win):-1,tm:ids.map(id=>{const t=T(id);return {n:t.name,s:t.short,c1:t.c1,c2:t.c2,...(t.f?{f:t.f}:{})};}),
+    gr:X.gr.map(g=>sortSt(X.st,g).map((id,j)=>{const s=X.st[id];return [ix(id),s.p,s.w,s.d,s.l,s.gf,s.ga,s.pts,(X.q?X.q.includes(id):j<2)?1:j===2&&TURS[X.k].th&&!X.q?2:0];})),
+    ko:X.ko.map(K=>[K.k,K.t.map(x=>[ix(x.a),ix(x.b),x.r?x.r.hg:null,x.r?x.r.ag:null,x.r&&x.r.pen?x.r.pen:0,x.w!=null?ix(x.w):-1])])};
+}
+function turKeep(X){S.turG=S.turG||{};S.turG[X.k+(X.off?'':'_f')]={...turSnap(X),o:S.season*100+S.slot};}
+const tvCups=()=>S.cups?Object.keys(S.cups):[],tvTurs=()=>turOk()?Object.keys(TURS):[];
+function tblBar(cur){
+  const C=tvCups(),U=tvTurs(),n=Object.keys(S.lgs).length>1,X=S.tur,b=(v,l)=>`<button class="small ${cur===v?'on':''}" data-act="lgView" data-v="${v}">${l}</button>`,h=t=>`<div class="tb-h">${t}</div>`;
+  if(!C.length&&!U.length)return n?lgSeg(cur,'lgView'):'';
+  const own=userTeam().lg;return `${h('Ligler')}${n?lgSeg(cur,'lgView'):`<div class="seg" style="margin-bottom:12px">${b(own,esc(lgShort(own)))}</div>`}${h('Turnuvalar')}<div class="seg" style="margin-bottom:12px">${C.map(k=>b('c_'+k,CUPS[k].n+(cupOf(S.userTeamId)===k?' ★':''))).join('')}${U.map(k=>b('t_'+k,`${X&&X.k===k&&!X.done?'🔴 ':''}${TURS[k].n}`)).join('')}</div>`;
+}
+function tblView(){
+  const v=String(UI.lgView||''),k=v.slice(2);
+  if(v.startsWith('c_')&&S.cups&&S.cups[k])return tblBar(v)+tblCup(k);
+  if(v.startsWith('t_')&&tvTurs().includes(k))return tblBar(v)+tblTur(k);
+  return '';
+}
+const tbHead2='<tr><th>#</th><th>Takım</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">Av</th><th class="num">P</th></tr>';
+const tbHead='<tr><th>#</th><th>Takım</th><th class="num">O</th><th class="num">G</th><th class="num">B</th><th class="num">M</th><th class="num">AG</th><th class="num">YG</th><th class="num">Av</th><th class="num">P</th></tr>';
+const tbRow=(i,nm,s,me,z,sh)=>`<tr class="${me?'me':''}"><td style="${z?`box-shadow:inset 3px 0 0 ${z}`:''}">${i+1}</td><td>${nm}</td>${s.slice(0,sh?4:6).map(x=>`<td class="num">${x}</td>`).join('')}<td class="num">${s[4]-s[5]}</td><td class="num"><b>${s[6]}</b></td></tr>`;
+function tblCup(k){
+  const C=S.cups[k],cf=CUPS[k],lg=C.fmt==='lg',u=S.userTeamId,zn=i=>lg?(i<8?'var(--accent)':i<24?'var(--gold)':''):i<2?'var(--accent)':'';
+  const tb=g=>`<div class="tbl-wrap"><table>${tbHead}${sortSt(C.gst,g).map((id,i)=>{const t=T(id),s=C.gst[id];return tbRow(i,`<div class="row lnk" ${lnk(t)} style="gap:8px;flex-wrap:nowrap">${crest(t,20)}${esc(t.name)}</div>`,[s.p,s.w,s.d,s.l,s.gf,s.ga,s.pts],id===u,zn(i));}).join('')}</table></div>`;
+  return `<div class="card" style="border-color:${cf.c}"><div class="row between"><h3 style="margin:0">${cf.n} · Puan Durumu</h3><button class="small" data-act="tbKo" data-v="${k}">Eleme turları ▶</button></div>${C.winner!=null?`<p style="margin:8px 0 0">🏆 Şampiyon: <b>${esc(T(C.winner).name)}</b></p>`:''}</div>
+   ${lg?`<div class="card">${tb(C.groups[0])}<p class="muted" style="font-size:12px;margin:8px 0 0"><span style="color:var(--accent)">▌</span> 1-8 son 16'ya · <span style="color:var(--gold)">▌</span> 9-24 play-off'a · 25-36 elenir</p></div>`:`<div class="grid g2">${C.groups.map((g,i)=>`<div class="card"><h3>Grup ${GL[i]}</h3>${tb(g)}</div>`).join('')}</div>`}`;
+}
+function tblTur(k){
+  const C=TURS[k],X=S.tur&&S.tur.k===k?S.tur:null,G=S.turG||{},L=[];
+  if(X&&!X.done)L.push({...turSnap(X),live:1});
+  [G[k],G[k+'_f']].filter(Boolean).sort((a,b)=>b.o-a.o).forEach(x=>L.push(x));
+  let y=turYear()+(S.turS===S.season?1:0);while(!turKinds(y).includes(k))y++;
+  const nx=`Sıradaki ${C.n}: <b>${y} yazı</b> (${y-2026}. sezonun sonu)`;
+  if(!L.length){const H=(S.turH||[]).find(h=>h.k===k);return `<div class="card" style="border-color:${C.c}"><h3>${C.i} ${C.n}</h3>${H?`<p>🏆 Son şampiyon: <b>${esc(H.w.n)}</b>${H.off?` (${H.y})`:''}</p><p class="muted">O turnuva eski sürümde oynandığı için tablosu saklanmamış.</p>`:''}<p class="muted">Gruplar turnuva başlayınca burada görünecek. ${nx}.</p><button data-act="tab" data-v="turnuva">Turnuvalar sekmesine git ▶</button></div>`;}
+  const i=L[UI.tbT]?UI.tbT:0,x=L[i],nm=j=>`<span class="tt">${hTeam(x.tm[j],20)}<span>${esc(x.tm[j].n)}</span></span>`,o=x.gr.map((g,q)=>q);
+  if(x.my>=0){const m=x.gr.findIndex(g=>g.some(r=>r[0]===x.my));if(m>0){o.splice(m,1);o.unshift(m);}}
+  const lb=q=>q.live?'🔴 Şimdi oynanıyor':q.off?`${q.y} ${C.n}`:'Serbest turnuva';
+  return `${L.length>1?`<div class="seg" style="margin-bottom:12px">${L.map((q,j)=>`<button class="small ${j===i?'on':''}" data-act="tbT" data-v="${j}">${lb(q)}</button>`).join('')}</div>`:''}
+   <div class="card" style="border-color:${C.c}"><div class="row between"><h3 style="margin:0">${C.i} ${C.n}${x.off?' '+x.y:''} · Puan Durumu</h3>${x.live?'<button class="small primary" data-act="tab" data-v="turnuva">Turnuvaya git ▶</button>':`<span class="muted" style="font-size:13px">${x.off?'Resmi turnuva':'Serbest turnuva'}</span>`}</div>${x.win>=0?`<p style="margin:8px 0 0">🏆 Şampiyon: <b>${esc(x.tm[x.win].n)}</b></p>`:''}${x.live?'':`<p class="muted" style="font-size:13px;margin:8px 0 0">${nx}</p>`}</div>
+   <div class="grid g2">${o.map(q=>`<div class="card"><h3>Grup ${GL[q]}</h3><div class="tbl-wrap"><table>${tbHead2}${x.gr[q].map((r,j)=>tbRow(j,nm(r[0]),r.slice(1,8),r[0]===x.my,r[8]===1?'var(--accent)':r[8]===2?'var(--gold)':'',1)).join('')}</table></div></div>`).join('')}</div>
+   <p class="muted" style="font-size:12px"><span style="color:var(--accent)">▌</span> üst tura çıkar${C.th?` · en iyi ${C.th} üçüncü de çıkar`:''}</p>
+   ${x.ko.slice().reverse().map(([s,t])=>`<div class="card"><h3>${STAGE[s]}</h3><div class="ko turko">${t.map(([a,b,p,r,pen,w])=>{const l=(j,g)=>`<div class="row between" style="flex-wrap:nowrap"><span class="${w===j?'w':''} ${j===x.my?'me':''}">${nm(j)}</span><b>${g??'–'}</b></div>`;return `<div class="tie">${l(a,p)}${l(b,r)}${pen?`<div class="muted" style="font-size:11px">pen. ${pen[0]}-${pen[1]}</div>`:''}</div>`;}).join('')}</div></div>`).join('')}`;
+}
+Object.assign(ACTIONS,{lgView:d=>{UI.lgView=d.v;UI.tbT=0;render();},tbT:d=>{UI.tbT=+d.v;render();},tbKo:d=>{UI.cupView=d.v;UI.tab='europe';render();window.scrollTo(0,0);}});
 
 window.Game={aniFire,aniPick,rehabSkip,subAsk,capSet,turGo,turPlay,turSkip,makeTur,turSim,turAsk,natOf,ballonRank,momPick,meAccept,meRetire,mePresident,acadPromote,meWindow,get me(){return S&&S.me;},fixInflation,load:s=>{S=s;},get S(){return S;},bookPlayer,startLive,closeLive,endSeason,DIFFS,ensureLineup,get UI(){return UI;},render:()=>render(),canPlay,get LM(){return LM;},simMatch,teamStrength,playWeek,finishWeek,standings,newWorld,simTo,moveTeam,slotMatches,curSlot,setupSeason,startGame,autoLineup,T,P,teamPlayers,liveStep,skipLive,finishLive,leagueList,DATA};
 </script>
